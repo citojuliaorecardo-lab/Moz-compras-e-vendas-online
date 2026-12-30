@@ -22,6 +22,7 @@
             --mpesa: #e11d48;
             --emola: #f97316;
             --danger: #dc2626;
+            --warning: #d97706;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #1e293b;
@@ -46,6 +47,7 @@
             z-index: 20;
         }
 
+        .brand { display: flex; align-items: center; gap: 0.55rem; }
         .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .tab-btn {
             background: rgba(255,255,255,0.12);
@@ -93,7 +95,7 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
         }
 
@@ -190,6 +192,15 @@
             font-weight: 600;
             cursor: pointer;
         }
+        button.success-btn {
+            background: #059669;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
         .products-grid {
             display: grid;
@@ -223,16 +234,15 @@
             align-self: flex-start;
             font-weight: 600;
         }
-        .manager-tag {
-            background: #dbeafe;
-            color: #1d4ed8;
-        }
+        .manager-tag { background: #dbeafe; color: #1d4ed8; }
+        .complaint-tag { background: #fee2e2; color: #b91c1c; }
+        .resolved-tag { background: #dcfce7; color: #15803d; }
         .product-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: auto; }
         .muted { color: var(--muted); font-size: 0.86rem; }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
             gap: 0.8rem;
             margin: 1rem 0;
         }
@@ -242,19 +252,33 @@
             border-radius: 10px;
             padding: 0.9rem;
         }
-        .manager-row {
+        .list-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.75rem;
-            padding: 0.7rem 0;
+            padding: 0.85rem 0;
             border-bottom: 1px solid var(--border);
         }
         .panel-section {
             border-top: 1px solid var(--border);
             padding-top: 1rem;
-            margin-top: 1rem;
+            margin-top: 1.15rem;
         }
+
+        .feedback-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .feedback-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.35rem;
+        }
+        .stars { color: var(--warning); font-weight: 700; }
 
         .modal {
             display: none;
@@ -302,11 +326,18 @@
 <body>
 
 <header>
-    <div><strong>MercadoSeguro MZ</strong></div>
+    <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="13" fill="#10b981"/>
+            <path d="M8 14.5l4 4 8-9" fill="none" stroke="#052e16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>MercadoSeguro MZ</strong>
+    </div>
     <nav class="nav-tabs" aria-label="Navegação principal">
         <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Produtos à Venda</button>
         <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Venda</button>
-        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">Gerência</button>
+        <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
+        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">🔒 Gerente</button>
     </nav>
     <div class="security-badge" id="headerStatus">🔒 Verificação M-Pesa / e-Mola</div>
 </header>
@@ -329,7 +360,7 @@
         <div class="products-grid" id="productsList"></div>
     </section>
 
-    <!-- PÁGINA 2: PUBLICAR VENDA COM UPLOAD DE FOTOS -->
+    <!-- PÁGINA 2: PUBLICAR VENDA -->
     <section id="page-post" class="page">
         <div class="card">
             <h2>Publicar Novo Produto</h2>
@@ -399,42 +430,119 @@
         </div>
     </section>
 
-    <!-- PÁGINA 3: GERÊNCIA (DADOS DO GERENTE + E-MOLA DE DESTINO) -->
+    <!-- PÁGINA 3: AVALIAÇÕES E RECLAMAÇÕES -->
+    <section id="page-feedback" class="page">
+        <h1>Avaliações e Reclamações</h1>
+        <div class="feedback-layout">
+            <div class="feedback-card">
+                <h2>Enviar Avaliação ou Reclamação</h2>
+                <form id="feedbackForm" autocomplete="off">
+                    <div class="form-group">
+                        <label for="fbType">Tipo</label>
+                        <select id="fbType" required>
+                            <option value="avaliacao">Avaliação (Compra / Vendedor)</option>
+                            <option value="reclamacao">Reclamação (Fraude / Problema)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fbAuthor">Seu Nome</label>
+                        <input type="text" id="fbAuthor" maxlength="60" placeholder="Ex: Carla Tembe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fbTarget">Produto ou Contacto do Vendedor</label>
+                        <input type="text" id="fbTarget" maxlength="80" placeholder="Ex: iPhone 13 / 841234567" required>
+                    </div>
+                    <div class="form-group" id="fbRatingGroup">
+                        <label for="fbRating">Nota (1 a 5 estrelas)</label>
+                        <select id="fbRating">
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Bom)</option>
+                            <option value="3">★★★☆☆ (3 - Razoável)</option>
+                            <option value="2">★★☆☆☆ (2 - Fraco)</option>
+                            <option value="1">★☆☆☆☆ (1 - Péssimo)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fbMessage">Detalhes</label>
+                        <textarea id="fbMessage" rows="3" maxlength="350" placeholder="Descreva a sua experiência ou o motivo da reclamação..." required></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn">Publicar Registo</button>
+                </form>
+                <p class="muted" id="fbMsg" style="margin-top:0.6rem;color:#059669;"></p>
+            </div>
+
+            <div class="feedback-card">
+                <h2>Média de Avaliações: <span id="avgRatingDisplay">0.0 ★</span></h2>
+                <div id="feedbackList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 4: GERENTE (PRIVADA + SENHA + PREENCHER 1 VEZ) -->
     <section id="page-manager" class="page">
-        <div class="card" id="managerAuthCard">
-            <h2 id="managerAuthTitle">Configurar Conta da Gerência</h2>
-            <p class="muted" id="managerAuthDesc" style="margin-bottom:1rem;">
-                Registe os seus dados de gerente e uma chave de acesso forte (mín. 10 caracteres). A chave é guardada apenas como hash SHA-256 com salt neste navegador.
+        <!-- 1ª VEZ: CONFIGURAÇÃO ÚNICA -->
+        <div class="card" id="managerSetupCard" style="display:none;">
+            <h2>Configurar Conta do Gerente (Apenas 1 vez)</h2>
+            <p class="muted" style="margin-bottom:1rem;">
+                Preencha os seus dados uma única vez. Nas próximas visitas online, só precisará da sua senha para entrar e alterar dados.
             </p>
-            <form id="managerAuthForm" autocomplete="off">
-                <div class="form-group" id="managerNameGroup">
-                    <label for="managerName">Nome do Gerente</label>
-                    <input type="text" id="managerName" maxlength="80" placeholder="Ex: João Macamo" required>
+            <form id="managerSetupForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="setupName">Nome do Gerente</label>
+                    <input type="text" id="setupName" maxlength="80" placeholder="Ex: João Macamo" required>
                 </div>
                 <div class="form-group">
-                    <label for="managerEmail">E-mail da Gerência</label>
-                    <input type="email" id="managerEmail" placeholder="gerencia@exemplo.com" required>
+                    <label for="setupEmail">E-mail da Gerência</label>
+                    <input type="email" id="setupEmail" placeholder="gerente@exemplo.com" required>
                 </div>
                 <div class="form-group">
-                    <label for="managerKey">Chave de Acesso</label>
-                    <input type="password" id="managerKey" minlength="10" placeholder="Mínimo 10 caracteres" required>
+                    <label for="setupPhone">Contacto da Gerência (84/85/86/87)</label>
+                    <input type="tel" id="setupPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567">
                 </div>
-                <button type="submit" class="primary-btn" id="managerAuthSubmit">Guardar e Entrar na Gerência</button>
+                <div class="form-group">
+                    <label for="setupEmola">e-Mola de destino das comissões (86 ou 87)</label>
+                    <input type="tel" id="setupEmola" pattern="^(86|87)[0-9]{7}$" placeholder="Ex: 861234567" required>
+                </div>
+                <div class="form-group">
+                    <label for="setupRate">Comissão para outros vendedores (%)</label>
+                    <input type="number" id="setupRate" min="0" max="50" step="0.5" value="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="setupPassword">Criar Senha Privada (mín. 8 caracteres)</label>
+                    <input type="password" id="setupPassword" minlength="8" placeholder="Crie uma senha forte" required>
+                </div>
+                <button type="submit" class="primary-btn">Guardar Dados & Entrar como Gerente</button>
             </form>
-            <p class="muted" id="managerLockMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
+            <p class="muted" id="setupErrorMsg" style="margin-top:0.6rem;color:var(--danger);"></p>
         </div>
 
+        <!-- ENTRADAS SEGUINTES: LOGIN PRIVADO POR SENHA -->
+        <div class="card" id="managerLoginCard" style="display:none;">
+            <h2>Área Privada do Gerente</h2>
+            <p class="muted" style="margin-bottom:1rem;">
+                Conta registada: <strong id="loginSavedName"></strong> (<span id="loginSavedEmail"></span>).<br>
+                Digite a sua senha para desbloquear o painel e ficar isento de taxas.
+            </p>
+            <form id="managerLoginForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="loginPassword">Senha do Gerente</label>
+                    <input type="password" id="loginPassword" placeholder="Digite a sua senha" required>
+                </div>
+                <button type="submit" class="primary-btn">Entrar na Gerência</button>
+            </form>
+            <p class="muted" id="loginErrorMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
+        </div>
+
+        <!-- PAINEL DESBLOQUEADO -->
         <div class="card" id="managerPanel" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
-                    <h2>Painel da Gerência</h2>
+                    <h2>Painel do Gerente</h2>
                     <p class="muted">
-                        Gerente: <strong id="managerNameDisplay"></strong> •
-                        Conta: <strong id="managerEmailDisplay"></strong> •
-                        <strong>Isento de taxa para publicar</strong>
+                        <strong id="panelMgrName"></strong> • <span id="panelMgrEmail"></span> • <strong>Isento de taxa</strong>
                     </p>
                 </div>
-                <button type="button" class="secondary-btn" onclick="logoutManager()">Sair</button>
+                <button type="button" class="secondary-btn" onclick="logoutManager()">Bloquear / Sair</button>
             </div>
 
             <div class="stats-grid">
@@ -450,35 +558,57 @@
                     <div class="muted">e-Mola de destino</div>
                     <strong style="font-size:1.2rem;color:var(--emola);" id="statEmola">Não definido</strong>
                 </div>
+                <div class="stat-box">
+                    <div class="muted">Reclamações abertas</div>
+                    <strong style="font-size:1.35rem;color:var(--danger);" id="statComplaints">0</strong>
+                </div>
             </div>
 
+            <!-- ALTERAR DADOS (EXIGE SENHA ATUAL) -->
             <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Dados da Conta da Gerência & Recebimento</h3>
-                <form id="payoutConfigForm" autocomplete="off">
+                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Alterar Dados da Gerência (Requer Senha)</h3>
+                <form id="managerUpdateForm" autocomplete="off">
                     <div class="form-group">
-                        <label for="managerProfileName">Nome do Gerente</label>
-                        <input type="text" id="managerProfileName" maxlength="80" required>
+                        <label for="updName">Nome do Gerente</label>
+                        <input type="text" id="updName" maxlength="80" required>
                     </div>
                     <div class="form-group">
-                        <label for="managerPhoneInput">Contacto da Gerência (opcional)</label>
-                        <input type="tel" id="managerPhoneInput" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567">
+                        <label for="updEmail">E-mail da Gerência</label>
+                        <input type="email" id="updEmail" required>
                     </div>
                     <div class="form-group">
-                        <label for="managerEmolaInput">Número e-Mola onde as comissões caem (86 ou 87)</label>
-                        <input type="tel" id="managerEmolaInput" pattern="^(86|87)[0-9]{7}$" placeholder="Ex: 861234567" required>
+                        <label for="updPhone">Contacto (84/85/86/87)</label>
+                        <input type="tel" id="updPhone" pattern="^(84|85|86|87)[0-9]{7}$">
                     </div>
                     <div class="form-group">
-                        <label for="commissionRateInput">Percentagem de comissão para outros vendedores (%)</label>
-                        <input type="number" id="commissionRateInput" min="0" max="50" step="0.5" required>
+                        <label for="updEmola">e-Mola de destino (86 ou 87)</label>
+                        <input type="tel" id="updEmola" pattern="^(86|87)[0-9]{7}$" required>
                     </div>
-                    <button type="submit" class="primary-btn">Guardar Dados da Gerência</button>
+                    <div class="form-group">
+                        <label for="updRate">Comissão para outros vendedores (%)</label>
+                        <input type="number" id="updRate" min="0" max="50" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="updCurrentPassword">Senha Atual (obrigatória para alterar)</label>
+                        <input type="password" id="updCurrentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="updNewPassword">Nova Senha (opcional, mín. 8 caracteres)</label>
+                        <input type="password" id="updNewPassword" minlength="8" placeholder="Deixe em branco para manter">
+                    </div>
+                    <button type="submit" class="primary-btn">Confirmar Senha & Alterar Dados</button>
                 </form>
-                <p class="muted" id="payoutSaveMsg" style="margin-top:0.5rem;color:#059669;"></p>
+                <p class="muted" id="updMsg" style="margin-top:0.5rem;"></p>
             </div>
 
             <div class="panel-section" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button type="button" class="secondary-btn" onclick="exportProductsJSON()">Exportar JSON</button>
-                <button type="button" class="danger-btn" onclick="resetManagerCredentials()">Redefinir Dados da Gerência</button>
+                <button type="button" class="secondary-btn" onclick="exportBackupJSON()">Exportar Backup JSON</button>
+                <button type="button" class="danger-btn" onclick="resetManagerAccount()">Apagar Conta do Gerente</button>
+            </div>
+
+            <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Reclamações</h3>
+                <div id="managerComplaintsList"></div>
             </div>
 
             <div class="panel-section">
@@ -517,9 +647,10 @@
     const MAX_PHOTOS = 4;
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const STORAGE_KEY = 'mercadoseguro_mz_products_v1';
-    const MANAGER_KEY = 'mercadoseguro_mz_manager_v1';
+    const MANAGER_KEY = 'mercadoseguro_mz_manager_v2';
     const LOCKOUT_KEY = 'mercadoseguro_mz_lockout_v1';
     const SETTINGS_KEY = 'mercadoseguro_mz_settings_v1';
+    const FEEDBACK_KEY = 'mercadoseguro_mz_feedback_v1';
 
     let selectedMethod = 'mpesa';
     let pendingProduct = null;
@@ -565,6 +696,48 @@
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     }
 
+    function loadFeedback() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+            return Array.isArray(raw) ? raw : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveFeedback(list) {
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list));
+    }
+
+    function getManagerAccount() {
+        try {
+            return JSON.parse(localStorage.getItem(MANAGER_KEY) || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    function getLockout() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
+        } catch {
+            return { fails: 0, until: 0 };
+        }
+    }
+
+    function randomHex(bytes = 16) {
+        const arr = new Uint8Array(bytes);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashPassword(password, salt) {
+        const enc = new TextEncoder();
+        const data = enc.encode(`${salt}:${password}`);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    }
+
     function updatePostFormForRole() {
         const settings = getSettings();
         const ratePct = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
@@ -575,18 +748,17 @@
         const payPhoneInput = document.getElementById('payPhone');
         const submitBtn = document.getElementById('submitPostBtn');
         const headerStatus = document.getElementById('headerStatus');
-        const creds = getManagerCreds();
+        const mgr = getManagerAccount();
 
-        if (managerAuthenticated) {
-            const mgrName = creds?.name ? ` (${creds.name})` : '';
-            headerStatus.textContent = `🛡️ Gerência${mgrName} • Isento de Taxa`;
+        if (managerAuthenticated && mgr) {
+            headerStatus.textContent = `🛡️ Gerente (${mgr.name}) • Isento`;
             feeBox.classList.add('manager-free');
-            rateLabel.textContent = '0% (Gerência - Isento)';
+            rateLabel.textContent = '0% (Gerente - Isento)';
             document.getElementById('commissionDisplay').textContent = '0.00';
             feeHint.textContent = 'Como gerente da conta, está isento de pagar taxa de publicação.';
             paymentFields.style.display = 'none';
             payPhoneInput.required = false;
-            submitBtn.textContent = 'Publicar Anúncio (Isento - Gerência)';
+            submitBtn.textContent = 'Publicar Anúncio (Isento - Gerente)';
         } else {
             headerStatus.textContent = '🔒 Verificação M-Pesa / e-Mola';
             feeBox.classList.remove('manager-free');
@@ -606,14 +778,17 @@
     function switchPage(page) {
         document.getElementById('page-shop').classList.toggle('active', page === 'shop');
         document.getElementById('page-post').classList.toggle('active', page === 'post');
+        document.getElementById('page-feedback').classList.toggle('active', page === 'feedback');
         document.getElementById('page-manager').classList.toggle('active', page === 'manager');
 
         document.getElementById('tabShop').classList.toggle('active', page === 'shop');
         document.getElementById('tabPost').classList.toggle('active', page === 'post');
+        document.getElementById('tabFeedback').classList.toggle('active', page === 'feedback');
         document.getElementById('tabManager').classList.toggle('active', page === 'manager');
 
         if (page === 'shop') renderProducts();
         if (page === 'post') updatePostFormForRole();
+        if (page === 'feedback') renderFeedback();
         if (page === 'manager') syncManagerUI();
     }
 
@@ -640,110 +815,100 @@
         }
     }
 
-    // --- Segurança da Gerência (SHA-256 + salt) ---
-    function randomHex(bytes = 16) {
-        const arr = new Uint8Array(bytes);
-        crypto.getRandomValues(arr);
-        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    async function hashKey(email, key, salt) {
-        const enc = new TextEncoder();
-        const data = enc.encode(`${email.toLowerCase().trim()}:${salt}:${key}`);
-        const buf = await crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function getManagerCreds() {
-        try {
-            return JSON.parse(localStorage.getItem(MANAGER_KEY) || 'null');
-        } catch {
-            return null;
-        }
-    }
-
-    function getLockout() {
-        try {
-            return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
-        } catch {
-            return { fails: 0, until: 0 };
-        }
-    }
-
     function syncManagerUI() {
-        const creds = getManagerCreds();
-        const authCard = document.getElementById('managerAuthCard');
+        const mgr = getManagerAccount();
+        const setupCard = document.getElementById('managerSetupCard');
+        const loginCard = document.getElementById('managerLoginCard');
         const panel = document.getElementById('managerPanel');
-        const nameGroup = document.getElementById('managerNameGroup');
-        const nameInput = document.getElementById('managerName');
-        const title = document.getElementById('managerAuthTitle');
-        const desc = document.getElementById('managerAuthDesc');
-        const submit = document.getElementById('managerAuthSubmit');
 
-        if (creds && managerAuthenticated) {
-            authCard.style.display = 'none';
-            panel.style.display = 'block';
-            document.getElementById('managerNameDisplay').textContent = creds.name || 'Gerente';
-            document.getElementById('managerEmailDisplay').textContent = creds.email;
-            const settings = getSettings();
-            document.getElementById('managerProfileName').value = creds.name || '';
-            document.getElementById('managerPhoneInput').value = settings.managerPhone || '';
-            document.getElementById('managerEmolaInput').value = settings.emolaPayout || '';
-            document.getElementById('commissionRateInput').value = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
-            renderManagerPanel();
-            updatePostFormForRole();
+        updatePostFormForRole();
+
+        if (!mgr) {
+            setupCard.style.display = 'block';
+            loginCard.style.display = 'none';
+            panel.style.display = 'none';
             return;
         }
 
-        authCard.style.display = 'block';
-        panel.style.display = 'none';
-        updatePostFormForRole();
-
-        if (!creds) {
-            nameGroup.style.display = 'block';
-            nameInput.required = true;
-            title.textContent = 'Configurar Conta da Gerência';
-            desc.textContent = 'Registe os seus dados de gerente e uma chave de acesso forte (mín. 10 caracteres).';
-            submit.textContent = 'Guardar e Entrar na Gerência';
-        } else {
-            nameGroup.style.display = 'none';
-            nameInput.required = false;
-            title.textContent = 'Entrar na Gerência';
-            desc.textContent = 'Confirme o e-mail da gerência e a sua chave de acesso.';
-            submit.textContent = 'Desbloquear Gerência';
+        if (!managerAuthenticated) {
+            setupCard.style.display = 'none';
+            loginCard.style.display = 'block';
+            panel.style.display = 'none';
+            document.getElementById('loginSavedName').textContent = mgr.name;
+            document.getElementById('loginSavedEmail').textContent = mgr.email;
+            return;
         }
+
+        setupCard.style.display = 'none';
+        loginCard.style.display = 'none';
+        panel.style.display = 'block';
+
+        const settings = getSettings();
+        document.getElementById('panelMgrName').textContent = mgr.name;
+        document.getElementById('panelMgrEmail').textContent = mgr.email;
+
+        document.getElementById('updName').value = mgr.name;
+        document.getElementById('updEmail').value = mgr.email;
+        document.getElementById('updPhone').value = settings.managerPhone || '';
+        document.getElementById('updEmola').value = settings.emolaPayout || '';
+        document.getElementById('updRate').value = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
+
+        renderManagerPanel();
     }
 
-    document.getElementById('managerAuthForm').addEventListener('submit', async function (e) {
+    // 1ª vez: guardar dados + senha
+    document.getElementById('managerSetupForm').addEventListener('submit', async function (e) {
         e.preventDefault();
-        const lockMsg = document.getElementById('managerLockMsg');
-        lockMsg.textContent = '';
+        const err = document.getElementById('setupErrorMsg');
+        err.textContent = '';
+
+        const name = document.getElementById('setupName').value.trim();
+        const email = document.getElementById('setupEmail').value.trim().toLowerCase();
+        const phone = document.getElementById('setupPhone').value.trim();
+        const emola = document.getElementById('setupEmola').value.trim();
+        const ratePct = parseFloat(document.getElementById('setupRate').value);
+        const password = document.getElementById('setupPassword').value;
+
+        if (phone && !/^(84|85|86|87)[0-9]{7}$/.test(phone)) {
+            err.textContent = 'Contacto inválido (use 84, 85, 86 ou 87 com 9 dígitos).';
+            return;
+        }
+        if (!/^(86|87)[0-9]{7}$/.test(emola)) {
+            err.textContent = 'e-Mola de destino inválido (use 86 ou 87 com 9 dígitos).';
+            return;
+        }
+
+        const salt = randomHex(16);
+        const digest = await hashPassword(password, salt);
+
+        localStorage.setItem(MANAGER_KEY, JSON.stringify({ name, email, salt, digest }));
+        saveSettings({ emolaPayout: emola, managerPhone: phone, commissionRate: ratePct / 100 });
+
+        managerAuthenticated = true;
+        this.reset();
+        syncManagerUI();
+    });
+
+    // Entradas seguintes: apenas senha
+    document.getElementById('managerLoginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const err = document.getElementById('loginErrorMsg');
+        err.textContent = '';
 
         const lock = getLockout();
         if (Date.now() < lock.until) {
             const secs = Math.ceil((lock.until - Date.now()) / 1000);
-            lockMsg.textContent = `Muitas tentativas. Aguarde ${secs}s.`;
+            err.textContent = `Muitas tentativas. Aguarde ${secs}s.`;
             return;
         }
 
-        const name = document.getElementById('managerName').value.trim();
-        const email = document.getElementById('managerEmail').value.trim().toLowerCase();
-        const key = document.getElementById('managerKey').value;
-        const creds = getManagerCreds();
+        const mgr = getManagerAccount();
+        if (!mgr) return;
 
-        if (!creds) {
-            const salt = randomHex(16);
-            const digest = await hashKey(email, key, salt);
-            localStorage.setItem(MANAGER_KEY, JSON.stringify({ name: name || 'Gerente', email, salt, digest }));
-            localStorage.removeItem(LOCKOUT_KEY);
-            managerAuthenticated = true;
-            this.reset();
-            syncManagerUI();
-            return;
-        }
+        const password = document.getElementById('loginPassword').value;
+        const digest = await hashPassword(password, mgr.salt);
 
-        const digest = await hashKey(email, key, creds.salt);
-        if (email === creds.email && digest === creds.digest) {
+        if (digest === mgr.digest) {
             localStorage.removeItem(LOCKOUT_KEY);
             managerAuthenticated = true;
             this.reset();
@@ -752,45 +917,62 @@
             const fails = (lock.fails || 0) + 1;
             const until = fails >= 3 ? Date.now() + 30000 : 0;
             localStorage.setItem(LOCKOUT_KEY, JSON.stringify({ fails, until }));
-            lockMsg.textContent = fails >= 3
-                ? 'Chave incorreta. Bloqueado por 30 segundos.'
-                : 'E-mail ou chave de acesso incorretos.';
+            err.textContent = fails >= 3
+                ? 'Senha incorreta. Bloqueado por 30 segundos.'
+                : 'Senha incorreta.';
         }
     });
 
-    document.getElementById('payoutConfigForm').addEventListener('submit', function (e) {
+    // Alterar dados exige senha atual
+    document.getElementById('managerUpdateForm').addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!managerAuthenticated) return;
 
-        const creds = getManagerCreds();
-        const newName = document.getElementById('managerProfileName').value.trim();
-        const managerPhone = document.getElementById('managerPhoneInput').value.trim();
-        const emolaPayout = document.getElementById('managerEmolaInput').value.trim();
-        const ratePct = parseFloat(document.getElementById('commissionRateInput').value);
+        const msg = document.getElementById('updMsg');
+        const mgr = getManagerAccount();
+        if (!mgr) return;
 
-        if (!newName) {
-            alert('Insira o nome do gerente.');
-            return;
-        }
-        if (managerPhone && !/^(84|85|86|87)[0-9]{7}$/.test(managerPhone)) {
-            alert('Contacto da gerência inválido (use 9 dígitos: 84, 85, 86 ou 87).');
-            return;
-        }
-        if (!/^(86|87)[0-9]{7}$/.test(emolaPayout)) {
-            alert('Insira um número e-Mola válido (86 ou 87, 9 dígitos).');
-            return;
-        }
-        if (Number.isNaN(ratePct) || ratePct < 0 || ratePct > 50) {
-            alert('A comissão deve estar entre 0% e 50%.');
+        const currentPass = document.getElementById('updCurrentPassword').value;
+        const currentDigest = await hashPassword(currentPass, mgr.salt);
+
+        if (currentDigest !== mgr.digest) {
+            msg.style.color = 'var(--danger)';
+            msg.textContent = 'Senha atual incorreta. Alteração bloqueada.';
             return;
         }
 
-        if (creds) {
-            localStorage.setItem(MANAGER_KEY, JSON.stringify({ ...creds, name: newName }));
+        const name = document.getElementById('updName').value.trim();
+        const email = document.getElementById('updEmail').value.trim().toLowerCase();
+        const phone = document.getElementById('updPhone').value.trim();
+        const emola = document.getElementById('updEmola').value.trim();
+        const ratePct = parseFloat(document.getElementById('updRate').value);
+        const newPass = document.getElementById('updNewPassword').value;
+
+        if (phone && !/^(84|85|86|87)[0-9]{7}$/.test(phone)) {
+            msg.style.color = 'var(--danger)';
+            msg.textContent = 'Contacto inválido.';
+            return;
+        }
+        if (!/^(86|87)[0-9]{7}$/.test(emola)) {
+            msg.style.color = 'var(--danger)';
+            msg.textContent = 'e-Mola inválido.';
+            return;
         }
 
-        saveSettings({ emolaPayout, managerPhone, commissionRate: ratePct / 100 });
-        document.getElementById('payoutSaveMsg').textContent = 'Dados da gerência, e-Mola e taxa guardados com sucesso.';
+        let salt = mgr.salt;
+        let digest = mgr.digest;
+        if (newPass) {
+            salt = randomHex(16);
+            digest = await hashPassword(newPass, salt);
+        }
+
+        localStorage.setItem(MANAGER_KEY, JSON.stringify({ name, email, salt, digest }));
+        saveSettings({ emolaPayout: emola, managerPhone: phone, commissionRate: ratePct / 100 });
+
+        document.getElementById('updCurrentPassword').value = '';
+        document.getElementById('updNewPassword').value = '';
+        msg.style.color = '#059669';
+        msg.textContent = 'Dados da gerência atualizados com sucesso.';
         syncManagerUI();
     });
 
@@ -799,9 +981,9 @@
         syncManagerUI();
     }
 
-    function resetManagerCredentials() {
+    function resetManagerAccount() {
         if (!managerAuthenticated) return;
-        if (!confirm('Remover dados e chave da gerência deste navegador?')) return;
+        if (!confirm('Apagar conta e senha do gerente deste navegador?')) return;
         localStorage.removeItem(MANAGER_KEY);
         managerAuthenticated = false;
         syncManagerUI();
@@ -809,25 +991,40 @@
 
     function deleteProduct(id) {
         if (!managerAuthenticated) return;
-        const next = loadProducts().filter(p => p.id !== id);
-        saveProducts(next);
+        saveProducts(loadProducts().filter(p => p.id !== id));
         renderManagerPanel();
         renderProducts();
     }
 
-    function exportProductsJSON() {
+    function resolveComplaint(id) {
         if (!managerAuthenticated) return;
-        const creds = getManagerCreds();
+        const next = loadFeedback().map(item => item.id === id ? { ...item, status: 'resolvida' } : item);
+        saveFeedback(next);
+        renderManagerPanel();
+        renderFeedback();
+    }
+
+    function deleteFeedback(id) {
+        if (!managerAuthenticated) return;
+        saveFeedback(loadFeedback().filter(item => item.id !== id));
+        renderManagerPanel();
+        renderFeedback();
+    }
+
+    function exportBackupJSON() {
+        if (!managerAuthenticated) return;
+        const mgr = getManagerAccount();
         const payload = {
-            manager: creds ? { name: creds.name, email: creds.email } : null,
+            manager: mgr ? { name: mgr.name, email: mgr.email } : null,
             settings: getSettings(),
-            products: loadProducts()
+            products: loadProducts(),
+            feedback: loadFeedback()
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'mercadoseguro-mz-gerencia.json';
+        a.download = 'mercadoseguro-mz-backup.json';
         a.click();
         URL.revokeObjectURL(url);
     }
@@ -835,25 +1032,103 @@
     function renderManagerPanel() {
         const products = loadProducts();
         const settings = getSettings();
+        const feedback = loadFeedback();
+        const openComplaints = feedback.filter(f => f.type === 'reclamacao' && f.status !== 'resolvida');
         const totalFees = products.reduce((acc, p) => acc + (parseFloat(p.fee) || 0), 0);
+
         document.getElementById('statCount').textContent = String(products.length);
         document.getElementById('statFees').textContent = `${totalFees.toFixed(2)} MZN`;
         document.getElementById('statEmola').textContent = settings.emolaPayout || 'Não definido';
+        document.getElementById('statComplaints').textContent = String(openComplaints.length);
 
-        const list = document.getElementById('managerProductsList');
-        if (!products.length) {
-            list.innerHTML = '<p class="muted">Sem anúncios.</p>';
-            return;
-        }
-        list.innerHTML = products.map(p => `
-            <div class="manager-row">
+        const cList = document.getElementById('managerComplaintsList');
+        const complaints = feedback.filter(f => f.type === 'reclamacao');
+        cList.innerHTML = complaints.length ? complaints.map(c => `
+            <div class="list-row">
+                <div>
+                    <span class="verified-tag ${c.status === 'resolvida' ? 'resolved-tag' : 'complaint-tag'}">${c.status === 'resolvida' ? 'Resolvida' : 'Aberta'}</span>
+                    <strong style="display:block;margin-top:4px;">${sanitizeHTML(c.target)} — ${sanitizeHTML(c.author)}</strong>
+                    <div class="muted">${sanitizeHTML(c.message)}</div>
+                </div>
+                <div style="display:flex;gap:0.4rem;">
+                    ${c.status !== 'resolvida' ? `<button type="button" class="success-btn" onclick="resolveComplaint('${sanitizeHTML(c.id)}')">Resolver</button>` : ''}
+                    <button type="button" class="danger-btn" onclick="deleteFeedback('${sanitizeHTML(c.id)}')">Apagar</button>
+                </div>
+            </div>
+        `).join('') : '<p class="muted">Sem reclamações.</p>';
+
+        const pList = document.getElementById('managerProductsList');
+        pList.innerHTML = products.length ? products.map(p => `
+            <div class="list-row">
                 <div>
                     <strong>${sanitizeHTML(p.title)}</strong>
-                    <div class="muted">${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.isManagerPost ? 'Gerência (Isento)' : `Taxa: ${sanitizeHTML(p.fee)} MZN`} • Tel: ${sanitizeHTML(p.sellerPhone)}</div>
+                    <div class="muted">${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.isManagerPost ? 'Gerente (Isento)' : `Taxa: ${sanitizeHTML(p.fee)} MZN`} • Tel: ${sanitizeHTML(p.sellerPhone)}</div>
                 </div>
                 <button type="button" class="danger-btn" onclick="deleteProduct('${sanitizeHTML(p.id)}')">Apagar</button>
             </div>
-        `).join('');
+        `).join('') : '<p class="muted">Sem anúncios.</p>';
+    }
+
+    // --- Avaliações e Reclamações ---
+    document.getElementById('fbType').addEventListener('change', function () {
+        document.getElementById('fbRatingGroup').style.display = this.value === 'avaliacao' ? 'block' : 'none';
+    });
+
+    document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const type = document.getElementById('fbType').value;
+        const author = document.getElementById('fbAuthor').value.trim();
+        const target = document.getElementById('fbTarget').value.trim();
+        const rating = type === 'avaliacao' ? parseInt(document.getElementById('fbRating').value, 10) : null;
+        const message = document.getElementById('fbMessage').value.trim();
+
+        const list = loadFeedback();
+        list.unshift({
+            id: String(Date.now()),
+            type,
+            author,
+            target,
+            rating,
+            message,
+            status: type === 'reclamacao' ? 'aberta' : 'publicada',
+            date: new Date().toLocaleDateString('pt-MZ')
+        });
+        saveFeedback(list);
+
+        this.reset();
+        document.getElementById('fbRatingGroup').style.display = 'block';
+        document.getElementById('fbMsg').textContent = 'Registo publicado com sucesso.';
+        renderFeedback();
+    });
+
+    function renderFeedback() {
+        const list = loadFeedback();
+        const ratings = list.filter(i => i.type === 'avaliacao' && typeof i.rating === 'number');
+        const avg = ratings.length
+            ? (ratings.reduce((s, r) => s + r.rating, 0) / ratings.length).toFixed(1)
+            : '0.0';
+        document.getElementById('avgRatingDisplay').textContent = `${avg} ★ (${ratings.length})`;
+
+        const box = document.getElementById('feedbackList');
+        if (!list.length) {
+            box.innerHTML = '<p class="muted">Ainda não há avaliações ou reclamações.</p>';
+            return;
+        }
+        box.innerHTML = list.map(item => {
+            const badge = item.type === 'reclamacao'
+                ? `<span class="verified-tag ${item.status === 'resolvida' ? 'resolved-tag' : 'complaint-tag'}">${item.status === 'resolvida' ? 'Reclamação Resolvida' : 'Reclamação'}</span>`
+                : `<span class="verified-tag stars">${'★'.repeat(item.rating || 5)}${'☆'.repeat(5 - (item.rating || 5))}</span>`;
+            return `
+                <div class="list-row">
+                    <div>
+                        ${badge}
+                        <strong style="display:block;margin-top:4px;">${sanitizeHTML(item.target)}</strong>
+                        <p style="margin:0.25rem 0;">${sanitizeHTML(item.message)}</p>
+                        <small class="muted">Por ${sanitizeHTML(item.author)} • ${sanitizeHTML(item.date || '')}</small>
+                    </div>
+                </div>
+            `;
+        }).join('');
     }
 
     // --- Upload & Compressão ---
@@ -894,8 +1169,7 @@
                 alert(`${file.name}: excede 5MB.`);
                 continue;
             }
-            const compressed = await compressImageToDataURL(file);
-            uploadedPhotos.push(compressed);
+            uploadedPhotos.push(await compressImageToDataURL(file));
         }
         e.target.value = '';
         renderPhotoPreviews();
@@ -962,7 +1236,7 @@
                 id: String(Date.now()),
                 title, category, price, sellerPhone, description,
                 fee: '0.00',
-                payPhone: 'ISENTO (GERÊNCIA)',
+                payPhone: 'ISENTO (GERENTE)',
                 isManagerPost: true,
                 csrfToken,
                 photos: [...uploadedPhotos]
@@ -1016,71 +1290,4 @@
             ? `<div class="detail-gallery">${product.photos.map(src => `<img src="${src}" alt="${sanitizeHTML(product.title)}">`).join('')}</div>`
             : '';
 
-        const phoneClean = encodeURIComponent('258' + product.sellerPhone);
-        const msg = encodeURIComponent(`Olá, vi o anúncio "${product.title}" no MercadoSeguro MZ.`);
-        const badge = product.isManagerPost
-            ? `<span class="verified-tag manager-tag">★ Publicado pela Gerência</span>`
-            : `<span class="verified-tag">✓ Taxa Paga (${sanitizeHTML(product.fee)} MZN)</span>`;
-
-        document.getElementById('detailContent').innerHTML = `
-            ${badge}
-            <h2 style="margin-top:0.5rem;">${sanitizeHTML(product.title)}</h2>
-            <p class="muted">${sanitizeHTML(product.category)}</p>
-            ${gallery}
-            <p style="margin:0.6rem 0;">${sanitizeHTML(product.description)}</p>
-            <div class="product-price" style="margin:0.75rem 0;">${Number(product.price).toLocaleString('pt-MZ')} MZN</div>
-            <p class="muted">Contacto: ${sanitizeHTML(product.sellerPhone)}</p>
-            <div class="actions-row">
-                <a class="btn-link btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phoneClean}?text=${msg}">WhatsApp</a>
-                <a class="btn-link btn-call" href="tel:+258${encodeURIComponent(product.sellerPhone)}">Ligar</a>
-            </div>
-        `;
-        document.getElementById('detailModal').classList.add('open');
-    }
-
-    function renderProducts() {
-        const query = document.getElementById('searchInput').value.trim().toLowerCase();
-        const category = document.getElementById('categoryFilter').value;
-        const grid = document.getElementById('productsList');
-
-        const filtered = loadProducts().filter(p => {
-            const matchCat = category === 'all' || p.category === category;
-            const text = `${p.title} ${p.description} ${p.category}`.toLowerCase();
-            return matchCat && (!query || text.includes(query));
-        });
-
-        if (!filtered.length) {
-            grid.innerHTML = `<p class="muted">Nenhum produto encontrado.</p>`;
-            return;
-        }
-
-        grid.innerHTML = filtered.map(p => {
-            const thumb = (p.photos && p.photos[0])
-                ? `<img class="product-thumb" src="${p.photos[0]}" alt="${sanitizeHTML(p.title)}">`
-                : `<div class="product-thumb" style="display:flex;align-items:center;justify-content:center;color:#64748b;">Sem foto</div>`;
-            const tag = p.isManagerPost
-                ? `<span class="verified-tag manager-tag">★ Gerência</span>`
-                : `<span class="verified-tag">✓ Taxa Paga</span>`;
-            return `
-                <article class="product-item" onclick="openDetail('${sanitizeHTML(p.id)}')">
-                    ${thumb}
-                    <div class="product-body">
-                        ${tag}
-                        <h3 style="font-size:1rem;">${sanitizeHTML(p.title)}</h3>
-                        <p class="muted">${sanitizeHTML(p.description)}</p>
-                        <div class="product-price">${Number(p.price).toLocaleString('pt-MZ')} MZN</div>
-                        <small class="muted">Contacto: ${sanitizeHTML(p.sellerPhone)}</small>
-                    </div>
-                </article>
-            `;
-        }).join('');
-    }
-
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
-    document.getElementById('categoryFilter').addEventListener('change', renderProducts);
-
-    updatePostFormForRole();
-    renderProducts();
-</script>
-</body>
-</html>
+        const phoneClean = encodeURIComponent('258' + product.seller
