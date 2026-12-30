@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO & Indexação no Google -->
+    <meta name="description" content="Compre e venda em Moçambique com verificação por M-Pesa e e-Mola. Veja produtos à venda ou publique o seu anúncio com fotos.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="MercadoSeguro MZ | Compra e Venda">
+    <meta property="og:description" content="Vitrine de produtos verificados com pagamento de taxa via M-Pesa e e-Mola.">
+    <meta property="og:type" content="website">
+
+    <!-- Segurança básica no navegador -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>MercadoSeguro MZ | Produtos à Venda</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #10b981;
+            --mpesa: #e11d48;
+            --emola: #f97316;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tab-btn {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: auto;
+        }
+        .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #052e16; }
+
+        .security-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            border: 1px solid #34d399;
+        }
+
+        main { max-width: 1120px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .toolbar input, .toolbar select {
+            padding: 0.7rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 0.95rem;
+        }
+        .toolbar input { flex: 1; min-width: 220px; }
+
+        .card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { color: var(--primary); margin-bottom: 0.85rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+        }
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 1 / 1;
+        }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .remove-img {
+            position: absolute;
+            top: 4px; right: 4px;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15,23,42,0.8);
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .fee-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        .fee-box.manager-free {
+            background: #ecfdf5;
+            border-left-color: #059669;
+        }
+
+        .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+        .pay-option {
+            border: 2px solid #cbd5e1;
+            padding: 0.7rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .pay-option.active-mpesa { border-color: var(--mpesa); background: #fff1f2; color: var(--mpesa); }
+        .pay-option.active-emola { border-color: var(--emola); background: #fff7ed; color: var(--emola); }
+
+        button.primary-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.primary-btn:hover { background: #1e293b; }
+        button.danger-btn {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.secondary-btn {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 1.1rem;
+        }
+        .product-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .product-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+        .product-thumb {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+        .product-body { padding: 0.95rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+        .verified-tag {
+            font-size: 0.75rem;
+            color: #059669;
+            background: #d1fae5;
+            padding: 2px 8px;
+            border-radius: 999px;
+            align-self: flex-start;
+            font-weight: 600;
+        }
+        .manager-tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .product-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: auto; }
+        .muted { color: var(--muted); font-size: 0.86rem; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem;
+        }
+        .manager-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .panel-section {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .detail-gallery { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+        .detail-gallery img { height: 210px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+        .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+        .btn-link {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .btn-wa { background: #16a34a; }
+        .btn-call { background: var(--primary); }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem 2.5rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><strong>MercadoSeguro MZ</strong></div>
+    <nav class="nav-tabs" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Produtos à Venda</button>
+        <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Venda</button>
+        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">Gerência</button>
+    </nav>
+    <div class="security-badge" id="headerStatus">🔒 Verificação M-Pesa / e-Mola</div>
+</header>
+
+<main>
+    <!-- PÁGINA 1: PRODUTOS À VENDA -->
+    <section id="page-shop" class="page active">
+        <h1>Produtos à Venda</h1>
+        <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Pesquisar por nome, localização ou descrição...">
+            <select id="categoryFilter">
+                <option value="all">Todas as categorias</option>
+                <option value="Eletrónicos">Eletrónicos</option>
+                <option value="Moda">Moda</option>
+                <option value="Casa">Casa</option>
+                <option value="Serviços">Serviços</option>
+                <option value="Outros">Outros</option>
+            </select>
+        </div>
+        <div class="products-grid" id="productsList"></div>
+    </section>
+
+    <!-- PÁGINA 2: PUBLICAR VENDA COM UPLOAD DE FOTOS -->
+    <section id="page-post" class="page">
+        <div class="card">
+            <h2>Publicar Novo Produto</h2>
+            <form id="postForm" autocomplete="off">
+                <input type="hidden" id="csrf_token" value="9f86d081884c7d659a2feaa0c55ad015">
+
+                <div class="form-group">
+                    <label for="title">Título do Produto</label>
+                    <input type="text" id="title" maxlength="60" placeholder="Ex: iPhone 13 Pro 128GB" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+                    <select id="category" required>
+                        <option value="Eletrónicos">Eletrónicos</option>
+                        <option value="Moda">Moda</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Serviços">Serviços</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Preço de Venda (MZN)</label>
+                    <input type="number" id="price" min="50" max="5000000" placeholder="Ex: 35000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sellerPhone">Seu Contacto (WhatsApp/Chamadas)</label>
+                    <input type="tel" id="sellerPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descrição e Localização</label>
+                    <textarea id="description" rows="3" maxlength="300" placeholder="Estado do produto, bairro/cidade..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photoInput">Fotos do Produto (até 4 imagens, máx. 5MB cada)</label>
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple>
+                    <div class="preview-grid" id="photoPreview"></div>
+                </div>
+
+                <div class="fee-box" id="feeBox">
+                    <div>Taxa de publicação (<strong id="feeRateLabel">5%</strong>):</div>
+                    <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
+                        A pagar agora: <span id="commissionDisplay">0.00</span> MZN
+                    </div>
+                    <small class="muted" id="feeHint"></small>
+                </div>
+
+                <div id="sellerPaymentFields">
+                    <label>Pagar taxa via Carteira Móvel:</label>
+                    <div class="payment-methods">
+                        <div class="pay-option active-mpesa" id="btnMpesa" onclick="selectWallet('mpesa')">M-Pesa (84/85)</div>
+                        <div class="pay-option" id="btnEmola" onclick="selectWallet('emola')">e-Mola (86/87)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payPhone">Número da Conta M-Pesa / e-Mola do Vendedor</label>
+                        <input type="tel" id="payPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX">
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn" id="submitPostBtn">Pagar Taxa & Publicar Anúncio</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PÁGINA 3: GERÊNCIA (DADOS DO GERENTE + E-MOLA DE DESTINO) -->
+    <section id="page-manager" class="page">
+        <div class="card" id="managerAuthCard">
+            <h2 id="managerAuthTitle">Configurar Conta da Gerência</h2>
+            <p class="muted" id="managerAuthDesc" style="margin-bottom:1rem;">
+                Registe os seus dados de gerente e uma chave de acesso forte (mín. 10 caracteres). A chave é guardada apenas como hash SHA-256 com salt neste navegador.
+            </p>
+            <form id="managerAuthForm" autocomplete="off">
+                <div class="form-group" id="managerNameGroup">
+                    <label for="managerName">Nome do Gerente</label>
+                    <input type="text" id="managerName" maxlength="80" placeholder="Ex: João Macamo" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerEmail">E-mail da Gerência</label>
+                    <input type="email" id="managerEmail" placeholder="gerencia@exemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerKey">Chave de Acesso</label>
+                    <input type="password" id="managerKey" minlength="10" placeholder="Mínimo 10 caracteres" required>
+                </div>
+                <button type="submit" class="primary-btn" id="managerAuthSubmit">Guardar e Entrar na Gerência</button>
+            </form>
+            <p class="muted" id="managerLockMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
+        </div>
+
+        <div class="card" id="managerPanel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <div>
+                    <h2>Painel da Gerência</h2>
+                    <p class="muted">
+                        Gerente: <strong id="managerNameDisplay"></strong> •
+                        Conta: <strong id="managerEmailDisplay"></strong> •
+                        <strong>Isento de taxa para publicar</strong>
+                    </p>
+                </div>
+                <button type="button" class="secondary-btn" onclick="logoutManager()">Sair</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="muted">Anúncios ativos</div>
+                    <strong style="font-size:1.35rem;" id="statCount">0</strong>
+                </div>
+                <div class="stat-box">
+                    <div class="muted">Comissões registadas</div>
+                    <strong style="font-size:1.35rem;color:var(--accent);" id="statFees">0.00 MZN</strong>
+                </div>
+                <div class="stat-box">
+                    <div class="muted">e-Mola de destino</div>
+                    <strong style="font-size:1.2rem;color:var(--emola);" id="statEmola">Não definido</strong>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Dados da Conta da Gerência & Recebimento</h3>
+                <form id="payoutConfigForm" autocomplete="off">
+                    <div class="form-group">
+                        <label for="managerProfileName">Nome do Gerente</label>
+                        <input type="text" id="managerProfileName" maxlength="80" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="managerPhoneInput">Contacto da Gerência (opcional)</label>
+                        <input type="tel" id="managerPhoneInput" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="managerEmolaInput">Número e-Mola onde as comissões caem (86 ou 87)</label>
+                        <input type="tel" id="managerEmolaInput" pattern="^(86|87)[0-9]{7}$" placeholder="Ex: 861234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="commissionRateInput">Percentagem de comissão para outros vendedores (%)</label>
+                        <input type="number" id="commissionRateInput" min="0" max="50" step="0.5" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Guardar Dados da Gerência</button>
+                </form>
+                <p class="muted" id="payoutSaveMsg" style="margin-top:0.5rem;color:#059669;"></p>
+            </div>
+
+            <div class="panel-section" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="button" class="secondary-btn" onclick="exportProductsJSON()">Exportar JSON</button>
+                <button type="button" class="danger-btn" onclick="resetManagerCredentials()">Redefinir Dados da Gerência</button>
+            </div>
+
+            <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Anúncios</h3>
+                <div id="managerProductsList"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    MercadoSeguro MZ • Compra e venda em Moçambique (M-Pesa & e-Mola)
+</footer>
+
+<!-- MODAL USSD -->
+<div class="modal" id="ussdModal">
+    <div class="modal-content" style="text-align: center;">
+        <h3>Confirme no seu Telemóvel</h3>
+        <p style="margin: 1rem 0;" id="modalMessage"></p>
+        <p class="muted" style="margin-bottom: 1rem;">Nunca partilhe o seu PIN com ninguém.</p>
+        <button type="button" class="primary-btn" onclick="confirmSimulatedPayment()">Simular PIN Inserido (Teste)</button>
+        <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('ussdModal')">Cancelar</button>
+    </div>
+</div>
+
+<!-- MODAL DETALHES DO PRODUTO -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <div id="detailContent"></div>
+        <button type="button" style="margin-top:0.8rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('detailModal')">Fechar</button>
+    </div>
+</div>
+
+<script>
+    const DEFAULT_COMMISSION_RATE = 0.05;
+    const MAX_PHOTOS = 4;
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const STORAGE_KEY = 'mercadoseguro_mz_products_v1';
+    const MANAGER_KEY = 'mercadoseguro_mz_manager_v1';
+    const LOCKOUT_KEY = 'mercadoseguro_mz_lockout_v1';
+    const SETTINGS_KEY = 'mercadoseguro_mz_settings_v1';
+
+    let selectedMethod = 'mpesa';
+    let pendingProduct = null;
+    let uploadedPhotos = [];
+    let managerAuthenticated = false;
+
+    const DEFAULT_PRODUCTS = [
+        {
+            id: 'demo-1',
+            title: 'Portátil HP EliteBook',
+            category: 'Eletrónicos',
+            price: 28500,
+            sellerPhone: '840000000',
+            description: 'Core i7, 16GB RAM, SSD 512GB. Maputo Cidade (Sommerschield).',
+            fee: '1425.00',
+            isManagerPost: false,
+            photos: []
+        }
+    ];
+
+    function sanitizeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = String(str ?? '');
+        return div.innerHTML;
+    }
+
+    function getSettings() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+            return {
+                emolaPayout: typeof raw.emolaPayout === 'string' ? raw.emolaPayout : '',
+                managerPhone: typeof raw.managerPhone === 'string' ? raw.managerPhone : '',
+                commissionRate: typeof raw.commissionRate === 'number' && raw.commissionRate >= 0 && raw.commissionRate <= 0.5
+                    ? raw.commissionRate
+                    : DEFAULT_COMMISSION_RATE
+            };
+        } catch {
+            return { emolaPayout: '', managerPhone: '', commissionRate: DEFAULT_COMMISSION_RATE };
+        }
+    }
+
+    function saveSettings(settings) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+
+    function updatePostFormForRole() {
+        const settings = getSettings();
+        const ratePct = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
+        const feeBox = document.getElementById('feeBox');
+        const rateLabel = document.getElementById('feeRateLabel');
+        const feeHint = document.getElementById('feeHint');
+        const paymentFields = document.getElementById('sellerPaymentFields');
+        const payPhoneInput = document.getElementById('payPhone');
+        const submitBtn = document.getElementById('submitPostBtn');
+        const headerStatus = document.getElementById('headerStatus');
+        const creds = getManagerCreds();
+
+        if (managerAuthenticated) {
+            const mgrName = creds?.name ? ` (${creds.name})` : '';
+            headerStatus.textContent = `🛡️ Gerência${mgrName} • Isento de Taxa`;
+            feeBox.classList.add('manager-free');
+            rateLabel.textContent = '0% (Gerência - Isento)';
+            document.getElementById('commissionDisplay').textContent = '0.00';
+            feeHint.textContent = 'Como gerente da conta, está isento de pagar taxa de publicação.';
+            paymentFields.style.display = 'none';
+            payPhoneInput.required = false;
+            submitBtn.textContent = 'Publicar Anúncio (Isento - Gerência)';
+        } else {
+            headerStatus.textContent = '🔒 Verificação M-Pesa / e-Mola';
+            feeBox.classList.remove('manager-free');
+            rateLabel.textContent = `${ratePct}%`;
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            document.getElementById('commissionDisplay').textContent = (price * settings.commissionRate).toFixed(2);
+            const destText = settings.emolaPayout
+                ? `Comissão enviada para e-Mola ${settings.emolaPayout}.`
+                : 'Aguardando configuração da conta e-Mola da gerência.';
+            feeHint.textContent = `O anúncio só fica visível após confirmação no telemóvel. ${destText}`;
+            paymentFields.style.display = 'block';
+            payPhoneInput.required = true;
+            submitBtn.textContent = 'Pagar Taxa & Publicar Anúncio';
+        }
+    }
+
+    function switchPage(page) {
+        document.getElementById('page-shop').classList.toggle('active', page === 'shop');
+        document.getElementById('page-post').classList.toggle('active', page === 'post');
+        document.getElementById('page-manager').classList.toggle('active', page === 'manager');
+
+        document.getElementById('tabShop').classList.toggle('active', page === 'shop');
+        document.getElementById('tabPost').classList.toggle('active', page === 'post');
+        document.getElementById('tabManager').classList.toggle('active', page === 'manager');
+
+        if (page === 'shop') renderProducts();
+        if (page === 'post') updatePostFormForRole();
+        if (page === 'manager') syncManagerUI();
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+
+    function loadProducts() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [...DEFAULT_PRODUCTS];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [...DEFAULT_PRODUCTS];
+        } catch {
+            return [...DEFAULT_PRODUCTS];
+        }
+    }
+
+    function saveProducts(list) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {
+            alert('Limite de armazenamento do navegador atingido. Tente publicar com menos fotos.');
+        }
+    }
+
+    // --- Segurança da Gerência (SHA-256 + salt) ---
+    function randomHex(bytes = 16) {
+        const arr = new Uint8Array(bytes);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashKey(email, key, salt) {
+        const enc = new TextEncoder();
+        const data = enc.encode(`${email.toLowerCase().trim()}:${salt}:${key}`);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getManagerCreds() {
+        try {
+            return JSON.parse(localStorage.getItem(MANAGER_KEY) || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    function getLockout() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
+        } catch {
+            return { fails: 0, until: 0 };
+        }
+    }
+
+    function syncManagerUI() {
+        const creds = getManagerCreds();
+        const authCard = document.getElementById('managerAuthCard');
+        const panel = document.getElementById('managerPanel');
+        const nameGroup = document.getElementById('managerNameGroup');
+        const nameInput = document.getElementById('managerName');
+        const title = document.getElementById('managerAuthTitle');
+        const desc = document.getElementById('managerAuthDesc');
+        const submit = document.getElementById('managerAuthSubmit');
+
+        if (creds && managerAuthenticated) {
+            authCard.style.display = 'none';
+            panel.style.display = 'block';
+            document.getElementById('managerNameDisplay').textContent = creds.name || 'Gerente';
+            document.getElementById('managerEmailDisplay').textContent = creds.email;
+            const settings = getSettings();
+            document.getElementById('managerProfileName').value = creds.name || '';
+            document.getElementById('managerPhoneInput').value = settings.managerPhone || '';
+            document.getElementById('managerEmolaInput').value = settings.emolaPayout || '';
+            document.getElementById('commissionRateInput').value = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
+            renderManagerPanel();
+            updatePostFormForRole();
+            return;
+        }
+
+        authCard.style.display = 'block';
+        panel.style.display = 'none';
+        updatePostFormForRole();
+
+        if (!creds) {
+            nameGroup.style.display = 'block';
+            nameInput.required = true;
+            title.textContent = 'Configurar Conta da Gerência';
+            desc.textContent = 'Registe os seus dados de gerente e uma chave de acesso forte (mín. 10 caracteres).';
+            submit.textContent = 'Guardar e Entrar na Gerência';
+        } else {
+            nameGroup.style.display = 'none';
+            nameInput.required = false;
+            title.textContent = 'Entrar na Gerência';
+            desc.textContent = 'Confirme o e-mail da gerência e a sua chave de acesso.';
+            submit.textContent = 'Desbloquear Gerência';
+        }
+    }
+
+    document.getElementById('managerAuthForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const lockMsg = document.getElementById('managerLockMsg');
+        lockMsg.textContent = '';
+
+        const lock = getLockout();
+        if (Date.now() < lock.until) {
+            const secs = Math.ceil((lock.until - Date.now()) / 1000);
+            lockMsg.textContent = `Muitas tentativas. Aguarde ${secs}s.`;
+            return;
+        }
+
+        const name = document.getElementById('managerName').value.trim();
+        const email = document.getElementById('managerEmail').value.trim().toLowerCase();
+        const key = document.getElementById('managerKey').value;
+        const creds = getManagerCreds();
+
+        if (!creds) {
+            const salt = randomHex(16);
+            const digest = await hashKey(email, key, salt);
+            localStorage.setItem(MANAGER_KEY, JSON.stringify({ name: name || 'Gerente', email, salt, digest }));
+            localStorage.removeItem(LOCKOUT_KEY);
+            managerAuthenticated = true;
+            this.reset();
+            syncManagerUI();
+            return;
+        }
+
+        const digest = await hashKey(email, key, creds.salt);
+        if (email === creds.email && digest === creds.digest) {
+            localStorage.removeItem(LOCKOUT_KEY);
+            managerAuthenticated = true;
+            this.reset();
+            syncManagerUI();
+        } else {
+            const fails = (lock.fails || 0) + 1;
+            const until = fails >= 3 ? Date.now() + 30000 : 0;
+            localStorage.setItem(LOCKOUT_KEY, JSON.stringify({ fails, until }));
+            lockMsg.textContent = fails >= 3
+                ? 'Chave incorreta. Bloqueado por 30 segundos.'
+                : 'E-mail ou chave de acesso incorretos.';
+        }
+    });
+
+    document.getElementById('payoutConfigForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!managerAuthenticated) return;
+
+        const creds = getManagerCreds();
+        const newName = document.getElementById('managerProfileName').value.trim();
+        const managerPhone = document.getElementById('managerPhoneInput').value.trim();
+        const emolaPayout = document.getElementById('managerEmolaInput').value.trim();
+        const ratePct = parseFloat(document.getElementById('commissionRateInput').value);
+
+        if (!newName) {
+            alert('Insira o nome do gerente.');
+            return;
+        }
+        if (managerPhone && !/^(84|85|86|87)[0-9]{7}$/.test(managerPhone)) {
+            alert('Contacto da gerência inválido (use 9 dígitos: 84, 85, 86 ou 87).');
+            return;
+        }
+        if (!/^(86|87)[0-9]{7}$/.test(emolaPayout)) {
+            alert('Insira um número e-Mola válido (86 ou 87, 9 dígitos).');
+            return;
+        }
+        if (Number.isNaN(ratePct) || ratePct < 0 || ratePct > 50) {
+            alert('A comissão deve estar entre 0% e 50%.');
+            return;
+        }
+
+        if (creds) {
+            localStorage.setItem(MANAGER_KEY, JSON.stringify({ ...creds, name: newName }));
+        }
+
+        saveSettings({ emolaPayout, managerPhone, commissionRate: ratePct / 100 });
+        document.getElementById('payoutSaveMsg').textContent = 'Dados da gerência, e-Mola e taxa guardados com sucesso.';
+        syncManagerUI();
+    });
+
+    function logoutManager() {
+        managerAuthenticated = false;
+        syncManagerUI();
+    }
+
+    function resetManagerCredentials() {
+        if (!managerAuthenticated) return;
+        if (!confirm('Remover dados e chave da gerência deste navegador?')) return;
+        localStorage.removeItem(MANAGER_KEY);
+        managerAuthenticated = false;
+        syncManagerUI();
+    }
+
+    function deleteProduct(id) {
+        if (!managerAuthenticated) return;
+        const next = loadProducts().filter(p => p.id !== id);
+        saveProducts(next);
+        renderManagerPanel();
+        renderProducts();
+    }
+
+    function exportProductsJSON() {
+        if (!managerAuthenticated) return;
+        const creds = getManagerCreds();
+        const payload = {
+            manager: creds ? { name: creds.name, email: creds.email } : null,
+            settings: getSettings(),
+            products: loadProducts()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mercadoseguro-mz-gerencia.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function renderManagerPanel() {
+        const products = loadProducts();
+        const settings = getSettings();
+        const totalFees = products.reduce((acc, p) => acc + (parseFloat(p.fee) || 0), 0);
+        document.getElementById('statCount').textContent = String(products.length);
+        document.getElementById('statFees').textContent = `${totalFees.toFixed(2)} MZN`;
+        document.getElementById('statEmola').textContent = settings.emolaPayout || 'Não definido';
+
+        const list = document.getElementById('managerProductsList');
+        if (!products.length) {
+            list.innerHTML = '<p class="muted">Sem anúncios.</p>';
+            return;
+        }
+        list.innerHTML = products.map(p => `
+            <div class="manager-row">
+                <div>
+                    <strong>${sanitizeHTML(p.title)}</strong>
+                    <div class="muted">${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.isManagerPost ? 'Gerência (Isento)' : `Taxa: ${sanitizeHTML(p.fee)} MZN`} • Tel: ${sanitizeHTML(p.sellerPhone)}</div>
+                </div>
+                <button type="button" class="danger-btn" onclick="deleteProduct('${sanitizeHTML(p.id)}')">Apagar</button>
+            </div>
+        `).join('');
+    }
+
+    // --- Upload & Compressão ---
+    function compressImageToDataURL(file, maxSide = 800, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = reject;
+                img.src = reader.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    document.getElementById('photoInput').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+            if (uploadedPhotos.length >= MAX_PHOTOS) {
+                alert(`Máximo de ${MAX_PHOTOS} fotos por anúncio.`);
+                break;
+            }
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                alert(`${file.name}: use apenas JPG, PNG ou WEBP.`);
+                continue;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+                alert(`${file.name}: excede 5MB.`);
+                continue;
+            }
+            const compressed = await compressImageToDataURL(file);
+            uploadedPhotos.push(compressed);
+        }
+        e.target.value = '';
+        renderPhotoPreviews();
+    });
+
+    function removePhoto(index) {
+        uploadedPhotos.splice(index, 1);
+        renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+        const box = document.getElementById('photoPreview');
+        box.innerHTML = uploadedPhotos.map((src, idx) => `
+            <div class="preview-item">
+                <img src="${src}" alt="Pré-visualização ${idx + 1}">
+                <button type="button" class="remove-img" onclick="removePhoto(${idx})" aria-label="Remover foto">×</button>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('price').addEventListener('input', function () {
+        if (managerAuthenticated) {
+            document.getElementById('commissionDisplay').textContent = '0.00';
+            return;
+        }
+        const price = parseFloat(this.value) || 0;
+        const { commissionRate } = getSettings();
+        document.getElementById('commissionDisplay').textContent = (price * commissionRate).toFixed(2);
+    });
+
+    function selectWallet(method) {
+        selectedMethod = method;
+        document.getElementById('btnMpesa').className = method === 'mpesa' ? 'pay-option active-mpesa' : 'pay-option';
+        document.getElementById('btnEmola').className = method === 'emola' ? 'pay-option active-emola' : 'pay-option';
+    }
+
+    function finalizeProductPublish(product) {
+        const products = loadProducts();
+        products.unshift(product);
+        saveProducts(products);
+
+        document.getElementById('postForm').reset();
+        document.getElementById('commissionDisplay').textContent = '0.00';
+        uploadedPhotos = [];
+        renderPhotoPreviews();
+        pendingProduct = null;
+        updatePostFormForRole();
+        switchPage('shop');
+    }
+
+    document.getElementById('postForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const title = document.getElementById('title').value.trim();
+        const category = document.getElementById('category').value;
+        const price = parseFloat(document.getElementById('price').value);
+        const sellerPhone = document.getElementById('sellerPhone').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const csrfToken = document.getElementById('csrf_token').value;
+        const settings = getSettings();
+
+        if (managerAuthenticated) {
+            finalizeProductPublish({
+                id: String(Date.now()),
+                title, category, price, sellerPhone, description,
+                fee: '0.00',
+                payPhone: 'ISENTO (GERÊNCIA)',
+                isManagerPost: true,
+                csrfToken,
+                photos: [...uploadedPhotos]
+            });
+            return;
+        }
+
+        const payPhone = document.getElementById('payPhone').value.trim();
+        if (!/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+            alert('Insira um número válido de 9 dígitos (84, 85, 86 ou 87).');
+            return;
+        }
+        if (selectedMethod === 'mpesa' && !/^(84|85)/.test(payPhone)) {
+            alert('Para M-Pesa, insira um número Vodacom (84 ou 85).');
+            return;
+        }
+        if (selectedMethod === 'emola' && !/^(86|87)/.test(payPhone)) {
+            alert('Para e-Mola, insira um número Movitel (86 ou 87).');
+            return;
+        }
+
+        const fee = (price * settings.commissionRate).toFixed(2);
+        pendingProduct = {
+            id: String(Date.now()),
+            title, category, price, sellerPhone, description, fee, payPhone,
+            isManagerPost: false,
+            csrfToken,
+            photos: [...uploadedPhotos]
+        };
+
+        const destInfo = settings.emolaPayout
+            ? `<br><span class="muted">Destino da comissão: e-Mola <strong>${sanitizeHTML(settings.emolaPayout)}</strong></span>`
+            : '';
+
+        document.getElementById('modalMessage').innerHTML =
+            `Enviámos um pedido <strong>${selectedMethod.toUpperCase()}</strong> de <strong>${fee} MZN</strong> para <strong>${sanitizeHTML(payPhone)}</strong>.${destInfo}`;
+        document.getElementById('ussdModal').classList.add('open');
+    });
+
+    function confirmSimulatedPayment() {
+        if (!pendingProduct) return;
+        closeModal('ussdModal');
+        finalizeProductPublish(pendingProduct);
+    }
+
+    function openDetail(id) {
+        const product = loadProducts().find(p => p.id === id);
+        if (!product) return;
+
+        const gallery = (product.photos && product.photos.length)
+            ? `<div class="detail-gallery">${product.photos.map(src => `<img src="${src}" alt="${sanitizeHTML(product.title)}">`).join('')}</div>`
+            : '';
+
+        const phoneClean = encodeURIComponent('258' + product.sellerPhone);
+        const msg = encodeURIComponent(`Olá, vi o anúncio "${product.title}" no MercadoSeguro MZ.`);
+        const badge = product.isManagerPost
+            ? `<span class="verified-tag manager-tag">★ Publicado pela Gerência</span>`
+            : `<span class="verified-tag">✓ Taxa Paga (${sanitizeHTML(product.fee)} MZN)</span>`;
+
+        document.getElementById('detailContent').innerHTML = `
+            ${badge}
+            <h2 style="margin-top:0.5rem;">${sanitizeHTML(product.title)}</h2>
+            <p class="muted">${sanitizeHTML(product.category)}</p>
+            ${gallery}
+            <p style="margin:0.6rem 0;">${sanitizeHTML(product.description)}</p>
+            <div class="product-price" style="margin:0.75rem 0;">${Number(product.price).toLocaleString('pt-MZ')} MZN</div>
+            <p class="muted">Contacto: ${sanitizeHTML(product.sellerPhone)}</p>
+            <div class="actions-row">
+                <a class="btn-link btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phoneClean}?text=${msg}">WhatsApp</a>
+                <a class="btn-link btn-call" href="tel:+258${encodeURIComponent(product.sellerPhone)}">Ligar</a>
+            </div>
+        `;
+        document.getElementById('detailModal').classList.add('open');
+    }
+
+    function renderProducts() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const category = document.getElementById('categoryFilter').value;
+        const grid = document.getElementById('productsList');
+
+        const filtered = loadProducts().filter(p => {
+            const matchCat = category === 'all' || p.category === category;
+            const text = `${p.title} ${p.description} ${p.category}`.toLowerCase();
+            return matchCat && (!query || text.includes(query));
+        });
+
+        if (!filtered.length) {
+            grid.innerHTML = `<p class="muted">Nenhum produto encontrado.</p>`;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(p => {
+            const thumb = (p.photos && p.photos[0])
+                ? `<img class="product-thumb" src="${p.photos[0]}" alt="${sanitizeHTML(p.title)}">`
+                : `<div class="product-thumb" style="display:flex;align-items:center;justify-content:center;color:#64748b;">Sem foto</div>`;
+            const tag = p.isManagerPost
+                ? `<span class="verified-tag manager-tag">★ Gerência</span>`
+                : `<span class="verified-tag">✓ Taxa Paga</span>`;
+            return `
+                <article class="product-item" onclick="openDetail('${sanitizeHTML(p.id)}')">
+                    ${thumb}
+                    <div class="product-body">
+                        ${tag}
+                        <h3 style="font-size:1rem;">${sanitizeHTML(p.title)}</h3>
+                        <p class="muted">${sanitizeHTML(p.description)}</p>
+                        <div class="product-price">${Number(p.price).toLocaleString('pt-MZ')} MZN</div>
+                        <small class="muted">Contacto: ${sanitizeHTML(p.sellerPhone)}</small>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.getElementById('categoryFilter').addEventListener('change', renderProducts);
+
+    updatePostFormForRole();
+    renderProducts();
+</script>
+</body>
+</html>
