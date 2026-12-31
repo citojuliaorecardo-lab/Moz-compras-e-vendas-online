@@ -105,7 +105,7 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-            max-width: 840px;
+            max-width: 860px;
             margin: 0 auto;
         }
 
@@ -159,7 +159,7 @@
             margin: 1rem 0;
             border-left: 4px solid var(--accent);
         }
-        .fee-box.manager-free { background: #ecfdf5; border-left-color: #059669; }
+        .fee-box.admin-free { background: #ecfdf5; border-left-color: #059669; }
         .code-box {
             background: #fffbeb;
             border: 1px dashed #d97706;
@@ -274,7 +274,7 @@
         .tags-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
         .verified-tag { font-size: 0.74rem; color: #059669; background: #d1fae5; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
         .cat-tag { background: #f1f5f9; color: #334155; }
-        .manager-tag { background: #dbeafe; color: #1d4ed8; }
+        .admin-tag { background: #dbeafe; color: #1d4ed8; }
         .complaint-tag { background: #fee2e2; color: #b91c1c; }
         .resolved-tag { background: #dcfce7; color: #15803d; }
         .job-tag { background: #e0e7ff; color: #3730a3; }
@@ -347,9 +347,9 @@
         <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Anúncio</button>
         <button type="button" class="tab-btn" id="tabJobs" onclick="switchPage('jobs')">💼 Emprego & Vagas</button>
         <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
-        <button type="button" class="tab-btn" id="tabManager" onclick="requestManagerAccess('manager')">🔒 Gerente (<span id="hdrPendingBadge">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabAdmin" onclick="requestAdminAccess('admin')">🛡️ Admin (<span id="hdrPendingBadge">0</span>)</button>
     </nav>
-    <div class="security-badge" id="headerStatus">🔒 Área Restrita</div>
+    <div class="security-badge" id="headerStatus">🔒 Admin Restrito</div>
 </header>
 
 <main>
@@ -449,11 +449,11 @@
                 </div>
 
                 <div class="fee-box" id="feeBox">
-                    <div>Taxa de publicação (<strong id="feeRateLabel">5%</strong>):</div>
+                    <div>Comissão de publicação (<strong id="feeRateLabel">5%</strong>):</div>
                     <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
-                        Taxa a transferir: <span id="commissionDisplay">0.00</span> MZN
+                        Valor a transferir: <span id="commissionDisplay">0.00</span> MZN
                     </div>
-                    <small class="muted" id="feeHint">Após enviar o pedido, o gerente confirma o recebimento e gera um código de liberação para você publicar.</small>
+                    <small class="muted" id="feeHint">Após enviar, o administrador confirma o recebimento e gera o código de aprovação.</small>
                 </div>
 
                 <div id="sellerPaymentFields">
@@ -469,7 +469,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="primary-btn" id="submitPostBtn">Solicitar Código de Publicação</button>
+                <button type="submit" class="primary-btn" id="submitPostBtn">Solicitar Código de Aprovação</button>
             </form>
         </div>
     </section>
@@ -503,7 +503,7 @@
             <div class="card">
                 <h2>Anunciar Vaga de Emprego (Para Empresas)</h2>
                 <p class="muted" style="margin-bottom:1rem;">
-                    A vaga só entra na lista pública após o gerente confirmar o recebimento e fornecer o código de liberação.
+                    A vaga entra na lista pública após confirmação e código de aprovação do administrador.
                 </p>
                 <form id="jobPostForm" autocomplete="off">
                     <div class="form-row">
@@ -550,9 +550,9 @@
                     </div>
 
                     <div class="fee-box" id="jobFeeBox">
-                        <div>Taxa de publicação de vaga (<strong id="jobFeeRateLabel">5%</strong> sobre salário base):</div>
+                        <div>Comissão de vaga (<strong id="jobFeeRateLabel">5%</strong> sobre salário base):</div>
                         <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
-                            Taxa a transferir: <span id="jobCommissionDisplay">0.00</span> MZN
+                            Valor a transferir: <span id="jobCommissionDisplay">0.00</span> MZN
                         </div>
                         <small class="muted" id="jobFeeHint"></small>
                     </div>
@@ -569,7 +569,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="primary-btn" id="submitJobBtn">Solicitar Código para Publicar Vaga</button>
+                    <button type="submit" class="primary-btn" id="submitJobBtn">Solicitar Código de Aprovação</button>
                 </form>
             </div>
         </div>
@@ -580,7 +580,7 @@
                     <h2 style="margin:0;">Candidaturas & Pedidos de Emprego</h2>
                     <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">+ Escrever o que procura</button>
                 </div>
-                <p class="muted" style="margin-bottom:0.8rem;">Histórico de candidaturas confirmadas por código de liberação.</p>
+                <p class="muted" style="margin-bottom:0.8rem;">Histórico de candidaturas aprovadas por código.</p>
                 <div id="applicationsList"></div>
             </div>
         </div>
@@ -634,22 +634,14 @@
         </div>
     </section>
 
-    <!-- PÁGINA 5: GERENTE (ÁREA RESTRITA) -->
-    <section id="page-manager" class="page">
-        <div class="card" id="managerSetupCard" style="display:none;">
-            <h2>Configurar Conta do Gerente (Apenas 1 vez)</h2>
+    <!-- PÁGINA 5: PAINEL DO ADMINISTRADOR (RESTRITO) -->
+    <section id="page-admin" class="page">
+        <div class="card" id="adminSetupCard" style="display:none;">
+            <h2>Configurar Administrador (Apenas 1 vez)</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Dados pré-preenchidos para <strong>Crimildo Julião Mapasse</strong>. Defina a sua senha privada para concluir.
+                Defina a senha restrita do administrador e as contas de recebimento.
             </p>
-            <form id="managerSetupForm" autocomplete="off">
-                <div class="form-group">
-                    <label for="setupName">Nome do Gerente</label>
-                    <input type="text" id="setupName" maxlength="80" value="Crimildo Julião Mapasse" required>
-                </div>
-                <div class="form-group">
-                    <label for="setupEmail">E-mail da Gerência</label>
-                    <input type="email" id="setupEmail" value="gerente@mercadoseguro.mz" required>
-                </div>
+            <form id="adminSetupForm" autocomplete="off">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="setupMpesa">M-Pesa de destino (84 ou 85)</label>
@@ -662,95 +654,87 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="setupRate">Comissão para outros vendedores/empresas (%)</label>
+                        <label for="setupRate">Comissão de postagens (%)</label>
                         <input type="number" id="setupRate" min="0" max="50" step="0.5" value="5" required>
                     </div>
                     <div class="form-group">
-                        <label for="setupAppFee">Taxa de candidatura / pedido de emprego (MZN)</label>
+                        <label for="setupAppFee">Taxa de candidatura / pedido (MZN)</label>
                         <input type="number" id="setupAppFee" min="0" max="50000" step="10" value="500" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="setupPassword">Criar Senha Privada (mín. 8 caracteres)</label>
+                    <label for="setupPassword">Senha do Administrador (mín. 8 caracteres)</label>
                     <input type="password" id="setupPassword" minlength="8" placeholder="Crie uma senha forte" required>
                 </div>
-                <button type="submit" class="primary-btn">Guardar Dados & Entrar como Gerente</button>
+                <button type="submit" class="primary-btn">Ativar Painel do Administrador</button>
             </form>
-            <p class="muted" id="setupErrorMsg" style="margin-top:0.6rem;color:var(--danger);"></p>
         </div>
 
-        <div class="card" id="managerLoginCard" style="display:none;">
-            <h2>🔒 Área Restrita do Gerente</h2>
+        <div class="card" id="adminLoginCard" style="display:none;">
+            <h2>🛡️ Acesso Restrito do Administrador</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Acesso exclusivo para <strong>Crimildo Julião Mapasse</strong>. Ninguém mais tem acesso.<br>
-                Contas de depósito: M-Pesa <strong id="loginSavedMpesa">842067206</strong> • e-Mola <strong id="loginSavedEmola">862272703</strong>.
+                Digite a senha para confirmar pagamentos, gerar códigos de aprovação, aprovar postagens e ajustar comissões.
             </p>
-            <form id="managerLoginForm" autocomplete="off">
+            <form id="adminLoginForm" autocomplete="off">
                 <div class="form-group">
-                    <label for="loginPassword">Senha do Gerente</label>
-                    <input type="password" id="loginPassword" placeholder="Digite a sua senha" required>
+                    <label for="loginPassword">Senha do Administrador</label>
+                    <input type="password" id="loginPassword" placeholder="Digite a senha" required>
                 </div>
-                <button type="submit" class="primary-btn">Desbloquear Área do Gerente</button>
+                <button type="submit" class="primary-btn">Entrar no Painel Admin</button>
             </form>
             <p class="muted" id="loginErrorMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
         </div>
 
-        <div class="card" id="managerPanel" style="display:none;">
+        <div class="card" id="adminPanel" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
-                    <h2>Painel Restrito do Gerente</h2>
-                    <p class="muted">
-                        <strong id="panelMgrName"></strong> • <span id="panelMgrEmail"></span> • <strong>Isento de taxa</strong>
-                    </p>
+                    <h2>Painel do Administrador</h2>
+                    <p class="muted">Aprovação de postagens, códigos de confirmação e ajuste de comissões.</p>
                 </div>
                 <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                    <button type="button" class="secondary-btn" onclick="copyRestrictedManagerLink()">🔗 Copiar Link Restrito</button>
-                    <button type="button" class="secondary-btn" onclick="logoutManager()">Bloquear / Sair</button>
+                    <button type="button" class="secondary-btn" onclick="copyRestrictedAdminLink()">🔗 Link Restrito Admin</button>
+                    <button type="button" class="secondary-btn" onclick="logoutAdmin()">Bloquear</button>
                 </div>
             </div>
             <p class="muted" id="restrictedLinkMsg" style="margin-top:0.4rem;color:#059669;"></p>
 
             <div class="stats-grid">
                 <div class="stat-box">
-                    <div class="muted">Pendentes de código</div>
+                    <div class="muted">Pendentes</div>
                     <strong style="font-size:1.35rem;color:var(--warning);" id="statPending">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Anúncios ativos</div>
-                    <strong style="font-size:1.35rem;" id="statCount">0</strong>
+                    <div class="muted">Comissão atual</div>
+                    <strong style="font-size:1.35rem;color:var(--info);" id="statRate">5%</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Vagas ativas</div>
-                    <strong style="font-size:1.35rem;color:var(--info);" id="statJobsCount">0</strong>
+                    <div class="muted">Taxa candidatura</div>
+                    <strong style="font-size:1.35rem;" id="statAppFee">500 MZN</strong>
                 </div>
                 <div class="stat-box">
                     <div class="muted">Receitas confirmadas</div>
                     <strong style="font-size:1.35rem;color:var(--accent);" id="statFees">0.00 MZN</strong>
                 </div>
-                <div class="stat-box">
-                    <div class="muted">Reclamações abertas</div>
-                    <strong style="font-size:1.35rem;color:var(--danger);" id="statComplaints">0</strong>
-                </div>
             </div>
 
-            <!-- SECÇÃO RECRIADA: CRIAR / GERAR CÓDIGO DE CONFIRMAÇÃO -->
+            <!-- 1. CONFIRMAR & GERAR CÓDIGO DE APROVAÇÃO -->
             <div class="panel-section">
-                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">🔑 Criar / Gerar Código de Confirmação</h3>
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">🔑 Confirmar & Gerar Código de Aprovação</h3>
                 <p class="muted" style="margin-bottom:0.7rem;">
-                    Gere um código automático ou defina um código personalizado para um pedido pendente (ou avulso) após confirmar o recebimento na M-Pesa (<span id="statMpesa">842067206</span>) ou e-Mola (<span id="statEmola">862272703</span>).
+                    Contas: M-Pesa <strong id="statMpesa">842067206</strong> • e-Mola <strong id="statEmola">862272703</strong>.
                 </p>
 
                 <div class="code-builder">
                     <form id="createCodeForm" autocomplete="off">
                         <div class="form-row-3">
                             <div class="form-group" style="margin-bottom:0;">
-                                <label for="codeTargetOrder">Pedido Pendente (opcional)</label>
+                                <label for="codeTargetOrder">Pedido Pendente</label>
                                 <select id="codeTargetOrder">
-                                    <option value="">— Criar código avulso / manual —</option>
+                                    <option value="">— Código avulso —</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
-                                <label for="customCodeInput">Código (vazio = automático)</label>
+                                <label for="customCodeInput">Código (vazio = auto)</label>
                                 <input type="text" id="customCodeInput" maxlength="20" placeholder="Ex: MZ-884422" style="text-transform:uppercase;">
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
@@ -759,26 +743,33 @@
                             </div>
                         </div>
                         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
-                            <button type="submit" class="success-btn">Criar & Guardar Código</button>
-                            <button type="button" class="secondary-btn" onclick="fillRandomCode()">🎲 Gerar Aleatório</button>
+                            <button type="submit" class="success-btn">Gerar & Guardar Código</button>
+                            <button type="button" class="secondary-btn" onclick="fillRandomCode()">🎲 Aleatório</button>
                         </div>
                     </form>
-                    <div id="createdCodesList" style="margin-top:0.85rem;"></div>
+                    <div id="createdCodesList" style="margin-top:0.75rem;"></div>
                 </div>
-
-                <div id="managerPendingList"></div>
             </div>
 
+            <!-- 2. APROVAR POSTAGENS PENDENTES -->
             <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Editar Dados, Contas e Taxas da Gerência (Requer Senha)</h3>
-                <form id="managerUpdateForm" autocomplete="off">
-                    <div class="form-group">
-                        <label for="updName">Nome do Gerente</label>
-                        <input type="text" id="updName" maxlength="80" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="updEmail">E-mail da Gerência</label>
-                        <input type="email" id="updEmail" required>
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">✅ Aprovar Postagens Pendentes</h3>
+                <div id="adminPendingList"></div>
+            </div>
+
+            <!-- 3. AJUSTAR COMISSÕES & TAXAS -->
+            <div class="panel-section">
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">⚙️ Ajustar Comissões & Contas</h3>
+                <form id="adminRatesForm" autocomplete="off">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="updRate">Comissão de postagens (%)</label>
+                            <input type="number" id="updRate" min="0" max="50" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updAppFee">Taxa de candidatura / pedido (MZN)</label>
+                            <input type="number" id="updAppFee" min="0" max="50000" step="10" required>
+                        </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
@@ -790,71 +781,34 @@
                             <input type="tel" id="updEmola" pattern="^(86|87)[0-9]{7}$" required>
                         </div>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="updRate">Comissão para outros vendedores/empresas (%)</label>
-                            <input type="number" id="updRate" min="0" max="50" step="0.5" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="updAppFee">Taxa de candidatura / pedido de emprego (MZN)</label>
-                            <input type="number" id="updAppFee" min="0" max="50000" step="10" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="updCurrentPassword">Senha Atual (obrigatória para alterar)</label>
-                        <input type="password" id="updCurrentPassword" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="updNewPassword">Nova Senha (opcional, mín. 8 caracteres)</label>
-                        <input type="password" id="updNewPassword" minlength="8" placeholder="Deixe em branco para manter">
-                    </div>
-                    <button type="submit" class="primary-btn">Confirmar Senha & Guardar Alterações</button>
+                    <button type="submit" class="primary-btn">Guardar Comissões</button>
                 </form>
-                <p class="muted" id="updMsg" style="margin-top:0.5rem;"></p>
+                <p class="muted" id="ratesMsg" style="margin-top:0.5rem;"></p>
             </div>
 
-            <div class="panel-section" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button type="button" class="secondary-btn" onclick="exportBackupJSON()">Exportar Backup JSON</button>
-                <button type="button" class="danger-btn" onclick="resetManagerAccount()">Apagar Conta do Gerente</button>
-            </div>
-
+            <!-- 4. ITENS PUBLICADOS (REMOVER SE NECESSÁRIO) -->
             <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Candidaturas / Pedidos de Emprego Confirmados</h3>
-                <div id="managerAppsList"></div>
-            </div>
-
-            <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Reclamações</h3>
-                <div id="managerComplaintsList"></div>
-            </div>
-
-            <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Vagas de Emprego</h3>
-                <div id="managerJobsList"></div>
-            </div>
-
-            <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Anúncios</h3>
-                <div id="managerProductsList"></div>
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Postagens Ativas</h3>
+                <div id="adminActiveList"></div>
             </div>
         </div>
     </section>
 </main>
 
 <footer id="footerText">
-    MercadoSeguro MZ • Gerente: Crimildo Julião Mapasse • M-Pesa: 842067206 • e-Mola: 862272703
+    MercadoSeguro MZ • M-Pesa: 842067206 • e-Mola: 862272703
 </footer>
 
-<!-- MODAL DE SENHA PARA LINKS RESTRITOS DA GERÊNCIA -->
+<!-- MODAL DE SENHA PARA LINKS RESTRITOS DO ADMIN -->
 <div class="modal" id="restrictedGateModal">
     <div class="modal-content">
-        <h2>🔒 Acesso Restrito do Gerente</h2>
+        <h2>🔒 Acesso Restrito do Administrador</h2>
         <p class="muted" style="margin-bottom:0.85rem;">
-            Este link pertence à área do gerente. Digite a senha do gerente para continuar.
+            Este link pertence ao painel do administrador. Digite a senha para abrir.
         </p>
         <form id="restrictedGateForm" autocomplete="off">
             <div class="form-group">
-                <label for="gatePasswordInput">Senha do Gerente</label>
+                <label for="gatePasswordInput">Senha do Administrador</label>
                 <input type="password" id="gatePasswordInput" placeholder="Digite a senha" required>
             </div>
             <button type="submit" class="primary-btn">Confirmar Senha & Abrir</button>
@@ -864,20 +818,20 @@
     </div>
 </div>
 
-<!-- MODAL CÓDIGO DE LIBERAÇÃO (UTILIZADOR) -->
+<!-- MODAL CÓDIGO DE APROVAÇÃO (UTILIZADOR) -->
 <div class="modal" id="releaseCodeModal">
     <div class="modal-content">
         <h2>Confirmação de Pagamento & Código</h2>
         <div id="releaseCodeInfo" class="code-box"></div>
         <form id="releaseCodeForm" autocomplete="off">
             <div class="form-group">
-                <label for="releaseCodeInput">Código de Liberação (fornecido pelo gerente)</label>
+                <label for="releaseCodeInput">Código de Aprovação (fornecido pelo administrador)</label>
                 <input type="text" id="releaseCodeInput" maxlength="20" placeholder="Ex: MZ-123456" required style="text-transform:uppercase;">
             </div>
-            <button type="submit" class="primary-btn">Validar Código & Publicar Agora</button>
+            <button type="submit" class="primary-btn">Validar Código & Publicar</button>
         </form>
         <p class="muted" id="releaseCodeError" style="margin-top:0.5rem;color:var(--danger);"></p>
-        <button type="button" style="margin-top:0.6rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('releaseCodeModal')">Fechar (Guardar em Pendentes)</button>
+        <button type="button" style="margin-top:0.6rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('releaseCodeModal')">Fechar (Aguardar Aprovação)</button>
     </div>
 </div>
 
@@ -896,8 +850,8 @@
         <p class="muted" id="applyModalCompany" style="margin-bottom:0.75rem;"></p>
 
         <div class="fee-box" style="margin-top:0;">
-            <div>Taxa única de inscrição / pedido de emprego: <strong id="applyFeeDisplay">500.00 MZN</strong></div>
-            <small class="muted">Após enviar, o gerente confirma o recebimento e gera um código de liberação.</small>
+            <div>Taxa única de inscrição / pedido: <strong id="applyFeeDisplay">500.00 MZN</strong></div>
+            <small class="muted">Após enviar, o administrador confirma o recebimento e gera o código de aprovação.</small>
         </div>
 
         <form id="applyJobForm" autocomplete="off">
@@ -931,7 +885,7 @@
                 <input type="tel" id="appPayPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX" required>
             </div>
 
-            <button type="submit" class="primary-btn">Solicitar Código de Candidatura</button>
+            <button type="submit" class="primary-btn">Solicitar Código de Aprovação</button>
             <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('applyJobModal')">Cancelar</button>
         </form>
     </div>
@@ -939,19 +893,17 @@
 
 <script>
 const STORAGE_KEYS = {
-    MANAGER: 'msmz_manager_v4',
-    PRODUCTS: 'msmz_products_v4',
-    JOBS: 'msmz_jobs_v4',
-    APPS: 'msmz_apps_v4',
-    PENDING: 'msmz_pending_orders_v4',
-    MANUAL_CODES: 'msmz_manual_codes_v4',
-    FEEDBACK: 'msmz_feedback_v4',
-    FEES: 'msmz_fees_total_v4'
+    ADMIN: 'msmz_admin_v1',
+    PRODUCTS: 'msmz_products_v5',
+    JOBS: 'msmz_jobs_v5',
+    APPS: 'msmz_apps_v5',
+    PENDING: 'msmz_pending_orders_v5',
+    MANUAL_CODES: 'msmz_manual_codes_v5',
+    FEEDBACK: 'msmz_feedback_v5',
+    FEES: 'msmz_fees_total_v5'
 };
 
-const DEFAULT_MANAGER = {
-    name: 'Crimildo Julião Mapasse',
-    email: 'gerente@mercadoseguro.mz',
+const DEFAULT_ADMIN = {
     mpesa: '842067206',
     emola: '862272703',
     rate: 5,
@@ -959,8 +911,8 @@ const DEFAULT_MANAGER = {
     passwordHash: ''
 };
 
-let managerConfig = null;
-let isManagerLoggedIn = false;
+let adminConfig = null;
+let isAdminLoggedIn = false;
 let pendingRestrictedAction = null;
 let selectedWallet = 'mpesa';
 let selectedJobWallet = 'mpesa';
@@ -994,9 +946,8 @@ function saveJSON(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
 
-function generateReleaseCode() {
-    const num = Math.floor(100000 + Math.random() * 900000);
-    return `MZ-${num}`;
+function generateApprovalCode() {
+    return `MZ-${Math.floor(100000 + Math.random() * 900000)}`;
 }
 
 function initSeedData() {
@@ -1006,13 +957,13 @@ function initSeedData() {
                 id: 'p1', title: 'Cimento Nacional 42.5N (50kg)', category: 'Materiais de Construção',
                 priceUnit: 'Por Saco / Caixa / Kg', price: 580, phone: '842067206',
                 description: 'Entrega ao domicílio em Maputo e Matola. Lote mínimo 10 sacos.',
-                photos: [], verified: true, byManager: true, status: 'active'
+                photos: [], verified: true, byAdmin: true, status: 'active'
             },
             {
                 id: 'p2', title: 'Betoneira Elétrica 400L', category: 'Aluguer de Materiais',
                 priceUnit: 'Aluguer / Dia', price: 2500, phone: '862272703',
                 description: 'Equipamento revisto, pronto para obra. Requer caução combinada.',
-                photos: [], verified: true, byManager: true, status: 'active'
+                photos: [], verified: true, byAdmin: true, status: 'active'
             }
         ]);
     }
@@ -1022,7 +973,7 @@ function initSeedData() {
                 id: 'j1', company: 'Construtora Horizonte Lda', title: 'Motorista de Pesados',
                 contract: 'Tempo Inteiro', location: 'Maputo / Matola', salary: 22000,
                 phone: '842067206', requirements: 'Carta profissional válida e mínimo 2 anos de experiência.',
-                verified: true, byManager: true, status: 'active'
+                verified: true, byAdmin: true, status: 'active'
             }
         ]);
     }
@@ -1038,35 +989,35 @@ function initSeedData() {
 }
 
 function getAppFee() {
-    const fee = Number(managerConfig?.applicationFee ?? 500);
+    const fee = Number(adminConfig?.applicationFee ?? 500);
     return Number.isFinite(fee) && fee >= 0 ? fee : 500;
 }
 
 function getCommissionRate() {
-    const rate = Number(managerConfig?.rate ?? 5);
+    const rate = Number(adminConfig?.rate ?? 5);
     return Number.isFinite(rate) && rate >= 0 ? rate : 5;
 }
 
-function getRestrictedManagerLink() {
-    return `${location.origin}${location.pathname}#mgr-restrito`;
+function getRestrictedAdminLink() {
+    return `${location.origin}${location.pathname}#admin-restrito`;
 }
 
-function copyRestrictedManagerLink() {
-    if (!isManagerLoggedIn) return;
-    const url = getRestrictedManagerLink();
+function copyRestrictedAdminLink() {
+    if (!isAdminLoggedIn) return;
+    const url = getRestrictedAdminLink();
     navigator.clipboard?.writeText(url);
-    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede senha do gerente ao abrir).`;
+    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede senha do admin ao abrir).`;
 }
 
-function requestManagerAccess(targetPage, callback) {
-    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
-    if (!cfg || isManagerLoggedIn) {
-        switchPage(targetPage || 'manager');
+function requestAdminAccess(targetPage, callback) {
+    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
+    if (!cfg || isAdminLoggedIn) {
+        switchPage(targetPage || 'admin');
         if (callback) callback();
         return;
     }
     pendingRestrictedAction = () => {
-        switchPage(targetPage || 'manager');
+        switchPage(targetPage || 'admin');
         if (callback) callback();
     };
     document.getElementById('gatePasswordInput').value = '';
@@ -1081,87 +1032,82 @@ function closeRestrictedGate() {
 
 document.getElementById('restrictedGateForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
     const hash = await hashPassword(document.getElementById('gatePasswordInput').value);
     if (cfg && hash === cfg.passwordHash) {
-        isManagerLoggedIn = true;
+        isAdminLoggedIn = true;
         closeModal('restrictedGateModal');
         const action = pendingRestrictedAction;
         pendingRestrictedAction = null;
-        syncManagerUI();
+        syncAdminUI();
         if (action) action();
     } else {
         document.getElementById('gateErrorMsg').textContent = 'Senha incorreta. Acesso negado.';
     }
 });
 
-function syncManagerUI() {
-    managerConfig = loadJSON(STORAGE_KEYS.MANAGER, null);
+function syncAdminUI() {
+    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, null);
     const rate = getCommissionRate();
     const appFee = getAppFee();
     const pendingCount = loadJSON(STORAGE_KEYS.PENDING, []).length;
 
     document.getElementById('hdrPendingBadge').textContent = pendingCount;
 
-    const mpesaDst = managerConfig?.mpesa || DEFAULT_MANAGER.mpesa;
-    const emolaDst = managerConfig?.emola || DEFAULT_MANAGER.emola;
-    const mgrName = managerConfig?.name || DEFAULT_MANAGER.name;
+    const mpesaDst = adminConfig?.mpesa || DEFAULT_ADMIN.mpesa;
+    const emolaDst = adminConfig?.emola || DEFAULT_ADMIN.emola;
 
     document.getElementById('footerText').textContent =
-        `MercadoSeguro MZ • Gerente: ${mgrName} • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
+        `MercadoSeguro MZ • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
 
-    document.getElementById('feeRateLabel').textContent = isManagerLoggedIn ? '0% (Isento)' : `${rate}%`;
-    document.getElementById('jobFeeRateLabel').textContent = isManagerLoggedIn ? '0% (Isento)' : `${rate}%`;
+    document.getElementById('feeRateLabel').textContent = isAdminLoggedIn ? '0% (Admin)' : `${rate}%`;
+    document.getElementById('jobFeeRateLabel').textContent = isAdminLoggedIn ? '0% (Admin)' : `${rate}%`;
     document.getElementById('applyFeeDisplay').textContent = `${appFee.toFixed(2)} MZN`;
 
-    const feeBox = document.getElementById('feeBox');
-    const jobFeeBox = document.getElementById('jobFeeBox');
-    feeBox.classList.toggle('manager-free', isManagerLoggedIn);
-    jobFeeBox.classList.toggle('manager-free', isManagerLoggedIn);
+    document.getElementById('feeBox').classList.toggle('admin-free', isAdminLoggedIn);
+    document.getElementById('jobFeeBox').classList.toggle('admin-free', isAdminLoggedIn);
 
-    document.getElementById('sellerPaymentFields').style.display = isManagerLoggedIn ? 'none' : 'block';
-    document.getElementById('jobPaymentFields').style.display = isManagerLoggedIn ? 'none' : 'block';
-    document.getElementById('submitPostBtn').textContent = isManagerLoggedIn ? 'Publicar Anúncio (Sem Taxa)' : 'Solicitar Código de Publicação';
-    document.getElementById('submitJobBtn').textContent = isManagerLoggedIn ? 'Publicar Vaga (Sem Taxa)' : 'Solicitar Código para Publicar Vaga';
+    document.getElementById('sellerPaymentFields').style.display = isAdminLoggedIn ? 'none' : 'block';
+    document.getElementById('jobPaymentFields').style.display = isAdminLoggedIn ? 'none' : 'block';
+    document.getElementById('submitPostBtn').textContent = isAdminLoggedIn ? 'Publicar Anúncio (Admin)' : 'Solicitar Código de Aprovação';
+    document.getElementById('submitJobBtn').textContent = isAdminLoggedIn ? 'Publicar Vaga (Admin)' : 'Solicitar Código de Aprovação';
 
-    document.getElementById('headerStatus').textContent = isManagerLoggedIn
-        ? '🔓 Gerente Ativo'
-        : '🔒 Área Restrita';
+    document.getElementById('headerStatus').textContent = isAdminLoggedIn ? '🔓 Admin Ativo' : '🔒 Admin Restrito';
 
     updateCommissionPreview();
     updateJobCommissionPreview();
-    renderManagerSection();
+    renderAdminSection();
 }
 
 function updateCommissionPreview() {
     const price = Number(document.getElementById('price').value || 0);
-    const fee = isManagerLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    const fee = isAdminLoggedIn ? 0 : (price * getCommissionRate()) / 100;
     document.getElementById('commissionDisplay').textContent = fee.toFixed(2);
-    document.getElementById('feeHint').textContent = isManagerLoggedIn
-        ? 'Conta do gerente autenticada: publicação gratuita.'
-        : 'Após enviar o pedido, o gerente confirma o recebimento e gera um código de liberação para você publicar.';
+    document.getElementById('feeHint').textContent = isAdminLoggedIn
+        ? 'Sessão do administrador: publicação direta.'
+        : 'Após enviar, o administrador confirma o recebimento e gera o código de aprovação.';
 }
 
 function updateJobCommissionPreview() {
     const salary = Number(document.getElementById('jobSalary').value || 0);
-    const fee = isManagerLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    const fee = isAdminLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
     document.getElementById('jobCommissionDisplay').textContent = fee.toFixed(2);
-    document.getElementById('jobFeeHint').textContent = isManagerLoggedIn
-        ? 'Conta do gerente autenticada: vaga publicada sem taxa.'
-        : 'A vaga só entra na lista pública após o gerente confirmar o recebimento e fornecer o código.';
+    document.getElementById('jobFeeHint').textContent = isAdminLoggedIn
+        ? 'Sessão do administrador: vaga publicada diretamente.'
+        : 'A vaga entra na lista pública após confirmação e código de aprovação do administrador.';
 }
 
 function switchPage(page) {
-    if (page === 'manager' && loadJSON(STORAGE_KEYS.MANAGER, null) && !isManagerLoggedIn) {
-        requestManagerAccess('manager');
+    if (page === 'admin' && loadJSON(STORAGE_KEYS.ADMIN, null) && !isAdminLoggedIn) {
+        requestAdminAccess('admin');
         return;
     }
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`page-${page}`).classList.add('active');
-    const map = { shop: 'tabShop', post: 'tabPost', jobs: 'tabJobs', feedback: 'tabFeedback', manager: 'tabManager' };
+    const map = { shop: 'tabShop', post: 'tabPost', jobs: 'tabJobs', feedback: 'tabFeedback', admin: 'tabAdmin' };
     document.getElementById(map[page]).classList.add('active');
-    if (page === 'manager') renderManagerSection();
+    if (page === 'admin') renderAdminSection();
 }
 
 function quickFilterCategory(cat) {
@@ -1199,7 +1145,7 @@ function renderProducts() {
                 <div class="product-body">
                     <div class="tags-row">
                         <span class="verified-tag cat-tag">${escapeHTML(p.category)}</span>
-                        ${p.byManager ? '<span class="verified-tag manager-tag">Gerente</span>' : '<span class="verified-tag">Verificado</span>'}
+                        ${p.byAdmin ? '<span class="verified-tag admin-tag">Admin</span>' : '<span class="verified-tag">Aprovado</span>'}
                     </div>
                     <strong>${escapeHTML(p.title)}</strong>
                     <span class="muted">${escapeHTML(p.priceUnit)}</span>
@@ -1294,7 +1240,7 @@ function createPendingOrder({ kind, wallet, payPhone, fee, label, data }) {
     };
     pending.unshift(order);
     saveJSON(STORAGE_KEYS.PENDING, pending);
-    syncManagerUI();
+    syncAdminUI();
     openReleaseCodeModal(order.id);
 }
 
@@ -1304,19 +1250,19 @@ function openReleaseCodeModal(orderId) {
     activeReleaseOrderId = order.id;
 
     const dst = order.wallet === 'emola'
-        ? (managerConfig?.emola || DEFAULT_MANAGER.emola)
-        : (managerConfig?.mpesa || DEFAULT_MANAGER.mpesa);
+        ? (adminConfig?.emola || DEFAULT_ADMIN.emola)
+        : (adminConfig?.mpesa || DEFAULT_ADMIN.mpesa);
 
     document.getElementById('releaseCodeError').textContent = '';
     document.getElementById('releaseCodeInput').value = '';
     document.getElementById('releaseCodeInfo').innerHTML = `
         <div><strong>Pedido:</strong> ${escapeHTML(order.id)} (${escapeHTML(order.label)})</div>
         <div><strong>Valor a transferir:</strong> ${Number(order.fee).toFixed(2)} MZN via <strong>${escapeHTML(order.wallet.toUpperCase())}</strong></div>
-        <div><strong>Conta do Gerente:</strong> <strong>${escapeHTML(dst)}</strong></div>
+        <div><strong>Conta Admin:</strong> <strong>${escapeHTML(dst)}</strong></div>
         <div class="muted" style="margin-top:0.35rem;">
             ${order.code
-                ? '✅ O gerente já confirmou o recebimento e gerou o código. Peça o código ao gerente e digite abaixo.'
-                : '⏳ Aguardando confirmação de recebimento pelo gerente para gerar o código.'}
+                ? '✅ Código de aprovação gerado pelo administrador.'
+                : '⏳ Aguardando confirmação e código do administrador.'}
         </div>
     `;
     openModal('releaseCodeModal');
@@ -1339,7 +1285,7 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
     const validOrderCode = order.code && typedCode === order.code.toUpperCase();
 
     if (!validOrderCode && !validManual) {
-        errEl.textContent = 'Código de liberação inválido ou ainda não gerado pelo gerente.';
+        errEl.textContent = 'Código de aprovação inválido ou ainda não gerado.';
         return;
     }
 
@@ -1353,8 +1299,8 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
     saveJSON(STORAGE_KEYS.PENDING, pending);
     activeReleaseOrderId = null;
     closeModal('releaseCodeModal');
-    syncManagerUI();
-    alert('Código validado! Publicação concluída com sucesso.');
+    syncAdminUI();
+    alert('Postagem aprovada e publicada!');
 });
 
 function publishOrderData(order) {
@@ -1372,7 +1318,7 @@ function publishOrderData(order) {
         switchJobSubTab('browse');
     } else if (order.kind === 'application') {
         const apps = loadJSON(STORAGE_KEYS.APPS, []);
-        apps.unshift({ ...order.data, paidFee: Number(order.fee), releaseCode: order.code || 'GERENTE', date: new Date().toISOString().slice(0, 10) });
+        apps.unshift({ ...order.data, paidFee: Number(order.fee), approvalCode: order.code || 'ADMIN', date: new Date().toISOString().slice(0, 10) });
         saveJSON(STORAGE_KEYS.APPS, apps);
         renderApplications();
         switchJobSubTab('apps');
@@ -1380,14 +1326,14 @@ function publishOrderData(order) {
 }
 
 function fillRandomCode() {
-    document.getElementById('customCodeInput').value = generateReleaseCode();
+    document.getElementById('customCodeInput').value = generateApprovalCode();
 }
 
 document.getElementById('createCodeForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!isManagerLoggedIn) return;
+    if (!isAdminLoggedIn) return;
     const targetOrderId = document.getElementById('codeTargetOrder').value;
-    const customCode = (document.getElementById('customCodeInput').value || '').trim().toUpperCase() || generateReleaseCode();
+    const code = (document.getElementById('customCodeInput').value || '').trim().toUpperCase() || generateApprovalCode();
     const amount = Number(document.getElementById('codeAmountInput').value || 0);
 
     if (targetOrderId) {
@@ -1395,62 +1341,74 @@ document.getElementById('createCodeForm').addEventListener('submit', (e) => {
         const order = pending.find(o => o.id === targetOrderId);
         if (order) {
             const wasConfirmed = Boolean(order.code);
-            order.code = customCode;
+            order.code = code;
             saveJSON(STORAGE_KEYS.PENDING, pending);
             if (!wasConfirmed) {
-                const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
-                saveJSON(STORAGE_KEYS.FEES, currentFees + Number(amount > 0 ? amount : order.fee || 0));
+                saveJSON(STORAGE_KEYS.FEES, Number(loadJSON(STORAGE_KEYS.FEES, 0)) + Number(amount > 0 ? amount : order.fee || 0));
             }
         }
     } else {
         const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
         manualCodes.unshift({
             id: 'MC-' + Date.now(),
-            code: customCode,
+            code,
             amount,
             used: false,
             createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
         });
         saveJSON(STORAGE_KEYS.MANUAL_CODES, manualCodes);
         if (amount > 0) {
-            const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
-            saveJSON(STORAGE_KEYS.FEES, currentFees + amount);
+            saveJSON(STORAGE_KEYS.FEES, Number(loadJSON(STORAGE_KEYS.FEES, 0)) + amount);
         }
     }
 
     document.getElementById('customCodeInput').value = '';
     document.getElementById('codeAmountInput').value = '';
-    syncManagerUI();
-    alert(`Código criado: ${customCode}`);
+    syncAdminUI();
+    alert(`Código de aprovação criado: ${code}`);
 });
 
-function managerConfirmAndGenerateCode(orderId) {
-    if (!isManagerLoggedIn) return;
+function adminConfirmAndGenerateCode(orderId) {
+    if (!isAdminLoggedIn) return;
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
     const order = pending.find(o => o.id === orderId);
     if (!order) return;
 
     if (!order.code) {
-        order.code = generateReleaseCode();
-        const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
-        saveJSON(STORAGE_KEYS.FEES, currentFees + Number(order.fee || 0));
+        order.code = generateApprovalCode();
+        saveJSON(STORAGE_KEYS.FEES, Number(loadJSON(STORAGE_KEYS.FEES, 0)) + Number(order.fee || 0));
         saveJSON(STORAGE_KEYS.PENDING, pending);
     }
-    syncManagerUI();
-    alert(`Recebimento confirmado! Código de liberação para ${order.id}: ${order.code}`);
+    syncAdminUI();
+    alert(`Código de aprovação para ${order.id}: ${order.code}`);
 }
 
-function managerRejectOrder(orderId) {
-    if (!isManagerLoggedIn) return;
-    const pending = loadJSON(STORAGE_KEYS.PENDING, []).filter(o => o.id !== orderId);
+function adminApproveOrderNow(orderId) {
+    if (!isAdminLoggedIn) return;
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const idx = pending.findIndex(o => o.id === orderId);
+    if (idx === -1) return;
+    const order = pending[idx];
+    if (!order.code) {
+        order.code = generateApprovalCode();
+        saveJSON(STORAGE_KEYS.FEES, Number(loadJSON(STORAGE_KEYS.FEES, 0)) + Number(order.fee || 0));
+    }
+    publishOrderData(order);
+    pending.splice(idx, 1);
     saveJSON(STORAGE_KEYS.PENDING, pending);
-    syncManagerUI();
+    syncAdminUI();
+}
+
+function adminRejectOrder(orderId) {
+    if (!isAdminLoggedIn) return;
+    saveJSON(STORAGE_KEYS.PENDING, loadJSON(STORAGE_KEYS.PENDING, []).filter(o => o.id !== orderId));
+    syncAdminUI();
 }
 
 function deleteManualCode(id) {
-    if (!isManagerLoggedIn) return;
+    if (!isAdminLoggedIn) return;
     saveJSON(STORAGE_KEYS.MANUAL_CODES, loadJSON(STORAGE_KEYS.MANUAL_CODES, []).filter(c => c.id !== id));
-    syncManagerUI();
+    syncAdminUI();
 }
 
 document.getElementById('price').addEventListener('input', updateCommissionPreview);
@@ -1459,10 +1417,10 @@ document.getElementById('jobSalary').addEventListener('input', updateJobCommissi
 document.getElementById('postForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const price = Number(document.getElementById('price').value);
-    const fee = isManagerLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    const fee = isAdminLoggedIn ? 0 : (price * getCommissionRate()) / 100;
     const payPhone = document.getElementById('payPhone').value.trim();
 
-    if (!isManagerLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+    if (!isAdminLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
         alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
         return;
     }
@@ -1477,7 +1435,7 @@ document.getElementById('postForm').addEventListener('submit', (e) => {
         description: document.getElementById('description').value.trim(),
         photos: [...uploadedPhotos],
         verified: true,
-        byManager: isManagerLoggedIn
+        byAdmin: isAdminLoggedIn
     };
 
     e.target.reset();
@@ -1485,9 +1443,9 @@ document.getElementById('postForm').addEventListener('submit', (e) => {
     renderPhotoPreviews();
     updateCommissionPreview();
 
-    if (isManagerLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'product', fee: 0, code: 'GERENTE', data });
-        syncManagerUI();
+    if (isAdminLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'product', fee: 0, code: 'ADMIN', data });
+        syncAdminUI();
         return;
     }
 
@@ -1539,10 +1497,10 @@ function renderJobs() {
 document.getElementById('jobPostForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const salary = Number(document.getElementById('jobSalary').value);
-    const fee = isManagerLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    const fee = isAdminLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
     const payPhone = document.getElementById('jobPayPhone').value.trim();
 
-    if (!isManagerLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+    if (!isAdminLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
         alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
         return;
     }
@@ -1557,15 +1515,15 @@ document.getElementById('jobPostForm').addEventListener('submit', (e) => {
         phone: document.getElementById('jobCompanyPhone').value.trim(),
         requirements: document.getElementById('jobRequirements').value.trim(),
         verified: true,
-        byManager: isManagerLoggedIn
+        byAdmin: isAdminLoggedIn
     };
 
     e.target.reset();
     updateJobCommissionPreview();
 
-    if (isManagerLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'job', fee: 0, code: 'GERENTE', data });
-        syncManagerUI();
+    if (isAdminLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'job', fee: 0, code: 'ADMIN', data });
+        syncAdminUI();
         return;
     }
 
@@ -1583,7 +1541,7 @@ function openApplyJobModal(jobId) {
         document.getElementById('appDesiredRole').value = activeApplyJob.title;
     } else {
         document.getElementById('applyModalTitle').textContent = 'Escrever o Emprego que Procura';
-        document.getElementById('applyModalCompany').textContent = 'Pedido livre de emprego — requer código do gerente.';
+        document.getElementById('applyModalCompany').textContent = 'Pedido livre de emprego — requer código do administrador.';
         document.getElementById('appDesiredRole').value = '';
     }
     openModal('applyJobModal');
@@ -1591,7 +1549,7 @@ function openApplyJobModal(jobId) {
 
 document.getElementById('applyJobForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const fee = isManagerLoggedIn ? 0 : getAppFee();
+    const fee = isAdminLoggedIn ? 0 : getAppFee();
     const payPhone = document.getElementById('appPayPhone').value.trim();
 
     const data = {
@@ -1608,9 +1566,9 @@ document.getElementById('applyJobForm').addEventListener('submit', (e) => {
     e.target.reset();
     closeModal('applyJobModal');
 
-    if (isManagerLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'application', fee: 0, code: 'GERENTE', data });
-        syncManagerUI();
+    if (isAdminLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'application', fee: 0, code: 'ADMIN', data });
+        syncAdminUI();
         return;
     }
 
@@ -1622,7 +1580,7 @@ function renderApplications() {
     document.getElementById('appsCountBadge').textContent = apps.length;
     const el = document.getElementById('applicationsList');
     if (!apps.length) {
-        el.innerHTML = '<p class="muted">Ainda não existem candidaturas ou pedidos confirmados.</p>';
+        el.innerHTML = '<p class="muted">Ainda não existem candidaturas ou pedidos aprovados.</p>';
         return;
     }
     el.innerHTML = apps.map(a => `
@@ -1632,7 +1590,7 @@ function renderApplications() {
                 <span class="muted">${escapeHTML(a.candidateName)} • ${escapeHTML(a.candidatePhone)} • ${escapeHTML(a.date)}</span>
                 <p style="font-size:0.9rem;margin-top:0.25rem;">${escapeHTML(a.summary)}</p>
             </div>
-            <span class="verified-tag">Código: ${escapeHTML(a.releaseCode || 'OK')}</span>
+            <span class="verified-tag">Código: ${escapeHTML(a.approvalCode || 'OK')}</span>
         </div>
     `).join('');
 }
@@ -1659,7 +1617,6 @@ document.getElementById('feedbackForm').addEventListener('submit', (e) => {
     e.target.reset();
     document.getElementById('fbMsg').textContent = 'Registo publicado.';
     renderFeedback();
-    syncManagerUI();
 });
 
 function renderFeedback() {
@@ -1689,11 +1646,11 @@ function renderFeedback() {
     `).join('');
 }
 
-function renderManagerSection() {
-    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
-    const setupCard = document.getElementById('managerSetupCard');
-    const loginCard = document.getElementById('managerLoginCard');
-    const panel = document.getElementById('managerPanel');
+function renderAdminSection() {
+    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
+    const setupCard = document.getElementById('adminSetupCard');
+    const loginCard = document.getElementById('adminLoginCard');
+    const panel = document.getElementById('adminPanel');
 
     if (!cfg) {
         setupCard.style.display = 'block';
@@ -1701,12 +1658,10 @@ function renderManagerSection() {
         panel.style.display = 'none';
         return;
     }
-    if (!isManagerLoggedIn) {
+    if (!isAdminLoggedIn) {
         setupCard.style.display = 'none';
         loginCard.style.display = 'block';
         panel.style.display = 'none';
-        document.getElementById('loginSavedMpesa').textContent = cfg.mpesa;
-        document.getElementById('loginSavedEmola').textContent = cfg.emola;
         return;
     }
 
@@ -1714,238 +1669,149 @@ function renderManagerSection() {
     loginCard.style.display = 'none';
     panel.style.display = 'block';
 
-    document.getElementById('panelMgrName').textContent = cfg.name;
-    document.getElementById('panelMgrEmail').textContent = cfg.email;
-    document.getElementById('updName').value = cfg.name;
-    document.getElementById('updEmail').value = cfg.email;
-    document.getElementById('updMpesa').value = cfg.mpesa;
-    document.getElementById('updEmola').value = cfg.emola;
     document.getElementById('updRate').value = cfg.rate;
     document.getElementById('updAppFee').value = cfg.applicationFee ?? 500;
+    document.getElementById('updMpesa').value = cfg.mpesa;
+    document.getElementById('updEmola').value = cfg.emola;
 
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
     const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
-    const products = loadJSON(STORAGE_KEYS.PRODUCTS, []);
-    const jobs = loadJSON(STORAGE_KEYS.JOBS, []);
-    const feedback = loadJSON(STORAGE_KEYS.FEEDBACK, []);
-    const apps = loadJSON(STORAGE_KEYS.APPS, []);
+    const products = loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.status === 'active');
+    const jobs = loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.status === 'active');
     const fees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
 
     document.getElementById('statPending').textContent = pending.length;
-    document.getElementById('statCount').textContent = products.filter(p => p.status === 'active').length;
-    document.getElementById('statJobsCount').textContent = jobs.filter(j => j.status === 'active').length;
+    document.getElementById('statRate').textContent = `${cfg.rate}%`;
+    document.getElementById('statAppFee').textContent = `${Number(cfg.applicationFee ?? 500).toFixed(0)} MZN`;
     document.getElementById('statFees').textContent = `${fees.toFixed(2)} MZN`;
     document.getElementById('statMpesa').textContent = cfg.mpesa;
     document.getElementById('statEmola').textContent = cfg.emola;
-    document.getElementById('statComplaints').textContent = feedback.filter(f => f.type === 'reclamacao' && !f.resolved).length;
 
-    const selectEl = document.getElementById('codeTargetOrder');
-    selectEl.innerHTML = '<option value="">— Criar código avulso / manual —</option>' +
+    document.getElementById('codeTargetOrder').innerHTML = '<option value="">— Código avulso —</option>' +
         pending.map(o => `<option value="${escapeHTML(o.id)}">${escapeHTML(o.id)} — ${escapeHTML(o.label)} (${Number(o.fee).toFixed(0)} MT)</option>`).join('');
 
     document.getElementById('createdCodesList').innerHTML = manualCodes.length ? manualCodes.map(c => `
         <div class="list-row">
             <div>
                 <span class="code-pill">${escapeHTML(c.code)}</span>
-                <span class="muted" style="margin-left:0.4rem;">${Number(c.amount || 0).toFixed(2)} MZN • ${c.used ? 'Usado' : 'Disponível'} • ${escapeHTML(c.createdAt)}</span>
+                <span class="muted" style="margin-left:0.4rem;">${Number(c.amount || 0).toFixed(2)} MZN • ${c.used ? 'Usado' : 'Disponível'}</span>
             </div>
             <div style="display:flex;gap:0.35rem;">
                 <button type="button" class="secondary-btn" onclick="navigator.clipboard?.writeText('${c.code}')">Copiar</button>
                 <button type="button" class="danger-btn" onclick="deleteManualCode('${c.id}')">Apagar</button>
             </div>
         </div>
-    `).join('') : '<p class="muted">Nenhum código avulso criado ainda.</p>';
+    `).join('') : '<p class="muted">Nenhum código avulso criado.</p>';
 
-    document.getElementById('managerPendingList').innerHTML = pending.length ? pending.map(o => `
+    document.getElementById('adminPendingList').innerHTML = pending.length ? pending.map(o => `
         <div class="list-row">
             <div>
                 <span class="verified-tag pending-tag">${escapeHTML(o.id)}</span>
                 <strong>${escapeHTML(o.label)}</strong><br>
-                <span class="muted">Taxa: <strong>${Number(o.fee).toFixed(2)} MZN</strong> via ${escapeHTML(o.wallet.toUpperCase())} (${escapeHTML(o.payPhone)}) • ${escapeHTML(o.createdAt)}</span>
-                ${o.code ? `<div style="margin-top:0.35rem;">Código gerado: <span class="code-pill">${escapeHTML(o.code)}</span></div>` : ''}
+                <span class="muted">Taxa: <strong>${Number(o.fee).toFixed(2)} MZN</strong> (${escapeHTML(o.wallet.toUpperCase())} ${escapeHTML(o.payPhone)})</span>
+                ${o.code ? `<div style="margin-top:0.35rem;">Código: <span class="code-pill">${escapeHTML(o.code)}</span></div>` : ''}
             </div>
             <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-                ${!o.code
-                    ? `<button type="button" class="success-btn" onclick="managerConfirmAndGenerateCode('${o.id}')">Confirmar Recebimento & Gerar Código</button>`
-                    : `<button type="button" class="secondary-btn" onclick="navigator.clipboard?.writeText('${o.code}')">Copiar Código</button>`}
-                <button type="button" class="danger-btn" onclick="managerRejectOrder('${o.id}')">Rejeitar</button>
+                ${!o.code ? `<button type="button" class="secondary-btn" onclick="adminConfirmAndGenerateCode('${o.id}')">Gerar Código</button>` : ''}
+                <button type="button" class="success-btn" onclick="adminApproveOrderNow('${o.id}')">Aprovar Postagem</button>
+                <button type="button" class="danger-btn" onclick="adminRejectOrder('${o.id}')">Rejeitar</button>
             </div>
         </div>
-    `).join('') : '<p class="muted">Nenhum pedido pendente de confirmação.</p>';
+    `).join('') : '<p class="muted">Nenhuma postagem pendente.</p>';
 
-    document.getElementById('managerAppsList').innerHTML = apps.length ? apps.map(a => `
+    const activeRows = [
+        ...products.map(p => ({ id: p.id, type: 'product', label: `Anúncio: ${p.title}` })),
+        ...jobs.map(j => ({ id: j.id, type: 'job', label: `Vaga: ${j.title}` }))
+    ];
+    document.getElementById('adminActiveList').innerHTML = activeRows.length ? activeRows.map(r => `
         <div class="list-row">
-            <div>
-                <strong>${escapeHTML(a.desiredRole || a.jobTitle)}</strong> — ${escapeHTML(a.candidateName)} (${escapeHTML(a.candidatePhone)})<br>
-                <span class="muted">${escapeHTML(a.summary)} • Código: ${escapeHTML(a.releaseCode || 'OK')}</span>
-            </div>
-            <button type="button" class="danger-btn" onclick="deleteApp('${a.id}')">Remover</button>
+            <span>${escapeHTML(r.label)}</span>
+            <button type="button" class="danger-btn" onclick="deleteActiveItem('${r.type}','${r.id}')">Remover</button>
         </div>
-    `).join('') : '<p class="muted">Sem candidaturas confirmadas.</p>';
-
-    const complaints = feedback.filter(f => f.type === 'reclamacao');
-    document.getElementById('managerComplaintsList').innerHTML = complaints.length ? complaints.map(c => `
-        <div class="list-row">
-            <div>
-                <strong>${escapeHTML(c.author)}</strong> sobre ${escapeHTML(c.target)}<br>
-                <span class="muted">${escapeHTML(c.message)}</span>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-                ${!c.resolved ? `<button type="button" class="success-btn" onclick="resolveComplaint('${c.id}')">Resolver</button>` : ''}
-                <button type="button" class="danger-btn" onclick="deleteFeedback('${c.id}')">Apagar</button>
-            </div>
-        </div>
-    `).join('') : '<p class="muted">Sem reclamações.</p>';
-
-    document.getElementById('managerJobsList').innerHTML = jobs.length ? jobs.map(j => `
-        <div class="list-row">
-            <div><strong>${escapeHTML(j.title)}</strong> <span class="muted">(${escapeHTML(j.company)} • ${j.status})</span></div>
-            <button type="button" class="danger-btn" onclick="deleteJob('${j.id}')">Apagar</button>
-        </div>
-    `).join('') : '<p class="muted">Sem vagas.</p>';
-
-    document.getElementById('managerProductsList').innerHTML = products.length ? products.map(p => `
-        <div class="list-row">
-            <div><strong>${escapeHTML(p.title)}</strong> <span class="muted">(${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.status})</span></div>
-            <button type="button" class="danger-btn" onclick="deleteProduct('${p.id}')">Apagar</button>
-        </div>
-    `).join('') : '<p class="muted">Sem anúncios.</p>';
+    `).join('') : '<p class="muted">Sem itens ativos.</p>';
 }
 
-document.getElementById('managerSetupForm').addEventListener('submit', async (e) => {
+document.getElementById('adminSetupForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const pwd = document.getElementById('setupPassword').value;
     if (pwd.length < 8) return;
     const cfg = {
-        name: document.getElementById('setupName').value.trim(),
-        email: document.getElementById('setupEmail').value.trim(),
         mpesa: document.getElementById('setupMpesa').value.trim(),
         emola: document.getElementById('setupEmola').value.trim(),
         rate: Number(document.getElementById('setupRate').value),
         applicationFee: Number(document.getElementById('setupAppFee').value),
         passwordHash: await hashPassword(pwd)
     };
-    saveJSON(STORAGE_KEYS.MANAGER, cfg);
-    isManagerLoggedIn = true;
-    syncManagerUI();
+    saveJSON(STORAGE_KEYS.ADMIN, cfg);
+    isAdminLoggedIn = true;
+    syncAdminUI();
 });
 
-document.getElementById('managerLoginForm').addEventListener('submit', async (e) => {
+document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
     const hash = await hashPassword(document.getElementById('loginPassword').value);
     if (cfg && hash === cfg.passwordHash) {
-        isManagerLoggedIn = true;
+        isAdminLoggedIn = true;
         document.getElementById('loginErrorMsg').textContent = '';
-        syncManagerUI();
+        syncAdminUI();
     } else {
         document.getElementById('loginErrorMsg').textContent = 'Senha incorreta.';
     }
 });
 
-document.getElementById('managerUpdateForm').addEventListener('submit', async (e) => {
+document.getElementById('adminRatesForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
-    const currentHash = await hashPassword(document.getElementById('updCurrentPassword').value);
-    const msg = document.getElementById('updMsg');
-    if (!cfg || currentHash !== cfg.passwordHash) {
-        msg.style.color = 'var(--danger)';
-        msg.textContent = 'Senha atual inválida.';
-        return;
-    }
-    const newPwd = document.getElementById('updNewPassword').value;
+    if (!isAdminLoggedIn) return;
+    const cfg = loadJSON(STORAGE_KEYS.ADMIN, DEFAULT_ADMIN);
     const updated = {
         ...cfg,
-        name: document.getElementById('updName').value.trim(),
-        email: document.getElementById('updEmail').value.trim(),
-        mpesa: document.getElementById('updMpesa').value.trim(),
-        emola: document.getElementById('updEmola').value.trim(),
         rate: Number(document.getElementById('updRate').value),
         applicationFee: Number(document.getElementById('updAppFee').value),
-        passwordHash: newPwd && newPwd.length >= 8 ? await hashPassword(newPwd) : cfg.passwordHash
+        mpesa: document.getElementById('updMpesa').value.trim(),
+        emola: document.getElementById('updEmola').value.trim()
     };
-    saveJSON(STORAGE_KEYS.MANAGER, updated);
-    document.getElementById('updCurrentPassword').value = '';
-    document.getElementById('updNewPassword').value = '';
-    msg.style.color = '#059669';
-    msg.textContent = 'Dados, contas e taxas atualizados com sucesso.';
-    syncManagerUI();
+    saveJSON(STORAGE_KEYS.ADMIN, updated);
+    document.getElementById('ratesMsg').textContent = 'Comissões e contas atualizadas.';
+    syncAdminUI();
 });
 
-function logoutManager() { isManagerLoggedIn = false; switchPage('shop'); syncManagerUI(); }
+function logoutAdmin() { isAdminLoggedIn = false; switchPage('shop'); syncAdminUI(); }
 
-function resetManagerAccount() {
-    if (!confirm('Apagar conta do gerente?')) return;
-    localStorage.removeItem(STORAGE_KEYS.MANAGER);
-    isManagerLoggedIn = false;
-    syncManagerUI();
-}
-
-function deleteProduct(id) {
-    saveJSON(STORAGE_KEYS.PRODUCTS, loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.id !== id));
-    renderProducts(); renderManagerSection();
-}
-function deleteJob(id) {
-    saveJSON(STORAGE_KEYS.JOBS, loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.id !== id));
-    renderJobs(); renderManagerSection();
-}
-function deleteApp(id) {
-    saveJSON(STORAGE_KEYS.APPS, loadJSON(STORAGE_KEYS.APPS, []).filter(a => a.id !== id));
-    renderApplications(); renderManagerSection();
-}
-function resolveComplaint(id) {
-    const list = loadJSON(STORAGE_KEYS.FEEDBACK, []).map(f => f.id === id ? { ...f, resolved: true } : f);
-    saveJSON(STORAGE_KEYS.FEEDBACK, list);
-    renderFeedback(); renderManagerSection();
-}
-function deleteFeedback(id) {
-    saveJSON(STORAGE_KEYS.FEEDBACK, loadJSON(STORAGE_KEYS.FEEDBACK, []).filter(f => f.id !== id));
-    renderFeedback(); renderManagerSection();
-}
-
-function exportBackupJSON() {
-    const data = {
-        pendingOrders: loadJSON(STORAGE_KEYS.PENDING, []),
-        manualCodes: loadJSON(STORAGE_KEYS.MANUAL_CODES, []),
-        products: loadJSON(STORAGE_KEYS.PRODUCTS, []),
-        jobs: loadJSON(STORAGE_KEYS.JOBS, []),
-        applications: loadJSON(STORAGE_KEYS.APPS, []),
-        feedback: loadJSON(STORAGE_KEYS.FEEDBACK, []),
-        feesTotal: loadJSON(STORAGE_KEYS.FEES, 0)
-    };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'mercadoseguro-mz-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
+function deleteActiveItem(type, id) {
+    if (!isAdminLoggedIn) return;
+    if (type === 'product') {
+        saveJSON(STORAGE_KEYS.PRODUCTS, loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.id !== id));
+        renderProducts();
+    } else {
+        saveJSON(STORAGE_KEYS.JOBS, loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.id !== id));
+        renderJobs();
+    }
+    renderAdminSection();
 }
 
 window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#mgr-')) {
+    if (location.hash.startsWith('#admin-')) {
         history.replaceState(null, '', location.pathname + location.search);
-        requestManagerAccess('manager');
+        requestAdminAccess('admin');
     }
 });
 
 document.getElementById('searchInput').addEventListener('input', renderProducts);
-document.getElementById('categoryFilter').addEventListener('change', (e) => {
-    quickFilterCategory(e.target.value);
-});
+document.getElementById('categoryFilter').addEventListener('change', (e) => quickFilterCategory(e.target.value));
 document.getElementById('jobSearchInput').addEventListener('input', renderJobs);
 document.getElementById('jobTypeFilter').addEventListener('change', renderJobs);
 
 initSeedData();
-syncManagerUI();
+syncAdminUI();
 renderProducts();
 renderJobs();
 renderApplications();
 renderFeedback();
 
-if (location.hash.startsWith('#mgr-')) {
+if (location.hash.startsWith('#admin-')) {
     history.replaceState(null, '', location.pathname + location.search);
-    requestManagerAccess('manager');
+    requestAdminAccess('admin');
 }
 </script>
 </body>
