@@ -105,14 +105,15 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-            max-width: 820px;
+            max-width: 840px;
             margin: 0 auto;
         }
 
         h1, h2 { color: var(--primary); margin-bottom: 0.85rem; }
         .form-group { margin-bottom: 1rem; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        .form-row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.65rem; }
+        @media (max-width: 650px) { .form-row, .form-row-3 { grid-template-columns: 1fr; } }
 
         label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
         input, select, textarea {
@@ -165,6 +166,13 @@
             border-radius: 10px;
             padding: 1rem;
             margin: 0.85rem 0;
+        }
+        .code-builder {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.9rem;
         }
         .code-pill {
             display: inline-block;
@@ -339,9 +347,9 @@
         <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Anúncio</button>
         <button type="button" class="tab-btn" id="tabJobs" onclick="switchPage('jobs')">💼 Emprego & Vagas</button>
         <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
-        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">🔒 Gerente (<span id="hdrPendingBadge">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabManager" onclick="requestManagerAccess('manager')">🔒 Gerente (<span id="hdrPendingBadge">0</span>)</button>
     </nav>
-    <div class="security-badge" id="headerStatus">🔒 Código de Liberação Ativo</div>
+    <div class="security-badge" id="headerStatus">🔒 Área Restrita</div>
 </header>
 
 <main>
@@ -626,7 +634,7 @@
         </div>
     </section>
 
-    <!-- PÁGINA 5: GERENTE -->
+    <!-- PÁGINA 5: GERENTE (ÁREA RESTRITA) -->
     <section id="page-manager" class="page">
         <div class="card" id="managerSetupCard" style="display:none;">
             <h2>Configurar Conta do Gerente (Apenas 1 vez)</h2>
@@ -672,18 +680,17 @@
         </div>
 
         <div class="card" id="managerLoginCard" style="display:none;">
-            <h2>Área Privada do Gerente</h2>
+            <h2>🔒 Área Restrita do Gerente</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Conta registada: <strong id="loginSavedName">Crimildo Julião Mapasse</strong> (<span id="loginSavedEmail"></span>).<br>
-                Contas de depósito: M-Pesa <strong id="loginSavedMpesa">842067206</strong> • e-Mola <strong id="loginSavedEmola">862272703</strong>.<br>
-                Digite a sua senha para confirmar recebimentos e gerar códigos de liberação.
+                Acesso exclusivo para <strong>Crimildo Julião Mapasse</strong>. Ninguém mais tem acesso.<br>
+                Contas de depósito: M-Pesa <strong id="loginSavedMpesa">842067206</strong> • e-Mola <strong id="loginSavedEmola">862272703</strong>.
             </p>
             <form id="managerLoginForm" autocomplete="off">
                 <div class="form-group">
                     <label for="loginPassword">Senha do Gerente</label>
                     <input type="password" id="loginPassword" placeholder="Digite a sua senha" required>
                 </div>
-                <button type="submit" class="primary-btn">Entrar na Gerência</button>
+                <button type="submit" class="primary-btn">Desbloquear Área do Gerente</button>
             </form>
             <p class="muted" id="loginErrorMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
         </div>
@@ -691,13 +698,17 @@
         <div class="card" id="managerPanel" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
-                    <h2>Painel do Gerente</h2>
+                    <h2>Painel Restrito do Gerente</h2>
                     <p class="muted">
                         <strong id="panelMgrName"></strong> • <span id="panelMgrEmail"></span> • <strong>Isento de taxa</strong>
                     </p>
                 </div>
-                <button type="button" class="secondary-btn" onclick="logoutManager()">Bloquear / Sair</button>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <button type="button" class="secondary-btn" onclick="copyRestrictedManagerLink()">🔗 Copiar Link Restrito</button>
+                    <button type="button" class="secondary-btn" onclick="logoutManager()">Bloquear / Sair</button>
+                </div>
             </div>
+            <p class="muted" id="restrictedLinkMsg" style="margin-top:0.4rem;color:#059669;"></p>
 
             <div class="stats-grid">
                 <div class="stat-box">
@@ -722,9 +733,39 @@
                 </div>
             </div>
 
+            <!-- SECÇÃO RECRIADA: CRIAR / GERAR CÓDIGO DE CONFIRMAÇÃO -->
             <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.5rem;">🔐 Pedidos Pendentes — Confirmar Recebimento & Gerar Código</h3>
-                <p class="muted" style="margin-bottom:0.6rem;">Só gere o código após confirmar o dinheiro na sua conta M-Pesa (<span id="statMpesa">842067206</span>) ou e-Mola (<span id="statEmola">862272703</span>).</p>
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">🔑 Criar / Gerar Código de Confirmação</h3>
+                <p class="muted" style="margin-bottom:0.7rem;">
+                    Gere um código automático ou defina um código personalizado para um pedido pendente (ou avulso) após confirmar o recebimento na M-Pesa (<span id="statMpesa">842067206</span>) ou e-Mola (<span id="statEmola">862272703</span>).
+                </p>
+
+                <div class="code-builder">
+                    <form id="createCodeForm" autocomplete="off">
+                        <div class="form-row-3">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="codeTargetOrder">Pedido Pendente (opcional)</label>
+                                <select id="codeTargetOrder">
+                                    <option value="">— Criar código avulso / manual —</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="customCodeInput">Código (vazio = automático)</label>
+                                <input type="text" id="customCodeInput" maxlength="20" placeholder="Ex: MZ-884422" style="text-transform:uppercase;">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="codeAmountInput">Valor Recebido (MZN)</label>
+                                <input type="number" id="codeAmountInput" min="0" step="0.01" placeholder="Ex: 500">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+                            <button type="submit" class="success-btn">Criar & Guardar Código</button>
+                            <button type="button" class="secondary-btn" onclick="fillRandomCode()">🎲 Gerar Aleatório</button>
+                        </div>
+                    </form>
+                    <div id="createdCodesList" style="margin-top:0.85rem;"></div>
+                </div>
+
                 <div id="managerPendingList"></div>
             </div>
 
@@ -804,6 +845,25 @@
     MercadoSeguro MZ • Gerente: Crimildo Julião Mapasse • M-Pesa: 842067206 • e-Mola: 862272703
 </footer>
 
+<!-- MODAL DE SENHA PARA LINKS RESTRITOS DA GERÊNCIA -->
+<div class="modal" id="restrictedGateModal">
+    <div class="modal-content">
+        <h2>🔒 Acesso Restrito do Gerente</h2>
+        <p class="muted" style="margin-bottom:0.85rem;">
+            Este link pertence à área do gerente. Digite a senha do gerente para continuar.
+        </p>
+        <form id="restrictedGateForm" autocomplete="off">
+            <div class="form-group">
+                <label for="gatePasswordInput">Senha do Gerente</label>
+                <input type="password" id="gatePasswordInput" placeholder="Digite a senha" required>
+            </div>
+            <button type="submit" class="primary-btn">Confirmar Senha & Abrir</button>
+            <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeRestrictedGate()">Cancelar</button>
+        </form>
+        <p class="muted" id="gateErrorMsg" style="margin-top:0.6rem;color:var(--danger);"></p>
+    </div>
+</div>
+
 <!-- MODAL CÓDIGO DE LIBERAÇÃO (UTILIZADOR) -->
 <div class="modal" id="releaseCodeModal">
     <div class="modal-content">
@@ -879,13 +939,14 @@
 
 <script>
 const STORAGE_KEYS = {
-    MANAGER: 'msmz_manager_v3',
-    PRODUCTS: 'msmz_products_v3',
-    JOBS: 'msmz_jobs_v3',
-    APPS: 'msmz_apps_v3',
-    PENDING: 'msmz_pending_orders_v3',
-    FEEDBACK: 'msmz_feedback_v3',
-    FEES: 'msmz_fees_total_v3'
+    MANAGER: 'msmz_manager_v4',
+    PRODUCTS: 'msmz_products_v4',
+    JOBS: 'msmz_jobs_v4',
+    APPS: 'msmz_apps_v4',
+    PENDING: 'msmz_pending_orders_v4',
+    MANUAL_CODES: 'msmz_manual_codes_v4',
+    FEEDBACK: 'msmz_feedback_v4',
+    FEES: 'msmz_fees_total_v4'
 };
 
 const DEFAULT_MANAGER = {
@@ -900,6 +961,7 @@ const DEFAULT_MANAGER = {
 
 let managerConfig = null;
 let isManagerLoggedIn = false;
+let pendingRestrictedAction = null;
 let selectedWallet = 'mpesa';
 let selectedJobWallet = 'mpesa';
 let selectedAppWallet = 'mpesa';
@@ -971,6 +1033,7 @@ function initSeedData() {
     }
     if (!localStorage.getItem(STORAGE_KEYS.APPS)) saveJSON(STORAGE_KEYS.APPS, []);
     if (!localStorage.getItem(STORAGE_KEYS.PENDING)) saveJSON(STORAGE_KEYS.PENDING, []);
+    if (!localStorage.getItem(STORAGE_KEYS.MANUAL_CODES)) saveJSON(STORAGE_KEYS.MANUAL_CODES, []);
     if (!localStorage.getItem(STORAGE_KEYS.FEES)) saveJSON(STORAGE_KEYS.FEES, 0);
 }
 
@@ -983,6 +1046,54 @@ function getCommissionRate() {
     const rate = Number(managerConfig?.rate ?? 5);
     return Number.isFinite(rate) && rate >= 0 ? rate : 5;
 }
+
+function getRestrictedManagerLink() {
+    return `${location.origin}${location.pathname}#mgr-restrito`;
+}
+
+function copyRestrictedManagerLink() {
+    if (!isManagerLoggedIn) return;
+    const url = getRestrictedManagerLink();
+    navigator.clipboard?.writeText(url);
+    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede senha do gerente ao abrir).`;
+}
+
+function requestManagerAccess(targetPage, callback) {
+    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    if (!cfg || isManagerLoggedIn) {
+        switchPage(targetPage || 'manager');
+        if (callback) callback();
+        return;
+    }
+    pendingRestrictedAction = () => {
+        switchPage(targetPage || 'manager');
+        if (callback) callback();
+    };
+    document.getElementById('gatePasswordInput').value = '';
+    document.getElementById('gateErrorMsg').textContent = '';
+    openModal('restrictedGateModal');
+}
+
+function closeRestrictedGate() {
+    pendingRestrictedAction = null;
+    closeModal('restrictedGateModal');
+}
+
+document.getElementById('restrictedGateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const hash = await hashPassword(document.getElementById('gatePasswordInput').value);
+    if (cfg && hash === cfg.passwordHash) {
+        isManagerLoggedIn = true;
+        closeModal('restrictedGateModal');
+        const action = pendingRestrictedAction;
+        pendingRestrictedAction = null;
+        syncManagerUI();
+        if (action) action();
+    } else {
+        document.getElementById('gateErrorMsg').textContent = 'Senha incorreta. Acesso negado.';
+    }
+});
 
 function syncManagerUI() {
     managerConfig = loadJSON(STORAGE_KEYS.MANAGER, null);
@@ -1014,8 +1125,8 @@ function syncManagerUI() {
     document.getElementById('submitJobBtn').textContent = isManagerLoggedIn ? 'Publicar Vaga (Sem Taxa)' : 'Solicitar Código para Publicar Vaga';
 
     document.getElementById('headerStatus').textContent = isManagerLoggedIn
-        ? '🔓 Gerente Ativo (Isento)'
-        : '🔒 Código de Liberação Ativo';
+        ? '🔓 Gerente Ativo'
+        : '🔒 Área Restrita';
 
     updateCommissionPreview();
     updateJobCommissionPreview();
@@ -1041,6 +1152,10 @@ function updateJobCommissionPreview() {
 }
 
 function switchPage(page) {
+    if (page === 'manager' && loadJSON(STORAGE_KEYS.MANAGER, null) && !isManagerLoggedIn) {
+        requestManagerAccess('manager');
+        return;
+    }
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`page-${page}`).classList.add('active');
@@ -1173,7 +1288,7 @@ function createPendingOrder({ kind, wallet, payPhone, fee, label, data }) {
         wallet,
         payPhone,
         fee: Number(fee),
-        code: null, // só o gerente gera após confirmar recebimento
+        code: null,
         createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
         data
     };
@@ -1211,6 +1326,7 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const typedCode = document.getElementById('releaseCodeInput').value.trim().toUpperCase();
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
     const idx = pending.findIndex(o => o.id === activeReleaseOrderId);
     const errEl = document.getElementById('releaseCodeError');
 
@@ -1219,16 +1335,20 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
         return;
     }
     const order = pending[idx];
-    if (!order.code) {
-        errEl.textContent = 'O gerente ainda não confirmou o recebimento nem gerou o código para este pedido.';
-        return;
-    }
-    if (typedCode !== order.code.toUpperCase()) {
-        errEl.textContent = 'Código de liberação inválido.';
+    const validManual = manualCodes.find(c => !c.used && c.code.toUpperCase() === typedCode);
+    const validOrderCode = order.code && typedCode === order.code.toUpperCase();
+
+    if (!validOrderCode && !validManual) {
+        errEl.textContent = 'Código de liberação inválido ou ainda não gerado pelo gerente.';
         return;
     }
 
-    publishOrderData(order);
+    if (validManual) {
+        validManual.used = true;
+        saveJSON(STORAGE_KEYS.MANUAL_CODES, manualCodes);
+    }
+
+    publishOrderData({ ...order, code: typedCode });
     pending.splice(idx, 1);
     saveJSON(STORAGE_KEYS.PENDING, pending);
     activeReleaseOrderId = null;
@@ -1259,6 +1379,51 @@ function publishOrderData(order) {
     }
 }
 
+function fillRandomCode() {
+    document.getElementById('customCodeInput').value = generateReleaseCode();
+}
+
+document.getElementById('createCodeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!isManagerLoggedIn) return;
+    const targetOrderId = document.getElementById('codeTargetOrder').value;
+    const customCode = (document.getElementById('customCodeInput').value || '').trim().toUpperCase() || generateReleaseCode();
+    const amount = Number(document.getElementById('codeAmountInput').value || 0);
+
+    if (targetOrderId) {
+        const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+        const order = pending.find(o => o.id === targetOrderId);
+        if (order) {
+            const wasConfirmed = Boolean(order.code);
+            order.code = customCode;
+            saveJSON(STORAGE_KEYS.PENDING, pending);
+            if (!wasConfirmed) {
+                const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
+                saveJSON(STORAGE_KEYS.FEES, currentFees + Number(amount > 0 ? amount : order.fee || 0));
+            }
+        }
+    } else {
+        const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
+        manualCodes.unshift({
+            id: 'MC-' + Date.now(),
+            code: customCode,
+            amount,
+            used: false,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+        });
+        saveJSON(STORAGE_KEYS.MANUAL_CODES, manualCodes);
+        if (amount > 0) {
+            const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
+            saveJSON(STORAGE_KEYS.FEES, currentFees + amount);
+        }
+    }
+
+    document.getElementById('customCodeInput').value = '';
+    document.getElementById('codeAmountInput').value = '';
+    syncManagerUI();
+    alert(`Código criado: ${customCode}`);
+});
+
 function managerConfirmAndGenerateCode(orderId) {
     if (!isManagerLoggedIn) return;
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
@@ -1279,6 +1444,12 @@ function managerRejectOrder(orderId) {
     if (!isManagerLoggedIn) return;
     const pending = loadJSON(STORAGE_KEYS.PENDING, []).filter(o => o.id !== orderId);
     saveJSON(STORAGE_KEYS.PENDING, pending);
+    syncManagerUI();
+}
+
+function deleteManualCode(id) {
+    if (!isManagerLoggedIn) return;
+    saveJSON(STORAGE_KEYS.MANUAL_CODES, loadJSON(STORAGE_KEYS.MANUAL_CODES, []).filter(c => c.id !== id));
     syncManagerUI();
 }
 
@@ -1534,8 +1705,6 @@ function renderManagerSection() {
         setupCard.style.display = 'none';
         loginCard.style.display = 'block';
         panel.style.display = 'none';
-        document.getElementById('loginSavedName').textContent = cfg.name;
-        document.getElementById('loginSavedEmail').textContent = cfg.email;
         document.getElementById('loginSavedMpesa').textContent = cfg.mpesa;
         document.getElementById('loginSavedEmola').textContent = cfg.emola;
         return;
@@ -1555,6 +1724,7 @@ function renderManagerSection() {
     document.getElementById('updAppFee').value = cfg.applicationFee ?? 500;
 
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
     const products = loadJSON(STORAGE_KEYS.PRODUCTS, []);
     const jobs = loadJSON(STORAGE_KEYS.JOBS, []);
     const feedback = loadJSON(STORAGE_KEYS.FEEDBACK, []);
@@ -1568,6 +1738,23 @@ function renderManagerSection() {
     document.getElementById('statMpesa').textContent = cfg.mpesa;
     document.getElementById('statEmola').textContent = cfg.emola;
     document.getElementById('statComplaints').textContent = feedback.filter(f => f.type === 'reclamacao' && !f.resolved).length;
+
+    const selectEl = document.getElementById('codeTargetOrder');
+    selectEl.innerHTML = '<option value="">— Criar código avulso / manual —</option>' +
+        pending.map(o => `<option value="${escapeHTML(o.id)}">${escapeHTML(o.id)} — ${escapeHTML(o.label)} (${Number(o.fee).toFixed(0)} MT)</option>`).join('');
+
+    document.getElementById('createdCodesList').innerHTML = manualCodes.length ? manualCodes.map(c => `
+        <div class="list-row">
+            <div>
+                <span class="code-pill">${escapeHTML(c.code)}</span>
+                <span class="muted" style="margin-left:0.4rem;">${Number(c.amount || 0).toFixed(2)} MZN • ${c.used ? 'Usado' : 'Disponível'} • ${escapeHTML(c.createdAt)}</span>
+            </div>
+            <div style="display:flex;gap:0.35rem;">
+                <button type="button" class="secondary-btn" onclick="navigator.clipboard?.writeText('${c.code}')">Copiar</button>
+                <button type="button" class="danger-btn" onclick="deleteManualCode('${c.id}')">Apagar</button>
+            </div>
+        </div>
+    `).join('') : '<p class="muted">Nenhum código avulso criado ainda.</p>';
 
     document.getElementById('managerPendingList').innerHTML = pending.length ? pending.map(o => `
         <div class="list-row">
@@ -1685,7 +1872,7 @@ document.getElementById('managerUpdateForm').addEventListener('submit', async (e
     syncManagerUI();
 });
 
-function logoutManager() { isManagerLoggedIn = false; syncManagerUI(); }
+function logoutManager() { isManagerLoggedIn = false; switchPage('shop'); syncManagerUI(); }
 
 function resetManagerAccount() {
     if (!confirm('Apagar conta do gerente?')) return;
@@ -1719,6 +1906,7 @@ function deleteFeedback(id) {
 function exportBackupJSON() {
     const data = {
         pendingOrders: loadJSON(STORAGE_KEYS.PENDING, []),
+        manualCodes: loadJSON(STORAGE_KEYS.MANUAL_CODES, []),
         products: loadJSON(STORAGE_KEYS.PRODUCTS, []),
         jobs: loadJSON(STORAGE_KEYS.JOBS, []),
         applications: loadJSON(STORAGE_KEYS.APPS, []),
@@ -1734,6 +1922,13 @@ function exportBackupJSON() {
     URL.revokeObjectURL(url);
 }
 
+window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#mgr-')) {
+        history.replaceState(null, '', location.pathname + location.search);
+        requestManagerAccess('manager');
+    }
+});
+
 document.getElementById('searchInput').addEventListener('input', renderProducts);
 document.getElementById('categoryFilter').addEventListener('change', (e) => {
     quickFilterCategory(e.target.value);
@@ -1747,6 +1942,11 @@ renderProducts();
 renderJobs();
 renderApplications();
 renderFeedback();
+
+if (location.hash.startsWith('#mgr-')) {
+    history.replaceState(null, '', location.pathname + location.search);
+    requestManagerAccess('manager');
+}
 </script>
 </body>
 </html>
