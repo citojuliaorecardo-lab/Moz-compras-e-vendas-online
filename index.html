@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO & Indexação no Google -->
-    <meta name="description" content="Compre e venda em Moçambique com verificação por M-Pesa e e-Mola. Veja produtos à venda ou publique o seu anúncio com fotos.">
+    <meta name="description" content="Compre, venda, alugue materiais, encontre carros, produtos alimentares, materiais de construção e vagas de emprego em Moçambique com verificação M-Pesa e e-Mola.">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="MercadoSeguro MZ | Compra e Venda">
-    <meta property="og:description" content="Vitrine de produtos verificados com pagamento de taxa via M-Pesa e e-Mola.">
+    <meta property="og:title" content="MercadoSeguro MZ | Compra, Venda, Aluguer e Emprego">
+    <meta property="og:description" content="Vitrine de produtos, aluguer de equipamentos, viaturas e portal de vagas de emprego com pagamento via M-Pesa e e-Mola.">
     <meta property="og:type" content="website">
 
     <!-- Segurança básica no navegador -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>MercadoSeguro MZ | Produtos à Venda</title>
+    <title>MercadoSeguro MZ | Produtos, Aluguer & Emprego</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -23,6 +23,7 @@
             --emola: #f97316;
             --danger: #dc2626;
             --warning: #d97706;
+            --info: #2563eb;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #1e293b;
@@ -48,15 +49,16 @@
         }
 
         .brand { display: flex; align-items: center; gap: 0.55rem; }
-        .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
         .tab-btn {
             background: rgba(255,255,255,0.12);
             color: #fff;
             border: 1px solid rgba(255,255,255,0.2);
-            padding: 0.5rem 0.9rem;
+            padding: 0.5rem 0.85rem;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.9rem;
             width: auto;
         }
         .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #052e16; }
@@ -70,16 +72,24 @@
             border: 1px solid #34d399;
         }
 
-        main { max-width: 1120px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+        main { max-width: 1140px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
         .page { display: none; }
         .page.active { display: block; }
 
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
+        .category-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+        .pill-btn {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            color: var(--text);
+            padding: 0.42rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
         }
+        .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
         .toolbar input, .toolbar select {
             padding: 0.7rem 0.85rem;
             border: 1px solid #cbd5e1;
@@ -95,12 +105,15 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-            max-width: 720px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
         h1, h2 { color: var(--primary); margin-bottom: 0.85rem; }
         .form-group { margin-bottom: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
         label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
         input, select, textarea {
             width: 100%;
@@ -145,9 +158,24 @@
             margin: 1rem 0;
             border-left: 4px solid var(--accent);
         }
-        .fee-box.manager-free {
-            background: #ecfdf5;
-            border-left-color: #059669;
+        .fee-box.manager-free { background: #ecfdf5; border-left-color: #059669; }
+        .code-box {
+            background: #fffbeb;
+            border: 1px dashed #d97706;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.85rem 0;
+        }
+        .code-pill {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            background: #0f172a;
+            color: #34d399;
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
         }
 
         .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
@@ -174,6 +202,15 @@
             cursor: pointer;
         }
         button.primary-btn:hover { background: #1e293b; }
+        button.accent-btn {
+            background: var(--accent);
+            color: #052e16;
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
         button.danger-btn {
             background: var(--danger);
             color: #fff;
@@ -204,7 +241,7 @@
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 1.1rem;
         }
         .product-item {
@@ -218,120 +255,73 @@
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .product-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
-        .product-thumb {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            background: #e2e8f0;
-        }
+        .product-thumb { width: 100%; height: 170px; object-fit: cover; background: #e2e8f0; }
         .product-thumb-placeholder {
-            width: 100%;
-            height: 170px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e2e8f0;
-            color: var(--muted);
-            font-size: 0.88rem;
-            font-weight: 600;
+            width: 100%; height: 170px;
+            display: flex; align-items: center; justify-content: center;
+            background: #e2e8f0; color: var(--muted); font-size: 0.88rem; font-weight: 600;
+            text-align: center; padding: 0.5rem;
         }
         .product-body { padding: 0.95rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
-        .verified-tag {
-            font-size: 0.75rem;
-            color: #059669;
-            background: #d1fae5;
-            padding: 2px 8px;
-            border-radius: 999px;
-            align-self: flex-start;
-            font-weight: 600;
-        }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .verified-tag { font-size: 0.74rem; color: #059669; background: #d1fae5; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+        .cat-tag { background: #f1f5f9; color: #334155; }
         .manager-tag { background: #dbeafe; color: #1d4ed8; }
         .complaint-tag { background: #fee2e2; color: #b91c1c; }
         .resolved-tag { background: #dcfce7; color: #15803d; }
+        .job-tag { background: #e0e7ff; color: #3730a3; }
+        .pending-tag { background: #fef3c7; color: #92400e; }
+
         .product-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: auto; }
         .muted { color: var(--muted); font-size: 0.86rem; }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 0.8rem;
-            margin: 1rem 0;
+        .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+        .sub-tab-btn {
+            padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1;
+            background: #fff; font-weight: 600; cursor: pointer; color: var(--primary);
         }
-        .stat-box {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.9rem;
-        }
-        .list-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.75rem;
-            padding: 0.85rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .panel-section {
-            border-top: 1px solid var(--border);
-            padding-top: 1rem;
-            margin-top: 1.15rem;
-        }
+        .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        .feedback-layout {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.25rem;
-            align-items: start;
+        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; }
+        .job-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.15rem; display: flex; flex-direction: column; gap: 0.55rem;
         }
-        .feedback-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.35rem;
+        .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+        .job-salary { font-weight: 800; color: #059669; font-size: 1rem; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+        .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
+        .list-row {
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+            padding: 0.85rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
         }
+        .panel-section { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.15rem; }
+
+        .feedback-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; align-items: start; }
+        .feedback-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem; }
         .stars { color: var(--warning); font-weight: 700; }
 
         .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15,23,42,0.65);
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            z-index: 50;
+            display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+            justify-content: center; align-items: center; padding: 1rem; z-index: 50;
         }
         .modal.open { display: flex; }
         .modal-content {
-            background: #fff;
-            padding: 1.5rem;
-            border-radius: 12px;
-            max-width: 520px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
+            background: #fff; padding: 1.5rem; border-radius: 12px;
+            max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
         }
         .detail-gallery { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
         .detail-gallery img { height: 210px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
         .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
         .btn-link {
-            display: inline-block;
-            text-align: center;
-            text-decoration: none;
-            padding: 0.75rem;
-            border-radius: 8px;
-            font-weight: 700;
-            color: #fff;
+            display: inline-block; text-align: center; text-decoration: none;
+            padding: 0.75rem; border-radius: 8px; font-weight: 700; color: #fff;
         }
         .btn-wa { background: #16a34a; }
         .btn-call { background: var(--primary); }
 
-        footer {
-            text-align: center;
-            padding: 1.5rem 1rem 2.5rem;
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
+        footer { text-align: center; padding: 1.5rem 1rem 2.5rem; color: var(--muted); font-size: 0.85rem; }
     </style>
 </head>
 <body>
@@ -345,22 +335,40 @@
         <strong>MercadoSeguro MZ</strong>
     </div>
     <nav class="nav-tabs" aria-label="Navegação principal">
-        <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Produtos à Venda</button>
-        <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Venda</button>
+        <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Vitrine & Aluguer</button>
+        <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Anúncio</button>
+        <button type="button" class="tab-btn" id="tabJobs" onclick="switchPage('jobs')">💼 Emprego & Vagas</button>
         <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
-        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">🔒 Gerente</button>
+        <button type="button" class="tab-btn" id="tabManager" onclick="switchPage('manager')">🔒 Gerente (<span id="hdrPendingBadge">0</span>)</button>
     </nav>
-    <div class="security-badge" id="headerStatus">🔒 Verificação M-Pesa / e-Mola</div>
+    <div class="security-badge" id="headerStatus">🔒 Código de Liberação Ativo</div>
 </header>
 
 <main>
-    <!-- PÁGINA 1: PRODUTOS À VENDA -->
+    <!-- PÁGINA 1: VITRINE -->
     <section id="page-shop" class="page active">
-        <h1>Produtos à Venda</h1>
+        <h1>Produtos à Venda & Aluguer</h1>
+
+        <div class="category-pills" id="categoryPills">
+            <button type="button" class="pill-btn active" data-cat="all" onclick="quickFilterCategory('all')">Todos</button>
+            <button type="button" class="pill-btn" data-cat="Produtos Alimentares" onclick="quickFilterCategory('Produtos Alimentares')">🍎 Produtos Alimentares</button>
+            <button type="button" class="pill-btn" data-cat="Materiais de Construção" onclick="quickFilterCategory('Materiais de Construção')">🧱 Materiais de Construção</button>
+            <button type="button" class="pill-btn" data-cat="Aluguer de Materiais" onclick="quickFilterCategory('Aluguer de Materiais')">🛠️ Aluguer de Materiais</button>
+            <button type="button" class="pill-btn" data-cat="Carros" onclick="quickFilterCategory('Carros')">🚗 Carros</button>
+            <button type="button" class="pill-btn" data-cat="Eletrónicos" onclick="quickFilterCategory('Eletrónicos')">💻 Eletrónicos</button>
+            <button type="button" class="pill-btn" data-cat="Casa" onclick="quickFilterCategory('Casa')">🏠 Casa</button>
+            <button type="button" class="pill-btn" data-cat="Moda" onclick="quickFilterCategory('Moda')">👕 Moda</button>
+            <button type="button" class="pill-btn" data-cat="Serviços" onclick="quickFilterCategory('Serviços')">⚙️ Serviços</button>
+        </div>
+
         <div class="toolbar">
-            <input type="search" id="searchInput" placeholder="Pesquisar por nome, localização ou descrição...">
+            <input type="search" id="searchInput" placeholder="Pesquisar arroz, cimento, betoneira, Toyota, iPhone, bairro...">
             <select id="categoryFilter">
                 <option value="all">Todas as categorias</option>
+                <option value="Produtos Alimentares">Produtos Alimentares</option>
+                <option value="Materiais de Construção">Materiais de Construção</option>
+                <option value="Aluguer de Materiais">Aluguer de Materiais</option>
+                <option value="Carros">Carros</option>
                 <option value="Eletrónicos">Eletrónicos</option>
                 <option value="Moda">Moda</option>
                 <option value="Casa">Casa</option>
@@ -371,46 +379,63 @@
         <div class="products-grid" id="productsList"></div>
     </section>
 
-    <!-- PÁGINA 2: PUBLICAR VENDA -->
+    <!-- PÁGINA 2: PUBLICAR ANÚNCIO -->
     <section id="page-post" class="page">
         <div class="card">
-            <h2>Publicar Novo Produto</h2>
+            <h2>Publicar Produto, Viatura ou Aluguer</h2>
             <form id="postForm" autocomplete="off">
-                <input type="hidden" id="csrf_token" value="9f86d081884c7d659a2feaa0c55ad015">
-
                 <div class="form-group">
-                    <label for="title">Título do Produto</label>
-                    <input type="text" id="title" maxlength="60" placeholder="Ex: iPhone 13 Pro 128GB" required>
+                    <label for="title">Título do Anúncio</label>
+                    <input type="text" id="title" maxlength="70" placeholder="Ex: Saco de Arroz 25kg / Cimento 42.5 / Aluguer Betoneira / Toyota Ractis" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Categoria</label>
+                        <select id="category" required>
+                            <option value="Produtos Alimentares">Produtos Alimentares</option>
+                            <option value="Materiais de Construção">Materiais de Construção</option>
+                            <option value="Aluguer de Materiais">Aluguer de Materiais</option>
+                            <option value="Carros">Carros</option>
+                            <option value="Eletrónicos">Eletrónicos</option>
+                            <option value="Moda">Moda</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Serviços">Serviços</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priceUnit">Modalidade / Unidade de Preço</label>
+                        <select id="priceUnit" required>
+                            <option value="Venda (Unidade / Lote)">Venda (Unidade / Lote)</option>
+                            <option value="Aluguer / Dia">Aluguer / Dia</option>
+                            <option value="Aluguer / Hora">Aluguer / Hora</option>
+                            <option value="Aluguer / Mês">Aluguer / Mês</option>
+                            <option value="Por Saco / Caixa / Kg">Por Saco / Caixa / Kg</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Valor / Preço (MZN)</label>
+                        <input type="number" id="price" min="20" max="15000000" placeholder="Ex: 35000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sellerPhone">Seu Contacto (WhatsApp/Chamadas)</label>
+                        <input type="tel" id="sellerPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567" required>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="category">Categoria</label>
-                    <select id="category" required>
-                        <option value="Eletrónicos">Eletrónicos</option>
-                        <option value="Moda">Moda</option>
-                        <option value="Casa">Casa</option>
-                        <option value="Serviços">Serviços</option>
-                        <option value="Outros">Outros</option>
-                    </select>
+                    <label for="description">Descrição, Condições e Localização</label>
+                    <textarea id="description" rows="3" maxlength="350" placeholder="Ex: Marca, ano, quantidade mínima, caução de aluguer, bairro/província..." required></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="price">Preço de Venda (MZN)</label>
-                    <input type="number" id="price" min="50" max="5000000" placeholder="Ex: 35000" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="sellerPhone">Seu Contacto (WhatsApp/Chamadas)</label>
-                    <input type="tel" id="sellerPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Descrição e Localização</label>
-                    <textarea id="description" rows="3" maxlength="300" placeholder="Estado do produto, bairro/cidade..." required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="photoInput">Fotos do Produto (até 4 imagens, máx. 5MB cada)</label>
+                    <label for="photoInput">Fotos (até 4 imagens, máx. 5MB cada)</label>
                     <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple>
                     <div class="preview-grid" id="photoPreview"></div>
                 </div>
@@ -418,30 +443,142 @@
                 <div class="fee-box" id="feeBox">
                     <div>Taxa de publicação (<strong id="feeRateLabel">5%</strong>):</div>
                     <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
-                        A pagar agora: <span id="commissionDisplay">0.00</span> MZN
+                        Taxa a transferir: <span id="commissionDisplay">0.00</span> MZN
                     </div>
-                    <small class="muted" id="feeHint"></small>
+                    <small class="muted" id="feeHint">Após enviar o pedido, o gerente confirma o recebimento e gera um código de liberação para você publicar.</small>
                 </div>
 
                 <div id="sellerPaymentFields">
-                    <label>Pagar taxa via Carteira Móvel:</label>
+                    <label>Carteira Móvel usada na transferência:</label>
                     <div class="payment-methods">
                         <div class="pay-option active-mpesa" id="btnMpesa" onclick="selectWallet('mpesa')">M-Pesa (84/85)</div>
                         <div class="pay-option" id="btnEmola" onclick="selectWallet('emola')">e-Mola (86/87)</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="payPhone">Número da Conta M-Pesa / e-Mola do Vendedor</label>
+                        <label for="payPhone">Número da Conta M-Pesa / e-Mola do Anunciante</label>
                         <input type="tel" id="payPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX">
                     </div>
                 </div>
 
-                <button type="submit" class="primary-btn" id="submitPostBtn">Pagar Taxa & Publicar Anúncio</button>
+                <button type="submit" class="primary-btn" id="submitPostBtn">Solicitar Código de Publicação</button>
             </form>
         </div>
     </section>
 
-    <!-- PÁGINA 3: AVALIAÇÕES E RECLAMAÇÕES -->
+    <!-- PÁGINA 3: EMPREGO & VAGAS -->
+    <section id="page-jobs" class="page">
+        <h1>Portal de Emprego & Vagas</h1>
+
+        <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" id="subBtnBrowseJobs" onclick="switchJobSubTab('browse')">🔍 Vagas Disponíveis (Candidatar-se)</button>
+            <button type="button" class="sub-tab-btn" id="subBtnPostJob" onclick="switchJobSubTab('post')">🏢 Anunciar Vaga (Empresas)</button>
+            <button type="button" class="sub-tab-btn" id="subBtnMyApps" onclick="switchJobSubTab('apps')">📄 Candidaturas / Procurar Emprego (<span id="appsCountBadge">0</span>)</button>
+        </div>
+
+        <div id="jobSubBrowse">
+            <div class="toolbar">
+                <input type="search" id="jobSearchInput" placeholder="Pesquisar cargo, empresa, província ou área (ex: motorista, pedreiro, vendas)...">
+                <select id="jobTypeFilter">
+                    <option value="all">Todos os regimes</option>
+                    <option value="Tempo Inteiro">Tempo Inteiro</option>
+                    <option value="Meio Período">Meio Período</option>
+                    <option value="Contrato / Obra">Contrato / Obra</option>
+                    <option value="Estágio">Estágio</option>
+                </select>
+                <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">✍️ Escrever o que procura (Taxa)</button>
+            </div>
+            <div class="jobs-grid" id="jobsList"></div>
+        </div>
+
+        <div id="jobSubPost" style="display:none;">
+            <div class="card">
+                <h2>Anunciar Vaga de Emprego (Para Empresas)</h2>
+                <p class="muted" style="margin-bottom:1rem;">
+                    A vaga só entra na lista pública após o gerente confirmar o recebimento e fornecer o código de liberação.
+                </p>
+                <form id="jobPostForm" autocomplete="off">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobCompany">Nome da Empresa / Empregador</label>
+                            <input type="text" id="jobCompany" maxlength="70" placeholder="Ex: Construtora Horizonte Lda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Cargo / Função</label>
+                            <input type="text" id="jobTitle" maxlength="70" placeholder="Ex: Motorista Pesado / Técnico de Vendas" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobContract">Tipo de Contrato</label>
+                            <select id="jobContract" required>
+                                <option value="Tempo Inteiro">Tempo Inteiro</option>
+                                <option value="Meio Período">Meio Período</option>
+                                <option value="Contrato / Obra">Contrato / Obra</option>
+                                <option value="Estágio">Estágio</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobLocation">Cidade / Província</label>
+                            <input type="text" id="jobLocation" maxlength="60" placeholder="Ex: Maputo / Matola / Beira / Nampula" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobSalary">Salário Mensal Estimado (MZN)</label>
+                            <input type="number" id="jobSalary" min="1000" max="1000000" placeholder="Ex: 18000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobCompanyPhone">WhatsApp / Contacto RH da Empresa</label>
+                            <input type="tel" id="jobCompanyPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobRequirements">Requisitos e Descrição da Vaga</label>
+                        <textarea id="jobRequirements" rows="3" maxlength="400" placeholder="Ex: Carta de condução profissional, 2 anos de experiência, disponibilidade imediata..." required></textarea>
+                    </div>
+
+                    <div class="fee-box" id="jobFeeBox">
+                        <div>Taxa de publicação de vaga (<strong id="jobFeeRateLabel">5%</strong> sobre salário base):</div>
+                        <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
+                            Taxa a transferir: <span id="jobCommissionDisplay">0.00</span> MZN
+                        </div>
+                        <small class="muted" id="jobFeeHint"></small>
+                    </div>
+
+                    <div id="jobPaymentFields">
+                        <label>Carteira Móvel usada na transferência:</label>
+                        <div class="payment-methods">
+                            <div class="pay-option active-mpesa" id="btnJobMpesa" onclick="selectJobWallet('mpesa')">M-Pesa (84/85)</div>
+                            <div class="pay-option" id="btnJobEmola" onclick="selectJobWallet('emola')">e-Mola (86/87)</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobPayPhone">Número M-Pesa / e-Mola da Empresa</label>
+                            <input type="tel" id="jobPayPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="submitJobBtn">Solicitar Código para Publicar Vaga</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="jobSubApps" style="display:none;">
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+                    <h2 style="margin:0;">Candidaturas & Pedidos de Emprego</h2>
+                    <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">+ Escrever o que procura</button>
+                </div>
+                <p class="muted" style="margin-bottom:0.8rem;">Histórico de candidaturas confirmadas por código de liberação.</p>
+                <div id="applicationsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 4: AVALIAÇÕES E RECLAMAÇÕES -->
     <section id="page-feedback" class="page">
         <h1>Avaliações e Reclamações</h1>
         <div class="feedback-layout">
@@ -451,7 +588,7 @@
                     <div class="form-group">
                         <label for="fbType">Tipo</label>
                         <select id="fbType" required>
-                            <option value="avaliacao">Avaliação (Compra / Vendedor)</option>
+                            <option value="avaliacao">Avaliação (Compra / Vendedor / Empresa)</option>
                             <option value="reclamacao">Reclamação (Fraude / Problema)</option>
                         </select>
                     </div>
@@ -460,8 +597,8 @@
                         <input type="text" id="fbAuthor" maxlength="60" placeholder="Ex: Carla Tembe" required>
                     </div>
                     <div class="form-group">
-                        <label for="fbTarget">Produto ou Contacto do Vendedor</label>
-                        <input type="text" id="fbTarget" maxlength="80" placeholder="Ex: iPhone 13 / 841234567" required>
+                        <label for="fbTarget">Produto, Empresa ou Contacto</label>
+                        <input type="text" id="fbTarget" maxlength="80" placeholder="Ex: Cimento / 841234567" required>
                     </div>
                     <div class="form-group" id="fbRatingGroup">
                         <label for="fbRating">Nota (1 a 5 estrelas)</label>
@@ -489,34 +626,41 @@
         </div>
     </section>
 
-    <!-- PÁGINA 4: GERENTE (PRIVADA + SENHA + PREENCHER 1 VEZ) -->
+    <!-- PÁGINA 5: GERENTE -->
     <section id="page-manager" class="page">
-        <!-- 1ª VEZ: CONFIGURAÇÃO ÚNICA -->
         <div class="card" id="managerSetupCard" style="display:none;">
             <h2>Configurar Conta do Gerente (Apenas 1 vez)</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Preencha os seus dados uma única vez. Nas próximas visitas online, só precisará da sua senha para entrar e alterar dados.
+                Dados pré-preenchidos para <strong>Crimildo Julião Mapasse</strong>. Defina a sua senha privada para concluir.
             </p>
             <form id="managerSetupForm" autocomplete="off">
                 <div class="form-group">
                     <label for="setupName">Nome do Gerente</label>
-                    <input type="text" id="setupName" maxlength="80" placeholder="Ex: João Macamo" required>
+                    <input type="text" id="setupName" maxlength="80" value="Crimildo Julião Mapasse" required>
                 </div>
                 <div class="form-group">
                     <label for="setupEmail">E-mail da Gerência</label>
-                    <input type="email" id="setupEmail" placeholder="gerente@exemplo.com" required>
+                    <input type="email" id="setupEmail" value="gerente@mercadoseguro.mz" required>
                 </div>
-                <div class="form-group">
-                    <label for="setupPhone">Contacto da Gerência (84/85/86/87)</label>
-                    <input type="tel" id="setupPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="Ex: 841234567">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="setupMpesa">M-Pesa de destino (84 ou 85)</label>
+                        <input type="tel" id="setupMpesa" pattern="^(84|85)[0-9]{7}$" value="842067206" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="setupEmola">e-Mola de destino (86 ou 87)</label>
+                        <input type="tel" id="setupEmola" pattern="^(86|87)[0-9]{7}$" value="862272703" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="setupEmola">e-Mola de destino das comissões (86 ou 87)</label>
-                    <input type="tel" id="setupEmola" pattern="^(86|87)[0-9]{7}$" placeholder="Ex: 861234567" required>
-                </div>
-                <div class="form-group">
-                    <label for="setupRate">Comissão para outros vendedores (%)</label>
-                    <input type="number" id="setupRate" min="0" max="50" step="0.5" value="5" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="setupRate">Comissão para outros vendedores/empresas (%)</label>
+                        <input type="number" id="setupRate" min="0" max="50" step="0.5" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="setupAppFee">Taxa de candidatura / pedido de emprego (MZN)</label>
+                        <input type="number" id="setupAppFee" min="0" max="50000" step="10" value="500" required>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="setupPassword">Criar Senha Privada (mín. 8 caracteres)</label>
@@ -527,12 +671,12 @@
             <p class="muted" id="setupErrorMsg" style="margin-top:0.6rem;color:var(--danger);"></p>
         </div>
 
-        <!-- ENTRADAS SEGUINTES: LOGIN PRIVADO POR SENHA -->
         <div class="card" id="managerLoginCard" style="display:none;">
             <h2>Área Privada do Gerente</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Conta registada: <strong id="loginSavedName"></strong> (<span id="loginSavedEmail"></span>).<br>
-                Digite a sua senha para desbloquear o painel e ficar isento de taxas.
+                Conta registada: <strong id="loginSavedName">Crimildo Julião Mapasse</strong> (<span id="loginSavedEmail"></span>).<br>
+                Contas de depósito: M-Pesa <strong id="loginSavedMpesa">842067206</strong> • e-Mola <strong id="loginSavedEmola">862272703</strong>.<br>
+                Digite a sua senha para confirmar recebimentos e gerar códigos de liberação.
             </p>
             <form id="managerLoginForm" autocomplete="off">
                 <div class="form-group">
@@ -544,7 +688,6 @@
             <p class="muted" id="loginErrorMsg" style="margin-top:0.75rem;color:var(--danger);"></p>
         </div>
 
-        <!-- PAINEL DESBLOQUEADO -->
         <div class="card" id="managerPanel" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
@@ -558,16 +701,20 @@
 
             <div class="stats-grid">
                 <div class="stat-box">
+                    <div class="muted">Pendentes de código</div>
+                    <strong style="font-size:1.35rem;color:var(--warning);" id="statPending">0</strong>
+                </div>
+                <div class="stat-box">
                     <div class="muted">Anúncios ativos</div>
                     <strong style="font-size:1.35rem;" id="statCount">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Comissões registadas</div>
-                    <strong style="font-size:1.35rem;color:var(--accent);" id="statFees">0.00 MZN</strong>
+                    <div class="muted">Vagas ativas</div>
+                    <strong style="font-size:1.35rem;color:var(--info);" id="statJobsCount">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">e-Mola de destino</div>
-                    <strong style="font-size:1.2rem;color:var(--emola);" id="statEmola">Não definido</strong>
+                    <div class="muted">Receitas confirmadas</div>
+                    <strong style="font-size:1.35rem;color:var(--accent);" id="statFees">0.00 MZN</strong>
                 </div>
                 <div class="stat-box">
                     <div class="muted">Reclamações abertas</div>
@@ -575,9 +722,14 @@
                 </div>
             </div>
 
-            <!-- ALTERAR DADOS (EXIGE SENHA ATUAL) -->
             <div class="panel-section">
-                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Alterar Dados da Gerência (Requer Senha)</h3>
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">🔐 Pedidos Pendentes — Confirmar Recebimento & Gerar Código</h3>
+                <p class="muted" style="margin-bottom:0.6rem;">Só gere o código após confirmar o dinheiro na sua conta M-Pesa (<span id="statMpesa">842067206</span>) ou e-Mola (<span id="statEmola">862272703</span>).</p>
+                <div id="managerPendingList"></div>
+            </div>
+
+            <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.6rem;">Editar Dados, Contas e Taxas da Gerência (Requer Senha)</h3>
                 <form id="managerUpdateForm" autocomplete="off">
                     <div class="form-group">
                         <label for="updName">Nome do Gerente</label>
@@ -587,17 +739,25 @@
                         <label for="updEmail">E-mail da Gerência</label>
                         <input type="email" id="updEmail" required>
                     </div>
-                    <div class="form-group">
-                        <label for="updPhone">Contacto (84/85/86/87)</label>
-                        <input type="tel" id="updPhone" pattern="^(84|85|86|87)[0-9]{7}$">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="updMpesa">M-Pesa de destino (84 ou 85)</label>
+                            <input type="tel" id="updMpesa" pattern="^(84|85)[0-9]{7}$" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updEmola">e-Mola de destino (86 ou 87)</label>
+                            <input type="tel" id="updEmola" pattern="^(86|87)[0-9]{7}$" required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="updEmola">e-Mola de destino (86 ou 87)</label>
-                        <input type="tel" id="updEmola" pattern="^(86|87)[0-9]{7}$" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="updRate">Comissão para outros vendedores (%)</label>
-                        <input type="number" id="updRate" min="0" max="50" step="0.5" required>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="updRate">Comissão para outros vendedores/empresas (%)</label>
+                            <input type="number" id="updRate" min="0" max="50" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updAppFee">Taxa de candidatura / pedido de emprego (MZN)</label>
+                            <input type="number" id="updAppFee" min="0" max="50000" step="10" required>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="updCurrentPassword">Senha Atual (obrigatória para alterar)</label>
@@ -607,7 +767,7 @@
                         <label for="updNewPassword">Nova Senha (opcional, mín. 8 caracteres)</label>
                         <input type="password" id="updNewPassword" minlength="8" placeholder="Deixe em branco para manter">
                     </div>
-                    <button type="submit" class="primary-btn">Confirmar Senha & Alterar Dados</button>
+                    <button type="submit" class="primary-btn">Confirmar Senha & Guardar Alterações</button>
                 </form>
                 <p class="muted" id="updMsg" style="margin-top:0.5rem;"></p>
             </div>
@@ -618,8 +778,18 @@
             </div>
 
             <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Candidaturas / Pedidos de Emprego Confirmados</h3>
+                <div id="managerAppsList"></div>
+            </div>
+
+            <div class="panel-section">
                 <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Reclamações</h3>
                 <div id="managerComplaintsList"></div>
+            </div>
+
+            <div class="panel-section">
+                <h3 style="font-size:1rem;margin-bottom:0.5rem;">Moderar Vagas de Emprego</h3>
+                <div id="managerJobsList"></div>
             </div>
 
             <div class="panel-section">
@@ -630,18 +800,24 @@
     </section>
 </main>
 
-<footer>
-    MercadoSeguro MZ • Compra e venda em Moçambique (M-Pesa & e-Mola)
+<footer id="footerText">
+    MercadoSeguro MZ • Gerente: Crimildo Julião Mapasse • M-Pesa: 842067206 • e-Mola: 862272703
 </footer>
 
-<!-- MODAL USSD -->
-<div class="modal" id="ussdModal">
-    <div class="modal-content" style="text-align: center;">
-        <h3>Confirme no seu Telemóvel</h3>
-        <p style="margin: 1rem 0;" id="modalMessage"></p>
-        <p class="muted" style="margin-bottom: 1rem;">Nunca partilhe o seu PIN com ninguém.</p>
-        <button type="button" class="primary-btn" onclick="confirmSimulatedPayment()">Simular PIN Inserido (Teste)</button>
-        <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('ussdModal')">Cancelar</button>
+<!-- MODAL CÓDIGO DE LIBERAÇÃO (UTILIZADOR) -->
+<div class="modal" id="releaseCodeModal">
+    <div class="modal-content">
+        <h2>Confirmação de Pagamento & Código</h2>
+        <div id="releaseCodeInfo" class="code-box"></div>
+        <form id="releaseCodeForm" autocomplete="off">
+            <div class="form-group">
+                <label for="releaseCodeInput">Código de Liberação (fornecido pelo gerente)</label>
+                <input type="text" id="releaseCodeInput" maxlength="20" placeholder="Ex: MZ-123456" required style="text-transform:uppercase;">
+            </div>
+            <button type="submit" class="primary-btn">Validar Código & Publicar Agora</button>
+        </form>
+        <p class="muted" id="releaseCodeError" style="margin-top:0.5rem;color:var(--danger);"></p>
+        <button type="button" style="margin-top:0.6rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('releaseCodeModal')">Fechar (Guardar em Pendentes)</button>
     </div>
 </div>
 
@@ -653,731 +829,924 @@
     </div>
 </div>
 
+<!-- MODAL CANDIDATURA / PROCURAR EMPREGO -->
+<div class="modal" id="applyJobModal">
+    <div class="modal-content">
+        <h2 id="applyModalTitle">Candidatar-se / Procurar Emprego</h2>
+        <p class="muted" id="applyModalCompany" style="margin-bottom:0.75rem;"></p>
+
+        <div class="fee-box" style="margin-top:0;">
+            <div>Taxa única de inscrição / pedido de emprego: <strong id="applyFeeDisplay">500.00 MZN</strong></div>
+            <small class="muted">Após enviar, o gerente confirma o recebimento e gera um código de liberação.</small>
+        </div>
+
+        <form id="applyJobForm" autocomplete="off">
+            <div class="form-group">
+                <label for="appDesiredRole">Emprego que procura / Cargo pretendido</label>
+                <input type="text" id="appDesiredRole" maxlength="90" placeholder="Ex: Motorista, Contabilista, Recepcionista, Pedreiro..." required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="appCandidateName">Seu Nome Completo</label>
+                    <input type="text" id="appCandidateName" maxlength="80" required>
+                </div>
+                <div class="form-group">
+                    <label for="appCandidatePhone">Seu Telefone / WhatsApp</label>
+                    <input type="tel" id="appCandidatePhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="appSummary">Experiência / O que procura exatamente</label>
+                <textarea id="appSummary" rows="3" maxlength="400" placeholder="Descreva a sua experiência, disponibilidade, província ou condições..." required></textarea>
+            </div>
+
+            <label>Carteira Móvel usada na transferência:</label>
+            <div class="payment-methods">
+                <div class="pay-option active-mpesa" id="btnAppMpesa" onclick="selectAppWallet('mpesa')">M-Pesa (84/85)</div>
+                <div class="pay-option" id="btnAppEmola" onclick="selectAppWallet('emola')">e-Mola (86/87)</div>
+            </div>
+
+            <div class="form-group">
+                <label for="appPayPhone">Número M-Pesa / e-Mola para Pagamento</label>
+                <input type="tel" id="appPayPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX" required>
+            </div>
+
+            <button type="submit" class="primary-btn">Solicitar Código de Candidatura</button>
+            <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('applyJobModal')">Cancelar</button>
+        </form>
+    </div>
+</div>
+
 <script>
-    const DEFAULT_COMMISSION_RATE = 0.05;
-    const MAX_PHOTOS = 4;
-    const MAX_FILE_BYTES = 5 * 1024 * 1024;
-    const STORAGE_KEY = 'mercadoseguro_mz_products_v1';
-    const MANAGER_KEY = 'mercadoseguro_mz_manager_v2';
-    const LOCKOUT_KEY = 'mercadoseguro_mz_lockout_v1';
-    const SETTINGS_KEY = 'mercadoseguro_mz_settings_v1';
-    const FEEDBACK_KEY = 'mercadoseguro_mz_feedback_v1';
+const STORAGE_KEYS = {
+    MANAGER: 'msmz_manager_v3',
+    PRODUCTS: 'msmz_products_v3',
+    JOBS: 'msmz_jobs_v3',
+    APPS: 'msmz_apps_v3',
+    PENDING: 'msmz_pending_orders_v3',
+    FEEDBACK: 'msmz_feedback_v3',
+    FEES: 'msmz_fees_total_v3'
+};
 
-    let selectedMethod = 'mpesa';
-    let pendingProduct = null;
-    let uploadedPhotos = [];
-    let managerAuthenticated = false;
+const DEFAULT_MANAGER = {
+    name: 'Crimildo Julião Mapasse',
+    email: 'gerente@mercadoseguro.mz',
+    mpesa: '842067206',
+    emola: '862272703',
+    rate: 5,
+    applicationFee: 500,
+    passwordHash: ''
+};
 
-    const DEFAULT_PRODUCTS = [
-        {
-            id: 'demo-1',
-            title: 'Portátil HP EliteBook',
-            category: 'Eletrónicos',
-            price: 28500,
-            sellerPhone: '840000000',
-            description: 'Core i7, 16GB RAM, SSD 512GB. Maputo Cidade (Sommerschield).',
-            fee: '1425.00',
-            isManagerPost: false,
-            photos: []
-        }
-    ];
+let managerConfig = null;
+let isManagerLoggedIn = false;
+let selectedWallet = 'mpesa';
+let selectedJobWallet = 'mpesa';
+let selectedAppWallet = 'mpesa';
+let uploadedPhotos = [];
+let activeApplyJob = null;
+let activeReleaseOrderId = null;
 
-    function sanitizeHTML(str) {
-        const div = document.createElement('div');
-        div.textContent = String(str ?? '');
-        return div.innerHTML;
+function escapeHTML(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function loadJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function saveJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+function generateReleaseCode() {
+    const num = Math.floor(100000 + Math.random() * 900000);
+    return `MZ-${num}`;
+}
+
+function initSeedData() {
+    if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
+        saveJSON(STORAGE_KEYS.PRODUCTS, [
+            {
+                id: 'p1', title: 'Cimento Nacional 42.5N (50kg)', category: 'Materiais de Construção',
+                priceUnit: 'Por Saco / Caixa / Kg', price: 580, phone: '842067206',
+                description: 'Entrega ao domicílio em Maputo e Matola. Lote mínimo 10 sacos.',
+                photos: [], verified: true, byManager: true, status: 'active'
+            },
+            {
+                id: 'p2', title: 'Betoneira Elétrica 400L', category: 'Aluguer de Materiais',
+                priceUnit: 'Aluguer / Dia', price: 2500, phone: '862272703',
+                description: 'Equipamento revisto, pronto para obra. Requer caução combinada.',
+                photos: [], verified: true, byManager: true, status: 'active'
+            }
+        ]);
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.JOBS)) {
+        saveJSON(STORAGE_KEYS.JOBS, [
+            {
+                id: 'j1', company: 'Construtora Horizonte Lda', title: 'Motorista de Pesados',
+                contract: 'Tempo Inteiro', location: 'Maputo / Matola', salary: 22000,
+                phone: '842067206', requirements: 'Carta profissional válida e mínimo 2 anos de experiência.',
+                verified: true, byManager: true, status: 'active'
+            }
+        ]);
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.FEEDBACK)) {
+        saveJSON(STORAGE_KEYS.FEEDBACK, [
+            { id: 'f1', type: 'avaliacao', author: 'Carla Tembe', target: 'Cimento 42.5N', rating: 5, message: 'Entrega rápida e sem falhas.', date: '2026-12-20' }
+        ]);
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.APPS)) saveJSON(STORAGE_KEYS.APPS, []);
+    if (!localStorage.getItem(STORAGE_KEYS.PENDING)) saveJSON(STORAGE_KEYS.PENDING, []);
+    if (!localStorage.getItem(STORAGE_KEYS.FEES)) saveJSON(STORAGE_KEYS.FEES, 0);
+}
+
+function getAppFee() {
+    const fee = Number(managerConfig?.applicationFee ?? 500);
+    return Number.isFinite(fee) && fee >= 0 ? fee : 500;
+}
+
+function getCommissionRate() {
+    const rate = Number(managerConfig?.rate ?? 5);
+    return Number.isFinite(rate) && rate >= 0 ? rate : 5;
+}
+
+function syncManagerUI() {
+    managerConfig = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const rate = getCommissionRate();
+    const appFee = getAppFee();
+    const pendingCount = loadJSON(STORAGE_KEYS.PENDING, []).length;
+
+    document.getElementById('hdrPendingBadge').textContent = pendingCount;
+
+    const mpesaDst = managerConfig?.mpesa || DEFAULT_MANAGER.mpesa;
+    const emolaDst = managerConfig?.emola || DEFAULT_MANAGER.emola;
+    const mgrName = managerConfig?.name || DEFAULT_MANAGER.name;
+
+    document.getElementById('footerText').textContent =
+        `MercadoSeguro MZ • Gerente: ${mgrName} • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
+
+    document.getElementById('feeRateLabel').textContent = isManagerLoggedIn ? '0% (Isento)' : `${rate}%`;
+    document.getElementById('jobFeeRateLabel').textContent = isManagerLoggedIn ? '0% (Isento)' : `${rate}%`;
+    document.getElementById('applyFeeDisplay').textContent = `${appFee.toFixed(2)} MZN`;
+
+    const feeBox = document.getElementById('feeBox');
+    const jobFeeBox = document.getElementById('jobFeeBox');
+    feeBox.classList.toggle('manager-free', isManagerLoggedIn);
+    jobFeeBox.classList.toggle('manager-free', isManagerLoggedIn);
+
+    document.getElementById('sellerPaymentFields').style.display = isManagerLoggedIn ? 'none' : 'block';
+    document.getElementById('jobPaymentFields').style.display = isManagerLoggedIn ? 'none' : 'block';
+    document.getElementById('submitPostBtn').textContent = isManagerLoggedIn ? 'Publicar Anúncio (Sem Taxa)' : 'Solicitar Código de Publicação';
+    document.getElementById('submitJobBtn').textContent = isManagerLoggedIn ? 'Publicar Vaga (Sem Taxa)' : 'Solicitar Código para Publicar Vaga';
+
+    document.getElementById('headerStatus').textContent = isManagerLoggedIn
+        ? '🔓 Gerente Ativo (Isento)'
+        : '🔒 Código de Liberação Ativo';
+
+    updateCommissionPreview();
+    updateJobCommissionPreview();
+    renderManagerSection();
+}
+
+function updateCommissionPreview() {
+    const price = Number(document.getElementById('price').value || 0);
+    const fee = isManagerLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    document.getElementById('commissionDisplay').textContent = fee.toFixed(2);
+    document.getElementById('feeHint').textContent = isManagerLoggedIn
+        ? 'Conta do gerente autenticada: publicação gratuita.'
+        : 'Após enviar o pedido, o gerente confirma o recebimento e gera um código de liberação para você publicar.';
+}
+
+function updateJobCommissionPreview() {
+    const salary = Number(document.getElementById('jobSalary').value || 0);
+    const fee = isManagerLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    document.getElementById('jobCommissionDisplay').textContent = fee.toFixed(2);
+    document.getElementById('jobFeeHint').textContent = isManagerLoggedIn
+        ? 'Conta do gerente autenticada: vaga publicada sem taxa.'
+        : 'A vaga só entra na lista pública após o gerente confirmar o recebimento e fornecer o código.';
+}
+
+function switchPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`page-${page}`).classList.add('active');
+    const map = { shop: 'tabShop', post: 'tabPost', jobs: 'tabJobs', feedback: 'tabFeedback', manager: 'tabManager' };
+    document.getElementById(map[page]).classList.add('active');
+    if (page === 'manager') renderManagerSection();
+}
+
+function quickFilterCategory(cat) {
+    document.getElementById('categoryFilter').value = cat;
+    document.querySelectorAll('#categoryPills .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+    });
+    renderProducts();
+}
+
+function renderProducts() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    const cat = document.getElementById('categoryFilter').value;
+    const products = loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.status === 'active');
+
+    const filtered = products.filter(p => {
+        const matchCat = cat === 'all' || p.category === cat;
+        const text = `${p.title} ${p.category} ${p.description} ${p.phone}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+    });
+
+    const container = document.getElementById('productsList');
+    if (!filtered.length) {
+        container.innerHTML = '<p class="muted">Nenhum anúncio encontrado.</p>';
+        return;
     }
 
-    function getSettings() {
-        try {
-            const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-            return {
-                emolaPayout: typeof raw.emolaPayout === 'string' ? raw.emolaPayout : '',
-                managerPhone: typeof raw.managerPhone === 'string' ? raw.managerPhone : '',
-                commissionRate: typeof raw.commissionRate === 'number' && raw.commissionRate >= 0 && raw.commissionRate <= 0.5
-                    ? raw.commissionRate
-                    : DEFAULT_COMMISSION_RATE
-            };
-        } catch {
-            return { emolaPayout: '', managerPhone: '', commissionRate: DEFAULT_COMMISSION_RATE };
-        }
-    }
-
-    function saveSettings(settings) {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    }
-
-    function loadFeedback() {
-        try {
-            const raw = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
-            return Array.isArray(raw) ? raw : [];
-        } catch {
-            return [];
-        }
-    }
-
-    function saveFeedback(list) {
-        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list));
-    }
-
-    function getManagerAccount() {
-        try {
-            return JSON.parse(localStorage.getItem(MANAGER_KEY) || 'null');
-        } catch {
-            return null;
-        }
-    }
-
-    function getLockout() {
-        try {
-            return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
-        } catch {
-            return { fails: 0, until: 0 };
-        }
-    }
-
-    function randomHex(bytes = 16) {
-        const arr = new Uint8Array(bytes);
-        crypto.getRandomValues(arr);
-        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    async function hashPassword(password, salt) {
-        const enc = new TextEncoder();
-        const data = enc.encode(`${salt}:${password}`);
-        const buf = await crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function updatePostFormForRole() {
-        const settings = getSettings();
-        const ratePct = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
-        const feeBox = document.getElementById('feeBox');
-        const rateLabel = document.getElementById('feeRateLabel');
-        const feeHint = document.getElementById('feeHint');
-        const paymentFields = document.getElementById('sellerPaymentFields');
-        const payPhoneInput = document.getElementById('payPhone');
-        const submitBtn = document.getElementById('submitPostBtn');
-        const headerStatus = document.getElementById('headerStatus');
-        const mgr = getManagerAccount();
-
-        if (managerAuthenticated && mgr) {
-            headerStatus.textContent = `🛡️ Gerente (${mgr.name}) • Isento`;
-            feeBox.classList.add('manager-free');
-            rateLabel.textContent = '0% (Gerente - Isento)';
-            document.getElementById('commissionDisplay').textContent = '0.00';
-            feeHint.textContent = 'Como gerente da conta, está isento de pagar taxa de publicação.';
-            paymentFields.style.display = 'none';
-            payPhoneInput.required = false;
-            submitBtn.textContent = 'Publicar Anúncio (Isento - Gerente)';
-        } else {
-            headerStatus.textContent = '🔒 Verificação M-Pesa / e-Mola';
-            feeBox.classList.remove('manager-free');
-            rateLabel.textContent = `${ratePct}%`;
-            const price = parseFloat(document.getElementById('price').value) || 0;
-            document.getElementById('commissionDisplay').textContent = (price * settings.commissionRate).toFixed(2);
-            const destText = settings.emolaPayout
-                ? `Comissão enviada para e-Mola ${settings.emolaPayout}.`
-                : 'Aguardando configuração da conta e-Mola da gerência.';
-            feeHint.textContent = `O anúncio só fica visível após confirmação no telemóvel. ${destText}`;
-            paymentFields.style.display = 'block';
-            payPhoneInput.required = true;
-            submitBtn.textContent = 'Pagar Taxa & Publicar Anúncio';
-        }
-    }
-
-    function switchPage(page) {
-        document.getElementById('page-shop').classList.toggle('active', page === 'shop');
-        document.getElementById('page-post').classList.toggle('active', page === 'post');
-        document.getElementById('page-feedback').classList.toggle('active', page === 'feedback');
-        document.getElementById('page-manager').classList.toggle('active', page === 'manager');
-
-        document.getElementById('tabShop').classList.toggle('active', page === 'shop');
-        document.getElementById('tabPost').classList.toggle('active', page === 'post');
-        document.getElementById('tabFeedback').classList.toggle('active', page === 'feedback');
-        document.getElementById('tabManager').classList.toggle('active', page === 'manager');
-
-        if (page === 'shop') renderProducts();
-        if (page === 'post') updatePostFormForRole();
-        if (page === 'feedback') renderFeedback();
-        if (page === 'manager') syncManagerUI();
-    }
-
-    function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
-    }
-
-    function loadProducts() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return [...DEFAULT_PRODUCTS];
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [...DEFAULT_PRODUCTS];
-        } catch {
-            return [...DEFAULT_PRODUCTS];
-        }
-    }
-
-    function saveProducts(list) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch {
-            alert('Limite de armazenamento do navegador atingido. Tente publicar com menos fotos.');
-        }
-    }
-
-    function renderProducts() {
-        const container = document.getElementById('productsList');
-        const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-        const cat = document.getElementById('categoryFilter').value;
-
-        const products = loadProducts().filter(p => {
-            const matchCat = cat === 'all' || p.category === cat;
-            const hay = `${p.title || ''} ${p.description || ''} ${p.category || ''}`.toLowerCase();
-            const matchQ = !q || hay.includes(q);
-            return matchCat && matchQ;
-        });
-
-        if (!products.length) {
-            container.innerHTML = '<p class="muted">Nenhum produto encontrado para o filtro atual.</p>';
-            return;
-        }
-
-        container.innerHTML = products.map(p => {
-            const thumb = (p.photos && p.photos.length)
-                ? `<img class="product-thumb" src="${p.photos[0]}" alt="${sanitizeHTML(p.title)}">`
-                : `<div class="product-thumb-placeholder">${sanitizeHTML(p.category || 'Produto')}</div>`;
-            const badge = p.isManagerPost
-                ? '<span class="verified-tag manager-tag">Gerente • Verificado</span>'
-                : '<span class="verified-tag">Verificado</span>';
-
-            return `
-                <article class="product-item" onclick="openDetail('${sanitizeHTML(p.id)}')">
-                    ${thumb}
-                    <div class="product-body">
-                        ${badge}
-                        <strong>${sanitizeHTML(p.title)}</strong>
-                        <p class="muted">${sanitizeHTML(p.description)}</p>
-                        <div class="product-price">${Number(p.price || 0).toLocaleString('pt-MZ')} MZN</div>
+    container.innerHTML = filtered.map(p => {
+        const thumb = p.photos && p.photos.length
+            ? `<img class="product-thumb" src="${p.photos[0]}" alt="${escapeHTML(p.title)}">`
+            : `<div class="product-thumb-placeholder">${escapeHTML(p.category)}</div>`;
+        return `
+            <article class="product-item" onclick="openProductDetail('${p.id}')">
+                ${thumb}
+                <div class="product-body">
+                    <div class="tags-row">
+                        <span class="verified-tag cat-tag">${escapeHTML(p.category)}</span>
+                        ${p.byManager ? '<span class="verified-tag manager-tag">Gerente</span>' : '<span class="verified-tag">Verificado</span>'}
                     </div>
-                </article>
-            `;
-        }).join('');
-    }
-
-    function syncManagerUI() {
-        const mgr = getManagerAccount();
-        const setupCard = document.getElementById('managerSetupCard');
-        const loginCard = document.getElementById('managerLoginCard');
-        const panel = document.getElementById('managerPanel');
-
-        updatePostFormForRole();
-
-        if (!mgr) {
-            setupCard.style.display = 'block';
-            loginCard.style.display = 'none';
-            panel.style.display = 'none';
-            return;
-        }
-
-        if (!managerAuthenticated) {
-            setupCard.style.display = 'none';
-            loginCard.style.display = 'block';
-            panel.style.display = 'none';
-            document.getElementById('loginSavedName').textContent = mgr.name;
-            document.getElementById('loginSavedEmail').textContent = mgr.email;
-            return;
-        }
-
-        setupCard.style.display = 'none';
-        loginCard.style.display = 'none';
-        panel.style.display = 'block';
-
-        const settings = getSettings();
-        document.getElementById('panelMgrName').textContent = mgr.name;
-        document.getElementById('panelMgrEmail').textContent = mgr.email;
-
-        document.getElementById('updName').value = mgr.name;
-        document.getElementById('updEmail').value = mgr.email;
-        document.getElementById('updPhone').value = settings.managerPhone || '';
-        document.getElementById('updEmola').value = settings.emolaPayout || '';
-        document.getElementById('updRate').value = (settings.commissionRate * 100).toFixed(1).replace(/\.0$/, '');
-
-        renderManagerPanel();
-    }
-
-    // 1ª vez: guardar dados + senha
-    document.getElementById('managerSetupForm').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const err = document.getElementById('setupErrorMsg');
-        err.textContent = '';
-
-        const name = document.getElementById('setupName').value.trim();
-        const email = document.getElementById('setupEmail').value.trim().toLowerCase();
-        const phone = document.getElementById('setupPhone').value.trim();
-        const emola = document.getElementById('setupEmola').value.trim();
-        const ratePct = parseFloat(document.getElementById('setupRate').value);
-        const password = document.getElementById('setupPassword').value;
-
-        if (phone && !/^(84|85|86|87)[0-9]{7}$/.test(phone)) {
-            err.textContent = 'Contacto inválido (use 84, 85, 86 ou 87 com 9 dígitos).';
-            return;
-        }
-        if (!/^(86|87)[0-9]{7}$/.test(emola)) {
-            err.textContent = 'e-Mola de destino inválido (use 86 ou 87 com 9 dígitos).';
-            return;
-        }
-
-        const salt = randomHex(16);
-        const digest = await hashPassword(password, salt);
-
-        localStorage.setItem(MANAGER_KEY, JSON.stringify({ name, email, salt, digest }));
-        saveSettings({ emolaPayout: emola, managerPhone: phone, commissionRate: ratePct / 100 });
-
-        managerAuthenticated = true;
-        this.reset();
-        syncManagerUI();
-    });
-
-    // Entradas seguintes: apenas senha
-    document.getElementById('managerLoginForm').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const err = document.getElementById('loginErrorMsg');
-        err.textContent = '';
-
-        const lock = getLockout();
-        if (Date.now() < lock.until) {
-            const secs = Math.ceil((lock.until - Date.now()) / 1000);
-            err.textContent = `Muitas tentativas. Aguarde ${secs}s.`;
-            return;
-        }
-
-        const mgr = getManagerAccount();
-        if (!mgr) return;
-
-        const password = document.getElementById('loginPassword').value;
-        const digest = await hashPassword(password, mgr.salt);
-
-        if (digest === mgr.digest) {
-            localStorage.removeItem(LOCKOUT_KEY);
-            managerAuthenticated = true;
-            this.reset();
-            syncManagerUI();
-        } else {
-            const fails = (lock.fails || 0) + 1;
-            const until = fails >= 3 ? Date.now() + 30000 : 0;
-            localStorage.setItem(LOCKOUT_KEY, JSON.stringify({ fails, until }));
-            err.textContent = fails >= 3
-                ? 'Senha incorreta. Bloqueado por 30 segundos.'
-                : 'Senha incorreta.';
-        }
-    });
-
-    // Alterar dados exige senha atual
-    document.getElementById('managerUpdateForm').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        if (!managerAuthenticated) return;
-
-        const msg = document.getElementById('updMsg');
-        const mgr = getManagerAccount();
-        if (!mgr) return;
-
-        const currentPass = document.getElementById('updCurrentPassword').value;
-        const currentDigest = await hashPassword(currentPass, mgr.salt);
-
-        if (currentDigest !== mgr.digest) {
-            msg.style.color = 'var(--danger)';
-            msg.textContent = 'Senha atual incorreta. Alteração bloqueada.';
-            return;
-        }
-
-        const name = document.getElementById('updName').value.trim();
-        const email = document.getElementById('updEmail').value.trim().toLowerCase();
-        const phone = document.getElementById('updPhone').value.trim();
-        const emola = document.getElementById('updEmola').value.trim();
-        const ratePct = parseFloat(document.getElementById('updRate').value);
-        const newPass = document.getElementById('updNewPassword').value;
-
-        if (phone && !/^(84|85|86|87)[0-9]{7}$/.test(phone)) {
-            msg.style.color = 'var(--danger)';
-            msg.textContent = 'Contacto inválido.';
-            return;
-        }
-        if (!/^(86|87)[0-9]{7}$/.test(emola)) {
-            msg.style.color = 'var(--danger)';
-            msg.textContent = 'e-Mola inválido.';
-            return;
-        }
-
-        let salt = mgr.salt;
-        let digest = mgr.digest;
-        if (newPass) {
-            salt = randomHex(16);
-            digest = await hashPassword(newPass, salt);
-        }
-
-        localStorage.setItem(MANAGER_KEY, JSON.stringify({ name, email, salt, digest }));
-        saveSettings({ emolaPayout: emola, managerPhone: phone, commissionRate: ratePct / 100 });
-
-        document.getElementById('updCurrentPassword').value = '';
-        document.getElementById('updNewPassword').value = '';
-        msg.style.color = '#059669';
-        msg.textContent = 'Dados da gerência atualizados com sucesso.';
-        syncManagerUI();
-    });
-
-    function logoutManager() {
-        managerAuthenticated = false;
-        syncManagerUI();
-    }
-
-    function resetManagerAccount() {
-        if (!managerAuthenticated) return;
-        if (!confirm('Apagar conta e senha do gerente deste navegador?')) return;
-        localStorage.removeItem(MANAGER_KEY);
-        managerAuthenticated = false;
-        syncManagerUI();
-    }
-
-    function deleteProduct(id) {
-        if (!managerAuthenticated) return;
-        saveProducts(loadProducts().filter(p => p.id !== id));
-        renderManagerPanel();
-        renderProducts();
-    }
-
-    function resolveComplaint(id) {
-        if (!managerAuthenticated) return;
-        const next = loadFeedback().map(item => item.id === id ? { ...item, status: 'resolvida' } : item);
-        saveFeedback(next);
-        renderManagerPanel();
-        renderFeedback();
-    }
-
-    function deleteFeedback(id) {
-        if (!managerAuthenticated) return;
-        saveFeedback(loadFeedback().filter(item => item.id !== id));
-        renderManagerPanel();
-        renderFeedback();
-    }
-
-    function exportBackupJSON() {
-        if (!managerAuthenticated) return;
-        const mgr = getManagerAccount();
-        const payload = {
-            manager: mgr ? { name: mgr.name, email: mgr.email } : null,
-            settings: getSettings(),
-            products: loadProducts(),
-            feedback: loadFeedback()
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'mercadoseguro-mz-backup.json';
-        a.click();
-        URL.revokeObjectURL(url);
-    }
-
-    function renderManagerPanel() {
-        const products = loadProducts();
-        const settings = getSettings();
-        const feedback = loadFeedback();
-        const openComplaints = feedback.filter(f => f.type === 'reclamacao' && f.status !== 'resolvida');
-        const totalFees = products.reduce((acc, p) => acc + (parseFloat(p.fee) || 0), 0);
-
-        document.getElementById('statCount').textContent = String(products.length);
-        document.getElementById('statFees').textContent = `${totalFees.toFixed(2)} MZN`;
-        document.getElementById('statEmola').textContent = settings.emolaPayout || 'Não definido';
-        document.getElementById('statComplaints').textContent = String(openComplaints.length);
-
-        const cList = document.getElementById('managerComplaintsList');
-        const complaints = feedback.filter(f => f.type === 'reclamacao');
-        cList.innerHTML = complaints.length ? complaints.map(c => `
-            <div class="list-row">
-                <div>
-                    <span class="verified-tag ${c.status === 'resolvida' ? 'resolved-tag' : 'complaint-tag'}">${c.status === 'resolvida' ? 'Resolvida' : 'Aberta'}</span>
-                    <strong style="display:block;margin-top:4px;">${sanitizeHTML(c.target)} — ${sanitizeHTML(c.author)}</strong>
-                    <div class="muted">${sanitizeHTML(c.message)}</div>
+                    <strong>${escapeHTML(p.title)}</strong>
+                    <span class="muted">${escapeHTML(p.priceUnit)}</span>
+                    <div class="product-price">${Number(p.price).toLocaleString('pt-MZ')} MZN</div>
                 </div>
-                <div style="display:flex;gap:0.4rem;">
-                    ${c.status !== 'resolvida' ? `<button type="button" class="success-btn" onclick="resolveComplaint('${sanitizeHTML(c.id)}')">Resolver</button>` : ''}
-                    <button type="button" class="danger-btn" onclick="deleteFeedback('${sanitizeHTML(c.id)}')">Apagar</button>
-                </div>
-            </div>
-        `).join('') : '<p class="muted">Sem reclamações.</p>';
+            </article>
+        `;
+    }).join('');
+}
 
-        const pList = document.getElementById('managerProductsList');
-        pList.innerHTML = products.length ? products.map(p => `
-            <div class="list-row">
-                <div>
-                    <strong>${sanitizeHTML(p.title)}</strong>
-                    <div class="muted">${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.isManagerPost ? 'Gerente (Isento)' : `Taxa: ${sanitizeHTML(p.fee)} MZN`} • Tel: ${sanitizeHTML(p.sellerPhone)}</div>
-                </div>
-                <button type="button" class="danger-btn" onclick="deleteProduct('${sanitizeHTML(p.id)}')">Apagar</button>
-            </div>
-        `).join('') : '<p class="muted">Sem anúncios.</p>';
-    }
+function openProductDetail(id) {
+    const p = loadJSON(STORAGE_KEYS.PRODUCTS, []).find(item => item.id === id);
+    if (!p) return;
+    const gallery = (p.photos && p.photos.length)
+        ? `<div class="detail-gallery">${p.photos.map(src => `<img src="${src}" alt="${escapeHTML(p.title)}">`).join('')}</div>`
+        : '';
+    const phoneClean = `258${p.phone}`;
+    document.getElementById('detailContent').innerHTML = `
+        ${gallery}
+        <h2>${escapeHTML(p.title)}</h2>
+        <p class="muted">${escapeHTML(p.category)} • ${escapeHTML(p.priceUnit)}</p>
+        <p style="font-size:1.25rem;font-weight:800;color:var(--accent);margin:0.5rem 0;">${Number(p.price).toLocaleString('pt-MZ')} MZN</p>
+        <p style="margin-bottom:0.75rem;">${escapeHTML(p.description)}</p>
+        <p class="muted">Contacto: <strong>${escapeHTML(p.phone)}</strong></p>
+        <div class="actions-row">
+            <a class="btn-link btn-wa" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}">WhatsApp</a>
+            <a class="btn-link btn-call" href="tel:${phoneClean}">Ligar</a>
+        </div>
+    `;
+    openModal('detailModal');
+}
 
-    // --- Avaliações e Reclamações ---
-    document.getElementById('fbType').addEventListener('change', function () {
-        document.getElementById('fbRatingGroup').style.display = this.value === 'avaliacao' ? 'block' : 'none';
-    });
+function selectWallet(wallet) {
+    selectedWallet = wallet;
+    document.getElementById('btnMpesa').className = 'pay-option' + (wallet === 'mpesa' ? ' active-mpesa' : '');
+    document.getElementById('btnEmola').className = 'pay-option' + (wallet === 'emola' ? ' active-emola' : '');
+}
+function selectJobWallet(wallet) {
+    selectedJobWallet = wallet;
+    document.getElementById('btnJobMpesa').className = 'pay-option' + (wallet === 'mpesa' ? ' active-mpesa' : '');
+    document.getElementById('btnJobEmola').className = 'pay-option' + (wallet === 'emola' ? ' active-emola' : '');
+}
+function selectAppWallet(wallet) {
+    selectedAppWallet = wallet;
+    document.getElementById('btnAppMpesa').className = 'pay-option' + (wallet === 'mpesa' ? ' active-mpesa' : '');
+    document.getElementById('btnAppEmola').className = 'pay-option' + (wallet === 'emola' ? ' active-emola' : '');
+}
 
-    document.getElementById('feedbackForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const type = document.getElementById('fbType').value;
-        const author = document.getElementById('fbAuthor').value.trim();
-        const target = document.getElementById('fbTarget').value.trim();
-        const rating = type === 'avaliacao' ? parseInt(document.getElementById('fbRating').value, 10) : null;
-        const message = document.getElementById('fbMessage').value.trim();
-
-        const list = loadFeedback();
-        list.unshift({
-            id: String(Date.now()),
-            type,
-            author,
-            target,
-            rating,
-            message,
-            status: type === 'reclamacao' ? 'aberta' : 'publicada',
-            date: new Date().toLocaleDateString('pt-MZ')
-        });
-        saveFeedback(list);
-
-        this.reset();
-        document.getElementById('fbRatingGroup').style.display = 'block';
-        document.getElementById('fbMsg').textContent = 'Registo publicado com sucesso.';
-        renderFeedback();
-    });
-
-    function renderFeedback() {
-        const list = loadFeedback();
-        const ratings = list.filter(i => i.type === 'avaliacao' && typeof i.rating === 'number');
-        const avg = ratings.length
-            ? (ratings.reduce((s, r) => s + r.rating, 0) / ratings.length).toFixed(1)
-            : '0.0';
-        document.getElementById('avgRatingDisplay').textContent = `${avg} ★ (${ratings.length})`;
-
-        const box = document.getElementById('feedbackList');
-        if (!list.length) {
-            box.innerHTML = '<p class="muted">Ainda não há avaliações ou reclamações.</p>';
-            return;
-        }
-        box.innerHTML = list.map(item => {
-            const badge = item.type === 'reclamacao'
-                ? `<span class="verified-tag ${item.status === 'resolvida' ? 'resolved-tag' : 'complaint-tag'}">${item.status === 'resolvida' ? 'Reclamação Resolvida' : 'Reclamação'}</span>`
-                : `<span class="verified-tag stars">${'★'.repeat(item.rating || 5)}${'☆'.repeat(5 - (item.rating || 5))}</span>`;
-            return `
-                <div class="list-row">
-                    <div>
-                        ${badge}
-                        <strong style="display:block;margin-top:4px;">${sanitizeHTML(item.target)}</strong>
-                        <p style="margin:0.25rem 0;">${sanitizeHTML(item.message)}</p>
-                        <small class="muted">Por ${sanitizeHTML(item.author)} • ${sanitizeHTML(item.date || '')}</small>
-                    </div>
-                </div>
-            `;
-        }).join('');
-    }
-
-    // --- Upload & Compressão ---
-    function compressImageToDataURL(file, maxSide = 800, quality = 0.72) {
-        return new Promise((resolve, reject) => {
+document.getElementById('photoInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []).slice(0, 4 - uploadedPhotos.length);
+    for (const file of files) {
+        if (file.size > 5 * 1024 * 1024) continue;
+        const dataUrl = await new Promise((resolve) => {
             const reader = new FileReader();
-            reader.onload = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.max(1, Math.round(img.width * scale));
-                    canvas.height = Math.max(1, Math.round(img.height * scale));
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    resolve(canvas.toDataURL('image/jpeg', quality));
-                };
-                img.onerror = reject;
-                img.src = reader.result;
-            };
-            reader.onerror = reject;
+            reader.onload = () => resolve(reader.result);
             reader.readAsDataURL(file);
         });
+        uploadedPhotos.push(dataUrl);
+    }
+    renderPhotoPreviews();
+});
+
+function renderPhotoPreviews() {
+    document.getElementById('photoPreview').innerHTML = uploadedPhotos.map((src, idx) => `
+        <div class="preview-item">
+            <img src="${src}" alt="Pré-visualização ${idx + 1}">
+            <button type="button" class="remove-img" onclick="removePhoto(${idx})">×</button>
+        </div>
+    `).join('');
+}
+
+function removePhoto(idx) {
+    uploadedPhotos.splice(idx, 1);
+    renderPhotoPreviews();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function createPendingOrder({ kind, wallet, payPhone, fee, label, data }) {
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const order = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        kind,
+        label,
+        wallet,
+        payPhone,
+        fee: Number(fee),
+        code: null, // só o gerente gera após confirmar recebimento
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        data
+    };
+    pending.unshift(order);
+    saveJSON(STORAGE_KEYS.PENDING, pending);
+    syncManagerUI();
+    openReleaseCodeModal(order.id);
+}
+
+function openReleaseCodeModal(orderId) {
+    const order = loadJSON(STORAGE_KEYS.PENDING, []).find(o => o.id === orderId);
+    if (!order) return;
+    activeReleaseOrderId = order.id;
+
+    const dst = order.wallet === 'emola'
+        ? (managerConfig?.emola || DEFAULT_MANAGER.emola)
+        : (managerConfig?.mpesa || DEFAULT_MANAGER.mpesa);
+
+    document.getElementById('releaseCodeError').textContent = '';
+    document.getElementById('releaseCodeInput').value = '';
+    document.getElementById('releaseCodeInfo').innerHTML = `
+        <div><strong>Pedido:</strong> ${escapeHTML(order.id)} (${escapeHTML(order.label)})</div>
+        <div><strong>Valor a transferir:</strong> ${Number(order.fee).toFixed(2)} MZN via <strong>${escapeHTML(order.wallet.toUpperCase())}</strong></div>
+        <div><strong>Conta do Gerente:</strong> <strong>${escapeHTML(dst)}</strong></div>
+        <div class="muted" style="margin-top:0.35rem;">
+            ${order.code
+                ? '✅ O gerente já confirmou o recebimento e gerou o código. Peça o código ao gerente e digite abaixo.'
+                : '⏳ Aguardando confirmação de recebimento pelo gerente para gerar o código.'}
+        </div>
+    `;
+    openModal('releaseCodeModal');
+}
+
+document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const typedCode = document.getElementById('releaseCodeInput').value.trim().toUpperCase();
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const idx = pending.findIndex(o => o.id === activeReleaseOrderId);
+    const errEl = document.getElementById('releaseCodeError');
+
+    if (idx === -1) {
+        errEl.textContent = 'Pedido não encontrado.';
+        return;
+    }
+    const order = pending[idx];
+    if (!order.code) {
+        errEl.textContent = 'O gerente ainda não confirmou o recebimento nem gerou o código para este pedido.';
+        return;
+    }
+    if (typedCode !== order.code.toUpperCase()) {
+        errEl.textContent = 'Código de liberação inválido.';
+        return;
     }
 
-    document.getElementById('photoInput').addEventListener('change', async function (e) {
-        const files = Array.from(e.target.files || []);
-        for (const file of files) {
-            if (uploadedPhotos.length >= MAX_PHOTOS) {
-                alert(`Máximo de ${MAX_PHOTOS} fotos por anúncio.`);
-                break;
-            }
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                alert(`${file.name}: use apenas JPG, PNG ou WEBP.`);
-                continue;
-            }
-            if (file.size > MAX_FILE_BYTES) {
-                alert(`${file.name}: excede 5MB.`);
-                continue;
-            }
-            uploadedPhotos.push(await compressImageToDataURL(file));
-        }
-        e.target.value = '';
-        renderPhotoPreviews();
-    });
+    publishOrderData(order);
+    pending.splice(idx, 1);
+    saveJSON(STORAGE_KEYS.PENDING, pending);
+    activeReleaseOrderId = null;
+    closeModal('releaseCodeModal');
+    syncManagerUI();
+    alert('Código validado! Publicação concluída com sucesso.');
+});
 
-    function removePhoto(index) {
-        uploadedPhotos.splice(index, 1);
-        renderPhotoPreviews();
-    }
-
-    function renderPhotoPreviews() {
-        const box = document.getElementById('photoPreview');
-        box.innerHTML = uploadedPhotos.map((src, idx) => `
-            <div class="preview-item">
-                <img src="${src}" alt="Pré-visualização ${idx + 1}">
-                <button type="button" class="remove-img" onclick="removePhoto(${idx})" aria-label="Remover foto">×</button>
-            </div>
-        `).join('');
-    }
-
-    document.getElementById('price').addEventListener('input', function () {
-        if (managerAuthenticated) {
-            document.getElementById('commissionDisplay').textContent = '0.00';
-            return;
-        }
-        const price = parseFloat(this.value) || 0;
-        const { commissionRate } = getSettings();
-        document.getElementById('commissionDisplay').textContent = (price * commissionRate).toFixed(2);
-    });
-
-    function selectWallet(method) {
-        selectedMethod = method;
-        document.getElementById('btnMpesa').className = method === 'mpesa' ? 'pay-option active-mpesa' : 'pay-option';
-        document.getElementById('btnEmola').className = method === 'emola' ? 'pay-option active-emola' : 'pay-option';
-    }
-
-    function finalizeProductPublish(product) {
-        const products = loadProducts();
-        products.unshift(product);
-        saveProducts(products);
-
-        document.getElementById('postForm').reset();
-        document.getElementById('commissionDisplay').textContent = '0.00';
-        uploadedPhotos = [];
-        renderPhotoPreviews();
-        pendingProduct = null;
-        updatePostFormForRole();
+function publishOrderData(order) {
+    if (order.kind === 'product') {
+        const list = loadJSON(STORAGE_KEYS.PRODUCTS, []);
+        list.unshift({ ...order.data, status: 'active' });
+        saveJSON(STORAGE_KEYS.PRODUCTS, list);
+        renderProducts();
         switchPage('shop');
+    } else if (order.kind === 'job') {
+        const list = loadJSON(STORAGE_KEYS.JOBS, []);
+        list.unshift({ ...order.data, status: 'active' });
+        saveJSON(STORAGE_KEYS.JOBS, list);
+        renderJobs();
+        switchJobSubTab('browse');
+    } else if (order.kind === 'application') {
+        const apps = loadJSON(STORAGE_KEYS.APPS, []);
+        apps.unshift({ ...order.data, paidFee: Number(order.fee), releaseCode: order.code || 'GERENTE', date: new Date().toISOString().slice(0, 10) });
+        saveJSON(STORAGE_KEYS.APPS, apps);
+        renderApplications();
+        switchJobSubTab('apps');
+    }
+}
+
+function managerConfirmAndGenerateCode(orderId) {
+    if (!isManagerLoggedIn) return;
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const order = pending.find(o => o.id === orderId);
+    if (!order) return;
+
+    if (!order.code) {
+        order.code = generateReleaseCode();
+        const currentFees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
+        saveJSON(STORAGE_KEYS.FEES, currentFees + Number(order.fee || 0));
+        saveJSON(STORAGE_KEYS.PENDING, pending);
+    }
+    syncManagerUI();
+    alert(`Recebimento confirmado! Código de liberação para ${order.id}: ${order.code}`);
+}
+
+function managerRejectOrder(orderId) {
+    if (!isManagerLoggedIn) return;
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []).filter(o => o.id !== orderId);
+    saveJSON(STORAGE_KEYS.PENDING, pending);
+    syncManagerUI();
+}
+
+document.getElementById('price').addEventListener('input', updateCommissionPreview);
+document.getElementById('jobSalary').addEventListener('input', updateJobCommissionPreview);
+
+document.getElementById('postForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const price = Number(document.getElementById('price').value);
+    const fee = isManagerLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    const payPhone = document.getElementById('payPhone').value.trim();
+
+    if (!isManagerLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+        alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
+        return;
     }
 
-    document.getElementById('postForm').addEventListener('submit', function (e) {
-        e.preventDefault();
+    const data = {
+        id: 'p_' + Date.now(),
+        title: document.getElementById('title').value.trim(),
+        category: document.getElementById('category').value,
+        priceUnit: document.getElementById('priceUnit').value,
+        price,
+        phone: document.getElementById('sellerPhone').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        photos: [...uploadedPhotos],
+        verified: true,
+        byManager: isManagerLoggedIn
+    };
 
-        const title = document.getElementById('title').value.trim();
-        const category = document.getElementById('category').value;
-        const price = parseFloat(document.getElementById('price').value);
-        const sellerPhone = document.getElementById('sellerPhone').value.trim();
-        const description = document.getElementById('description').value.trim();
-        const csrfToken = document.getElementById('csrf_token').value;
-        const settings = getSettings();
+    e.target.reset();
+    uploadedPhotos = [];
+    renderPhotoPreviews();
+    updateCommissionPreview();
 
-        if (managerAuthenticated) {
-            finalizeProductPublish({
-                id: String(Date.now()),
-                title, category, price, sellerPhone, description,
-                fee: '0.00',
-                payPhone: 'ISENTO (GERENTE)',
-                isManagerPost: true,
-                csrfToken,
-                photos: [...uploadedPhotos]
-            });
-            return;
-        }
+    if (isManagerLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'product', fee: 0, code: 'GERENTE', data });
+        syncManagerUI();
+        return;
+    }
 
-        const payPhone = document.getElementById('payPhone').value.trim();
-        if (!/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
-            alert('Insira um número válido de 9 dígitos (84, 85, 86 ou 87).');
-            return;
-        }
-        if (selectedMethod === 'mpesa' && !/^(84|85)/.test(payPhone)) {
-            alert('Para M-Pesa, insira um número Vodacom (84 ou 85).');
-            return;
-        }
-        if (selectedMethod === 'emola' && !/^(86|87)/.test(payPhone)) {
-            alert('Para e-Mola, insira um número Movitel (86 ou 87).');
-            return;
-        }
+    createPendingOrder({ kind: 'product', wallet: selectedWallet, payPhone, fee, label: `Anúncio: ${data.title}`, data });
+});
 
-        const fee = (price * settings.commissionRate).toFixed(2);
-        pendingProduct = {
-            id: String(Date.now()),
-            title, category, price, sellerPhone, description, fee, payPhone,
-            isManagerPost: false,
-            csrfToken,
-            photos: [...uploadedPhotos]
-        };
+function switchJobSubTab(tab) {
+    document.getElementById('jobSubBrowse').style.display = tab === 'browse' ? 'block' : 'none';
+    document.getElementById('jobSubPost').style.display = tab === 'post' ? 'block' : 'none';
+    document.getElementById('jobSubApps').style.display = tab === 'apps' ? 'block' : 'none';
+    document.getElementById('subBtnBrowseJobs').classList.toggle('active', tab === 'browse');
+    document.getElementById('subBtnPostJob').classList.toggle('active', tab === 'post');
+    document.getElementById('subBtnMyApps').classList.toggle('active', tab === 'apps');
+}
 
-        const destInfo = settings.emolaPayout
-            ? `<br><span class="muted">Destino da comissão: e-Mola <strong>${sanitizeHTML(settings.emolaPayout)}</strong></span>`
-            : '';
+function renderJobs() {
+    const q = (document.getElementById('jobSearchInput').value || '').toLowerCase().trim();
+    const type = document.getElementById('jobTypeFilter').value;
+    const jobs = loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.status === 'active');
 
-        document.getElementById('modalMessage').innerHTML =
-            `Enviámos um pedido <strong>${selectedMethod.toUpperCase()}</strong> de <strong>${fee} MZN</strong> para <strong>${sanitizeHTML(payPhone)}</strong>.${destInfo}`;
-        document.getElementById('ussdModal').classList.add('open');
+    const filtered = jobs.filter(j => {
+        const matchType = type === 'all' || j.contract === type;
+        const text = `${j.title} ${j.company} ${j.location} ${j.requirements}`.toLowerCase();
+        return matchType && (!q || text.includes(q));
     });
 
-    function confirmSimulatedPayment() {
-        if (!pendingProduct) return;
-        closeModal('ussdModal');
-        finalizeProductPublish(pendingProduct);
+    const el = document.getElementById('jobsList');
+    if (!filtered.length) {
+        el.innerHTML = '<p class="muted">Nenhuma vaga encontrada.</p>';
+        return;
     }
 
-    function openDetail(id) {
-        const product = loadProducts().find(p => p.id === id);
-        if (!product) return;
-
-        const gallery = (product.photos && product.photos.length)
-            ? `<div class="detail-gallery">${product.photos.map(src => `<img src="${src}" alt="${sanitizeHTML(product.title)}">`).join('')}</div>`
-            : '';
-
-        const phoneRaw = String(product.sellerPhone || '').replace(/\D/g, '');
-        const waText = encodeURIComponent(`Olá, vi o anúncio "${product.title}" no MercadoSeguro MZ.`);
-        const waHref = `https://wa.me/258${encodeURIComponent(phoneRaw)}?text=${waText}`;
-        const telHref = `tel:${encodeURIComponent(phoneRaw)}`;
-
-        document.getElementById('detailContent').innerHTML = `
-            ${gallery}
-            <span class="verified-tag ${product.isManagerPost ? 'manager-tag' : ''}">${product.isManagerPost ? 'Gerente • Verificado' : 'Verificado'}</span>
-            <h2 style="margin-top:0.5rem;">${sanitizeHTML(product.title)}</h2>
-            <p class="product-price" style="margin-bottom:0.6rem;">${Number(product.price || 0).toLocaleString('pt-MZ')} MZN</p>
-            <p class="muted" style="margin-bottom:0.5rem;">Categoria: <strong>${sanitizeHTML(product.category)}</strong></p>
-            <p style="margin-bottom:0.8rem;">${sanitizeHTML(product.description)}</p>
-            <p class="muted">Contacto: <strong>${sanitizeHTML(product.sellerPhone)}</strong></p>
-            <div class="actions-row">
-                <a class="btn-link btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a class="btn-link btn-call" href="${telHref}">Ligar</a>
+    el.innerHTML = filtered.map(j => `
+        <article class="job-card">
+            <div class="job-header">
+                <div>
+                    <span class="verified-tag job-tag">${escapeHTML(j.contract)}</span>
+                    <h3 style="margin-top:0.35rem;font-size:1.05rem;">${escapeHTML(j.title)}</h3>
+                    <div class="muted">${escapeHTML(j.company)} • ${escapeHTML(j.location)}</div>
+                </div>
+                <div class="job-salary">${Number(j.salary).toLocaleString('pt-MZ')} MT</div>
             </div>
-        `;
-        document.getElementById('detailModal').classList.add('open');
+            <p style="font-size:0.92rem;">${escapeHTML(j.requirements)}</p>
+            <button type="button" class="primary-btn" onclick="openApplyJobModal('${j.id}')">Candidatar-se (Taxa ${getAppFee().toFixed(0)} MT)</button>
+        </article>
+    `).join('');
+}
+
+document.getElementById('jobPostForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const salary = Number(document.getElementById('jobSalary').value);
+    const fee = isManagerLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    const payPhone = document.getElementById('jobPayPhone').value.trim();
+
+    if (!isManagerLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+        alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
+        return;
     }
 
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
-    document.getElementById('categoryFilter').addEventListener('change', renderProducts);
+    const data = {
+        id: 'j_' + Date.now(),
+        company: document.getElementById('jobCompany').value.trim(),
+        title: document.getElementById('jobTitle').value.trim(),
+        contract: document.getElementById('jobContract').value,
+        location: document.getElementById('jobLocation').value.trim(),
+        salary,
+        phone: document.getElementById('jobCompanyPhone').value.trim(),
+        requirements: document.getElementById('jobRequirements').value.trim(),
+        verified: true,
+        byManager: isManagerLoggedIn
+    };
 
-    document.querySelectorAll('.modal').forEach(modal => {
-        modal.addEventListener('click', function (e) {
-            if (e.target === modal) modal.classList.remove('open');
-        });
-    });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
-        }
-    });
+    e.target.reset();
+    updateJobCommissionPreview();
 
-    renderProducts();
+    if (isManagerLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'job', fee: 0, code: 'GERENTE', data });
+        syncManagerUI();
+        return;
+    }
+
+    createPendingOrder({ kind: 'job', wallet: selectedJobWallet, payPhone, fee, label: `Vaga: ${data.title}`, data });
+});
+
+function openApplyJobModal(jobId) {
+    const jobs = loadJSON(STORAGE_KEYS.JOBS, []);
+    activeApplyJob = jobId ? jobs.find(j => j.id === jobId) || null : null;
+
+    document.getElementById('applyFeeDisplay').textContent = `${getAppFee().toFixed(2)} MZN`;
+    if (activeApplyJob) {
+        document.getElementById('applyModalTitle').textContent = `Candidatar-se: ${activeApplyJob.title}`;
+        document.getElementById('applyModalCompany').textContent = `${activeApplyJob.company} • ${activeApplyJob.location}`;
+        document.getElementById('appDesiredRole').value = activeApplyJob.title;
+    } else {
+        document.getElementById('applyModalTitle').textContent = 'Escrever o Emprego que Procura';
+        document.getElementById('applyModalCompany').textContent = 'Pedido livre de emprego — requer código do gerente.';
+        document.getElementById('appDesiredRole').value = '';
+    }
+    openModal('applyJobModal');
+}
+
+document.getElementById('applyJobForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fee = isManagerLoggedIn ? 0 : getAppFee();
+    const payPhone = document.getElementById('appPayPhone').value.trim();
+
+    const data = {
+        id: 'a_' + Date.now(),
+        jobId: activeApplyJob ? activeApplyJob.id : null,
+        jobTitle: activeApplyJob ? activeApplyJob.title : 'Pedido Livre',
+        company: activeApplyJob ? activeApplyJob.company : 'Bolsa de Emprego MZ',
+        desiredRole: document.getElementById('appDesiredRole').value.trim(),
+        candidateName: document.getElementById('appCandidateName').value.trim(),
+        candidatePhone: document.getElementById('appCandidatePhone').value.trim(),
+        summary: document.getElementById('appSummary').value.trim()
+    };
+
+    e.target.reset();
+    closeModal('applyJobModal');
+
+    if (isManagerLoggedIn || fee <= 0) {
+        publishOrderData({ kind: 'application', fee: 0, code: 'GERENTE', data });
+        syncManagerUI();
+        return;
+    }
+
+    createPendingOrder({ kind: 'application', wallet: selectedAppWallet, payPhone, fee, label: `Candidatura: ${data.desiredRole}`, data });
+});
+
+function renderApplications() {
+    const apps = loadJSON(STORAGE_KEYS.APPS, []);
+    document.getElementById('appsCountBadge').textContent = apps.length;
+    const el = document.getElementById('applicationsList');
+    if (!apps.length) {
+        el.innerHTML = '<p class="muted">Ainda não existem candidaturas ou pedidos confirmados.</p>';
+        return;
+    }
+    el.innerHTML = apps.map(a => `
+        <div class="list-row">
+            <div>
+                <strong>${escapeHTML(a.desiredRole || a.jobTitle)}</strong> <span class="muted">(${escapeHTML(a.company)})</span><br>
+                <span class="muted">${escapeHTML(a.candidateName)} • ${escapeHTML(a.candidatePhone)} • ${escapeHTML(a.date)}</span>
+                <p style="font-size:0.9rem;margin-top:0.25rem;">${escapeHTML(a.summary)}</p>
+            </div>
+            <span class="verified-tag">Código: ${escapeHTML(a.releaseCode || 'OK')}</span>
+        </div>
+    `).join('');
+}
+
+document.getElementById('fbType').addEventListener('change', (e) => {
+    document.getElementById('fbRatingGroup').style.display = e.target.value === 'avaliacao' ? 'block' : 'none';
+});
+
+document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const type = document.getElementById('fbType').value;
+    const list = loadJSON(STORAGE_KEYS.FEEDBACK, []);
+    list.unshift({
+        id: 'f_' + Date.now(),
+        type,
+        author: document.getElementById('fbAuthor').value.trim(),
+        target: document.getElementById('fbTarget').value.trim(),
+        rating: type === 'avaliacao' ? Number(document.getElementById('fbRating').value) : null,
+        message: document.getElementById('fbMessage').value.trim(),
+        resolved: false,
+        date: new Date().toISOString().slice(0, 10)
+    });
+    saveJSON(STORAGE_KEYS.FEEDBACK, list);
+    e.target.reset();
+    document.getElementById('fbMsg').textContent = 'Registo publicado.';
     renderFeedback();
-    updatePostFormForRole();
+    syncManagerUI();
+});
+
+function renderFeedback() {
+    const list = loadJSON(STORAGE_KEYS.FEEDBACK, []);
+    const ratings = list.filter(i => i.type === 'avaliacao' && i.rating);
+    const avg = ratings.length ? (ratings.reduce((s, i) => s + i.rating, 0) / ratings.length).toFixed(1) : '0.0';
+    document.getElementById('avgRatingDisplay').textContent = `${avg} ★`;
+
+    const el = document.getElementById('feedbackList');
+    if (!list.length) {
+        el.innerHTML = '<p class="muted">Sem registos ainda.</p>';
+        return;
+    }
+    el.innerHTML = list.map(i => `
+        <div class="list-row">
+            <div>
+                <span class="verified-tag ${i.type === 'reclamacao' ? (i.resolved ? 'resolved-tag' : 'complaint-tag') : ''}">
+                    ${i.type === 'reclamacao' ? (i.resolved ? 'Resolvida' : 'Reclamação') : 'Avaliação'}
+                </span>
+                <strong style="margin-left:0.35rem;">${escapeHTML(i.author)}</strong>
+                <span class="muted">sobre ${escapeHTML(i.target)}</span>
+                ${i.rating ? `<div class="stars">${'★'.repeat(i.rating)}${'☆'.repeat(5 - i.rating)}</div>` : ''}
+                <p style="font-size:0.92rem;margin-top:0.25rem;">${escapeHTML(i.message)}</p>
+            </div>
+            <span class="muted">${escapeHTML(i.date)}</span>
+        </div>
+    `).join('');
+}
+
+function renderManagerSection() {
+    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const setupCard = document.getElementById('managerSetupCard');
+    const loginCard = document.getElementById('managerLoginCard');
+    const panel = document.getElementById('managerPanel');
+
+    if (!cfg) {
+        setupCard.style.display = 'block';
+        loginCard.style.display = 'none';
+        panel.style.display = 'none';
+        return;
+    }
+    if (!isManagerLoggedIn) {
+        setupCard.style.display = 'none';
+        loginCard.style.display = 'block';
+        panel.style.display = 'none';
+        document.getElementById('loginSavedName').textContent = cfg.name;
+        document.getElementById('loginSavedEmail').textContent = cfg.email;
+        document.getElementById('loginSavedMpesa').textContent = cfg.mpesa;
+        document.getElementById('loginSavedEmola').textContent = cfg.emola;
+        return;
+    }
+
+    setupCard.style.display = 'none';
+    loginCard.style.display = 'none';
+    panel.style.display = 'block';
+
+    document.getElementById('panelMgrName').textContent = cfg.name;
+    document.getElementById('panelMgrEmail').textContent = cfg.email;
+    document.getElementById('updName').value = cfg.name;
+    document.getElementById('updEmail').value = cfg.email;
+    document.getElementById('updMpesa').value = cfg.mpesa;
+    document.getElementById('updEmola').value = cfg.emola;
+    document.getElementById('updRate').value = cfg.rate;
+    document.getElementById('updAppFee').value = cfg.applicationFee ?? 500;
+
+    const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const products = loadJSON(STORAGE_KEYS.PRODUCTS, []);
+    const jobs = loadJSON(STORAGE_KEYS.JOBS, []);
+    const feedback = loadJSON(STORAGE_KEYS.FEEDBACK, []);
+    const apps = loadJSON(STORAGE_KEYS.APPS, []);
+    const fees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
+
+    document.getElementById('statPending').textContent = pending.length;
+    document.getElementById('statCount').textContent = products.filter(p => p.status === 'active').length;
+    document.getElementById('statJobsCount').textContent = jobs.filter(j => j.status === 'active').length;
+    document.getElementById('statFees').textContent = `${fees.toFixed(2)} MZN`;
+    document.getElementById('statMpesa').textContent = cfg.mpesa;
+    document.getElementById('statEmola').textContent = cfg.emola;
+    document.getElementById('statComplaints').textContent = feedback.filter(f => f.type === 'reclamacao' && !f.resolved).length;
+
+    document.getElementById('managerPendingList').innerHTML = pending.length ? pending.map(o => `
+        <div class="list-row">
+            <div>
+                <span class="verified-tag pending-tag">${escapeHTML(o.id)}</span>
+                <strong>${escapeHTML(o.label)}</strong><br>
+                <span class="muted">Taxa: <strong>${Number(o.fee).toFixed(2)} MZN</strong> via ${escapeHTML(o.wallet.toUpperCase())} (${escapeHTML(o.payPhone)}) • ${escapeHTML(o.createdAt)}</span>
+                ${o.code ? `<div style="margin-top:0.35rem;">Código gerado: <span class="code-pill">${escapeHTML(o.code)}</span></div>` : ''}
+            </div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                ${!o.code
+                    ? `<button type="button" class="success-btn" onclick="managerConfirmAndGenerateCode('${o.id}')">Confirmar Recebimento & Gerar Código</button>`
+                    : `<button type="button" class="secondary-btn" onclick="navigator.clipboard?.writeText('${o.code}')">Copiar Código</button>`}
+                <button type="button" class="danger-btn" onclick="managerRejectOrder('${o.id}')">Rejeitar</button>
+            </div>
+        </div>
+    `).join('') : '<p class="muted">Nenhum pedido pendente de confirmação.</p>';
+
+    document.getElementById('managerAppsList').innerHTML = apps.length ? apps.map(a => `
+        <div class="list-row">
+            <div>
+                <strong>${escapeHTML(a.desiredRole || a.jobTitle)}</strong> — ${escapeHTML(a.candidateName)} (${escapeHTML(a.candidatePhone)})<br>
+                <span class="muted">${escapeHTML(a.summary)} • Código: ${escapeHTML(a.releaseCode || 'OK')}</span>
+            </div>
+            <button type="button" class="danger-btn" onclick="deleteApp('${a.id}')">Remover</button>
+        </div>
+    `).join('') : '<p class="muted">Sem candidaturas confirmadas.</p>';
+
+    const complaints = feedback.filter(f => f.type === 'reclamacao');
+    document.getElementById('managerComplaintsList').innerHTML = complaints.length ? complaints.map(c => `
+        <div class="list-row">
+            <div>
+                <strong>${escapeHTML(c.author)}</strong> sobre ${escapeHTML(c.target)}<br>
+                <span class="muted">${escapeHTML(c.message)}</span>
+            </div>
+            <div style="display:flex;gap:0.35rem;">
+                ${!c.resolved ? `<button type="button" class="success-btn" onclick="resolveComplaint('${c.id}')">Resolver</button>` : ''}
+                <button type="button" class="danger-btn" onclick="deleteFeedback('${c.id}')">Apagar</button>
+            </div>
+        </div>
+    `).join('') : '<p class="muted">Sem reclamações.</p>';
+
+    document.getElementById('managerJobsList').innerHTML = jobs.length ? jobs.map(j => `
+        <div class="list-row">
+            <div><strong>${escapeHTML(j.title)}</strong> <span class="muted">(${escapeHTML(j.company)} • ${j.status})</span></div>
+            <button type="button" class="danger-btn" onclick="deleteJob('${j.id}')">Apagar</button>
+        </div>
+    `).join('') : '<p class="muted">Sem vagas.</p>';
+
+    document.getElementById('managerProductsList').innerHTML = products.length ? products.map(p => `
+        <div class="list-row">
+            <div><strong>${escapeHTML(p.title)}</strong> <span class="muted">(${Number(p.price).toLocaleString('pt-MZ')} MZN • ${p.status})</span></div>
+            <button type="button" class="danger-btn" onclick="deleteProduct('${p.id}')">Apagar</button>
+        </div>
+    `).join('') : '<p class="muted">Sem anúncios.</p>';
+}
+
+document.getElementById('managerSetupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pwd = document.getElementById('setupPassword').value;
+    if (pwd.length < 8) return;
+    const cfg = {
+        name: document.getElementById('setupName').value.trim(),
+        email: document.getElementById('setupEmail').value.trim(),
+        mpesa: document.getElementById('setupMpesa').value.trim(),
+        emola: document.getElementById('setupEmola').value.trim(),
+        rate: Number(document.getElementById('setupRate').value),
+        applicationFee: Number(document.getElementById('setupAppFee').value),
+        passwordHash: await hashPassword(pwd)
+    };
+    saveJSON(STORAGE_KEYS.MANAGER, cfg);
+    isManagerLoggedIn = true;
+    syncManagerUI();
+});
+
+document.getElementById('managerLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const hash = await hashPassword(document.getElementById('loginPassword').value);
+    if (cfg && hash === cfg.passwordHash) {
+        isManagerLoggedIn = true;
+        document.getElementById('loginErrorMsg').textContent = '';
+        syncManagerUI();
+    } else {
+        document.getElementById('loginErrorMsg').textContent = 'Senha incorreta.';
+    }
+});
+
+document.getElementById('managerUpdateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cfg = loadJSON(STORAGE_KEYS.MANAGER, null);
+    const currentHash = await hashPassword(document.getElementById('updCurrentPassword').value);
+    const msg = document.getElementById('updMsg');
+    if (!cfg || currentHash !== cfg.passwordHash) {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'Senha atual inválida.';
+        return;
+    }
+    const newPwd = document.getElementById('updNewPassword').value;
+    const updated = {
+        ...cfg,
+        name: document.getElementById('updName').value.trim(),
+        email: document.getElementById('updEmail').value.trim(),
+        mpesa: document.getElementById('updMpesa').value.trim(),
+        emola: document.getElementById('updEmola').value.trim(),
+        rate: Number(document.getElementById('updRate').value),
+        applicationFee: Number(document.getElementById('updAppFee').value),
+        passwordHash: newPwd && newPwd.length >= 8 ? await hashPassword(newPwd) : cfg.passwordHash
+    };
+    saveJSON(STORAGE_KEYS.MANAGER, updated);
+    document.getElementById('updCurrentPassword').value = '';
+    document.getElementById('updNewPassword').value = '';
+    msg.style.color = '#059669';
+    msg.textContent = 'Dados, contas e taxas atualizados com sucesso.';
+    syncManagerUI();
+});
+
+function logoutManager() { isManagerLoggedIn = false; syncManagerUI(); }
+
+function resetManagerAccount() {
+    if (!confirm('Apagar conta do gerente?')) return;
+    localStorage.removeItem(STORAGE_KEYS.MANAGER);
+    isManagerLoggedIn = false;
+    syncManagerUI();
+}
+
+function deleteProduct(id) {
+    saveJSON(STORAGE_KEYS.PRODUCTS, loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.id !== id));
+    renderProducts(); renderManagerSection();
+}
+function deleteJob(id) {
+    saveJSON(STORAGE_KEYS.JOBS, loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.id !== id));
+    renderJobs(); renderManagerSection();
+}
+function deleteApp(id) {
+    saveJSON(STORAGE_KEYS.APPS, loadJSON(STORAGE_KEYS.APPS, []).filter(a => a.id !== id));
+    renderApplications(); renderManagerSection();
+}
+function resolveComplaint(id) {
+    const list = loadJSON(STORAGE_KEYS.FEEDBACK, []).map(f => f.id === id ? { ...f, resolved: true } : f);
+    saveJSON(STORAGE_KEYS.FEEDBACK, list);
+    renderFeedback(); renderManagerSection();
+}
+function deleteFeedback(id) {
+    saveJSON(STORAGE_KEYS.FEEDBACK, loadJSON(STORAGE_KEYS.FEEDBACK, []).filter(f => f.id !== id));
+    renderFeedback(); renderManagerSection();
+}
+
+function exportBackupJSON() {
+    const data = {
+        pendingOrders: loadJSON(STORAGE_KEYS.PENDING, []),
+        products: loadJSON(STORAGE_KEYS.PRODUCTS, []),
+        jobs: loadJSON(STORAGE_KEYS.JOBS, []),
+        applications: loadJSON(STORAGE_KEYS.APPS, []),
+        feedback: loadJSON(STORAGE_KEYS.FEEDBACK, []),
+        feesTotal: loadJSON(STORAGE_KEYS.FEES, 0)
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mercadoseguro-mz-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+document.getElementById('searchInput').addEventListener('input', renderProducts);
+document.getElementById('categoryFilter').addEventListener('change', (e) => {
+    quickFilterCategory(e.target.value);
+});
+document.getElementById('jobSearchInput').addEventListener('input', renderJobs);
+document.getElementById('jobTypeFilter').addEventListener('change', renderJobs);
+
+initSeedData();
+syncManagerUI();
+renderProducts();
+renderJobs();
+renderApplications();
+renderFeedback();
 </script>
 </body>
 </html>
