@@ -636,49 +636,15 @@
 
     <!-- PÁGINA 5: PAINEL DO ADMINISTRADOR (RESTRITO) -->
     <section id="page-admin" class="page">
-        <div class="card" id="adminSetupCard" style="display:none;">
-            <h2>Configurar Administrador (Apenas 1 vez)</h2>
-            <p class="muted" style="margin-bottom:1rem;">
-                Defina a senha restrita do administrador e as contas de recebimento.
-            </p>
-            <form id="adminSetupForm" autocomplete="off">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="setupMpesa">M-Pesa de destino (84 ou 85)</label>
-                        <input type="tel" id="setupMpesa" pattern="^(84|85)[0-9]{7}$" value="842067206" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="setupEmola">e-Mola de destino (86 ou 87)</label>
-                        <input type="tel" id="setupEmola" pattern="^(86|87)[0-9]{7}$" value="862272703" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="setupRate">Comissão de postagens (%)</label>
-                        <input type="number" id="setupRate" min="0" max="50" step="0.5" value="5" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="setupAppFee">Taxa de candidatura / pedido (MZN)</label>
-                        <input type="number" id="setupAppFee" min="0" max="50000" step="10" value="500" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="setupPassword">Senha do Administrador (mín. 8 caracteres)</label>
-                    <input type="password" id="setupPassword" minlength="8" placeholder="Crie uma senha forte" required>
-                </div>
-                <button type="submit" class="primary-btn">Ativar Painel do Administrador</button>
-            </form>
-        </div>
-
-        <div class="card" id="adminLoginCard" style="display:none;">
+        <div class="card" id="adminLoginCard">
             <h2>🛡️ Acesso Restrito do Administrador</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Digite a senha para confirmar pagamentos, gerar códigos de aprovação, aprovar postagens e ajustar comissões.
+                Digite o código de acesso do administrador para confirmar pagamentos, gerar códigos de aprovação, aprovar postagens e ajustar comissões.
             </p>
             <form id="adminLoginForm" autocomplete="off">
                 <div class="form-group">
-                    <label for="loginPassword">Senha do Administrador</label>
-                    <input type="password" id="loginPassword" placeholder="Digite a senha" required>
+                    <label for="loginPassword">Código / Senha do Administrador</label>
+                    <input type="password" id="loginPassword" placeholder="Digite o código de administrador" required>
                 </div>
                 <button type="submit" class="primary-btn">Entrar no Painel Admin</button>
             </form>
@@ -804,14 +770,14 @@
     <div class="modal-content">
         <h2>🔒 Acesso Restrito do Administrador</h2>
         <p class="muted" style="margin-bottom:0.85rem;">
-            Este link pertence ao painel do administrador. Digite a senha para abrir.
+            Este link pertence ao painel do administrador. Digite o código de acesso para abrir.
         </p>
         <form id="restrictedGateForm" autocomplete="off">
             <div class="form-group">
-                <label for="gatePasswordInput">Senha do Administrador</label>
-                <input type="password" id="gatePasswordInput" placeholder="Digite a senha" required>
+                <label for="gatePasswordInput">Código / Senha do Administrador</label>
+                <input type="password" id="gatePasswordInput" placeholder="Digite o código de administrador" required>
             </div>
-            <button type="submit" class="primary-btn">Confirmar Senha & Abrir</button>
+            <button type="submit" class="primary-btn">Confirmar & Abrir</button>
             <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeRestrictedGate()">Cancelar</button>
         </form>
         <p class="muted" id="gateErrorMsg" style="margin-top:0.6rem;color:var(--danger);"></p>
@@ -893,7 +859,7 @@
 
 <script>
 const STORAGE_KEYS = {
-    ADMIN: 'msmz_admin_v1',
+    ADMIN: 'msmz_admin_v2',
     PRODUCTS: 'msmz_products_v5',
     JOBS: 'msmz_jobs_v5',
     APPS: 'msmz_apps_v5',
@@ -903,6 +869,8 @@ const STORAGE_KEYS = {
     FEES: 'msmz_fees_total_v5'
 };
 
+// Código de acesso do administrador pré-configurado: Euamojeova2027
+const ADMIN_CODE_PLAIN = 'Euamojeova2027';
 const DEFAULT_ADMIN = {
     mpesa: '842067206',
     emola: '862272703',
@@ -948,6 +916,15 @@ function saveJSON(key, value) {
 
 function generateApprovalCode() {
     return `MZ-${Math.floor(100000 + Math.random() * 900000)}`;
+}
+
+async function ensureAdminSeeded() {
+    const existing = loadJSON(STORAGE_KEYS.ADMIN, null);
+    const defaultHash = await hashPassword(ADMIN_CODE_PLAIN);
+    if (!existing || !existing.passwordHash) {
+        saveJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, passwordHash: defaultHash });
+    }
+    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, passwordHash: defaultHash });
 }
 
 function initSeedData() {
@@ -1006,12 +983,11 @@ function copyRestrictedAdminLink() {
     if (!isAdminLoggedIn) return;
     const url = getRestrictedAdminLink();
     navigator.clipboard?.writeText(url);
-    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede senha do admin ao abrir).`;
+    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede código do admin ao abrir).`;
 }
 
 function requestAdminAccess(targetPage, callback) {
-    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
-    if (!cfg || isAdminLoggedIn) {
+    if (isAdminLoggedIn) {
         switchPage(targetPage || 'admin');
         if (callback) callback();
         return;
@@ -1032,9 +1008,9 @@ function closeRestrictedGate() {
 
 document.getElementById('restrictedGateForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
-    const hash = await hashPassword(document.getElementById('gatePasswordInput').value);
-    if (cfg && hash === cfg.passwordHash) {
+    const typed = document.getElementById('gatePasswordInput').value;
+    const hash = await hashPassword(typed);
+    if (adminConfig && (hash === adminConfig.passwordHash || typed === ADMIN_CODE_PLAIN)) {
         isAdminLoggedIn = true;
         closeModal('restrictedGateModal');
         const action = pendingRestrictedAction;
@@ -1042,12 +1018,12 @@ document.getElementById('restrictedGateForm').addEventListener('submit', async (
         syncAdminUI();
         if (action) action();
     } else {
-        document.getElementById('gateErrorMsg').textContent = 'Senha incorreta. Acesso negado.';
+        document.getElementById('gateErrorMsg').textContent = 'Código de administrador incorreto.';
     }
 });
 
 function syncAdminUI() {
-    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, null);
+    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, DEFAULT_ADMIN);
     const rate = getCommissionRate();
     const appFee = getAppFee();
     const pendingCount = loadJSON(STORAGE_KEYS.PENDING, []).length;
@@ -1098,7 +1074,7 @@ function updateJobCommissionPreview() {
 }
 
 function switchPage(page) {
-    if (page === 'admin' && loadJSON(STORAGE_KEYS.ADMIN, null) && !isAdminLoggedIn) {
+    if (page === 'admin' && !isAdminLoggedIn) {
         requestAdminAccess('admin');
         return;
     }
@@ -1647,28 +1623,19 @@ function renderFeedback() {
 }
 
 function renderAdminSection() {
-    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
-    const setupCard = document.getElementById('adminSetupCard');
     const loginCard = document.getElementById('adminLoginCard');
     const panel = document.getElementById('adminPanel');
 
-    if (!cfg) {
-        setupCard.style.display = 'block';
-        loginCard.style.display = 'none';
-        panel.style.display = 'none';
-        return;
-    }
     if (!isAdminLoggedIn) {
-        setupCard.style.display = 'none';
         loginCard.style.display = 'block';
         panel.style.display = 'none';
         return;
     }
 
-    setupCard.style.display = 'none';
     loginCard.style.display = 'none';
     panel.style.display = 'block';
 
+    const cfg = adminConfig || DEFAULT_ADMIN;
     document.getElementById('updRate').value = cfg.rate;
     document.getElementById('updAppFee').value = cfg.applicationFee ?? 500;
     document.getElementById('updMpesa').value = cfg.mpesa;
@@ -1731,32 +1698,16 @@ function renderAdminSection() {
     `).join('') : '<p class="muted">Sem itens ativos.</p>';
 }
 
-document.getElementById('adminSetupForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const pwd = document.getElementById('setupPassword').value;
-    if (pwd.length < 8) return;
-    const cfg = {
-        mpesa: document.getElementById('setupMpesa').value.trim(),
-        emola: document.getElementById('setupEmola').value.trim(),
-        rate: Number(document.getElementById('setupRate').value),
-        applicationFee: Number(document.getElementById('setupAppFee').value),
-        passwordHash: await hashPassword(pwd)
-    };
-    saveJSON(STORAGE_KEYS.ADMIN, cfg);
-    isAdminLoggedIn = true;
-    syncAdminUI();
-});
-
 document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cfg = loadJSON(STORAGE_KEYS.ADMIN, null);
-    const hash = await hashPassword(document.getElementById('loginPassword').value);
-    if (cfg && hash === cfg.passwordHash) {
+    const typed = document.getElementById('loginPassword').value;
+    const hash = await hashPassword(typed);
+    if (adminConfig && (hash === adminConfig.passwordHash || typed === ADMIN_CODE_PLAIN)) {
         isAdminLoggedIn = true;
         document.getElementById('loginErrorMsg').textContent = '';
         syncAdminUI();
     } else {
-        document.getElementById('loginErrorMsg').textContent = 'Senha incorreta.';
+        document.getElementById('loginErrorMsg').textContent = 'Código de administrador incorreto.';
     }
 });
 
@@ -1802,17 +1753,20 @@ document.getElementById('categoryFilter').addEventListener('change', (e) => quic
 document.getElementById('jobSearchInput').addEventListener('input', renderJobs);
 document.getElementById('jobTypeFilter').addEventListener('change', renderJobs);
 
-initSeedData();
-syncAdminUI();
-renderProducts();
-renderJobs();
-renderApplications();
-renderFeedback();
+(async () => {
+    initSeedData();
+    await ensureAdminSeeded();
+    syncAdminUI();
+    renderProducts();
+    renderJobs();
+    renderApplications();
+    renderFeedback();
 
-if (location.hash.startsWith('#admin-')) {
-    history.replaceState(null, '', location.pathname + location.search);
-    requestAdminAccess('admin');
-}
+    if (location.hash.startsWith('#admin-')) {
+        history.replaceState(null, '', location.pathname + location.search);
+        requestAdminAccess('admin');
+    }
+})();
 </script>
 </body>
 </html>
