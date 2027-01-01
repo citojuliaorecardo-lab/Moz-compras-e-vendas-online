@@ -76,6 +76,17 @@
         .page { display: none; }
         .page.active { display: block; }
 
+        .promo-banner {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
         .category-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
         .pill-btn {
             background: #fff;
@@ -353,6 +364,10 @@
 </header>
 
 <main>
+    <div class="promo-banner" id="promoBanner">
+        🎁 Campanha Gratuita de 6 Meses: publicação de anúncios, vagas e candidaturas sem taxa até 01/07/2027.
+    </div>
+
     <!-- PÁGINA 1: VITRINE -->
     <section id="page-shop" class="page active">
         <h1>Produtos à Venda & Aluguer</h1>
@@ -453,7 +468,7 @@
                     <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
                         Valor a transferir: <span id="commissionDisplay">0.00</span> MZN
                     </div>
-                    <small class="muted" id="feeHint">Após enviar, o administrador confirma o recebimento e gera o código de aprovação.</small>
+                    <small class="muted" id="feeHint">Gratuito durante os primeiros 6 meses.</small>
                 </div>
 
                 <div id="sellerPaymentFields">
@@ -469,7 +484,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="primary-btn" id="submitPostBtn">Solicitar Código de Aprovação</button>
+                <button type="submit" class="primary-btn" id="submitPostBtn">Publicar Anúncio (Grátis)</button>
             </form>
         </div>
     </section>
@@ -494,7 +509,7 @@
                     <option value="Contrato / Obra">Contrato / Obra</option>
                     <option value="Estágio">Estágio</option>
                 </select>
-                <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">✍️ Escrever o que procura (Taxa)</button>
+                <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">✍️ Escrever o que procura</button>
             </div>
             <div class="jobs-grid" id="jobsList"></div>
         </div>
@@ -503,7 +518,7 @@
             <div class="card">
                 <h2>Anunciar Vaga de Emprego (Para Empresas)</h2>
                 <p class="muted" style="margin-bottom:1rem;">
-                    A vaga entra na lista pública após confirmação e código de aprovação do administrador.
+                    Gratuito durante 6 meses. Após o período promocional, taxa de publicação de vaga: <strong>400 MZN</strong>.
                 </p>
                 <form id="jobPostForm" autocomplete="off">
                     <div class="form-row">
@@ -550,7 +565,7 @@
                     </div>
 
                     <div class="fee-box" id="jobFeeBox">
-                        <div>Comissão de vaga (<strong id="jobFeeRateLabel">5%</strong> sobre salário base):</div>
+                        <div>Taxa de publicação de vaga (<strong id="jobFeeRateLabel">0 MZN (Promo 6 meses)</strong>):</div>
                         <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
                             Valor a transferir: <span id="jobCommissionDisplay">0.00</span> MZN
                         </div>
@@ -569,7 +584,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="primary-btn" id="submitJobBtn">Solicitar Código de Aprovação</button>
+                    <button type="submit" class="primary-btn" id="submitJobBtn">Publicar Vaga (Grátis)</button>
                 </form>
             </div>
         </div>
@@ -580,7 +595,7 @@
                     <h2 style="margin:0;">Candidaturas & Pedidos de Emprego</h2>
                     <button type="button" class="accent-btn" onclick="openApplyJobModal(null)">+ Escrever o que procura</button>
                 </div>
-                <p class="muted" style="margin-bottom:0.8rem;">Histórico de candidaturas aprovadas por código.</p>
+                <p class="muted" style="margin-bottom:0.8rem;">Histórico de candidaturas registadas.</p>
                 <div id="applicationsList"></div>
             </div>
         </div>
@@ -670,12 +685,12 @@
                     <strong style="font-size:1.35rem;color:var(--warning);" id="statPending">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Comissão atual</div>
-                    <strong style="font-size:1.35rem;color:var(--info);" id="statRate">5%</strong>
+                    <div class="muted">Estado Promoção</div>
+                    <strong style="font-size:1.05rem;color:var(--info);" id="statPromo">Grátis (6m)</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Taxa candidatura</div>
-                    <strong style="font-size:1.35rem;" id="statAppFee">500 MZN</strong>
+                    <div class="muted">Taxa Vaga (Pós-6m)</div>
+                    <strong style="font-size:1.35rem;" id="statJobFee">400 MZN</strong>
                 </div>
                 <div class="stat-box">
                     <div class="muted">Receitas confirmadas</div>
@@ -705,7 +720,7 @@
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
                                 <label for="codeAmountInput">Valor Recebido (MZN)</label>
-                                <input type="number" id="codeAmountInput" min="0" step="0.01" placeholder="Ex: 500">
+                                <input type="number" id="codeAmountInput" min="0" step="0.01" placeholder="Ex: 400">
                             </div>
                         </div>
                         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
@@ -729,12 +744,22 @@
                 <form id="adminRatesForm" autocomplete="off">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="updRate">Comissão de postagens (%)</label>
+                            <label for="updRate">Comissão de anúncios (%)</label>
                             <input type="number" id="updRate" min="0" max="50" step="0.5" required>
                         </div>
                         <div class="form-group">
+                            <label for="updJobFee">Taxa de vaga para empregadores (MZN)</label>
+                            <input type="number" id="updJobFee" min="0" max="50000" step="10" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
                             <label for="updAppFee">Taxa de candidatura / pedido (MZN)</label>
                             <input type="number" id="updAppFee" min="0" max="50000" step="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updPromoEnd">Fim da gratuidade (AAAA-MM-DD)</label>
+                            <input type="date" id="updPromoEnd" required>
                         </div>
                     </div>
                     <div class="form-row">
@@ -816,8 +841,8 @@
         <p class="muted" id="applyModalCompany" style="margin-bottom:0.75rem;"></p>
 
         <div class="fee-box" style="margin-top:0;">
-            <div>Taxa única de inscrição / pedido: <strong id="applyFeeDisplay">500.00 MZN</strong></div>
-            <small class="muted">Após enviar, o administrador confirma o recebimento e gera o código de aprovação.</small>
+            <div>Taxa única de inscrição / pedido: <strong id="applyFeeDisplay">0.00 MZN</strong></div>
+            <small class="muted" id="applyFeeHint">Gratuito durante os primeiros 6 meses.</small>
         </div>
 
         <form id="applyJobForm" autocomplete="off">
@@ -840,18 +865,20 @@
                 <textarea id="appSummary" rows="3" maxlength="400" placeholder="Descreva a sua experiência, disponibilidade, província ou condições..." required></textarea>
             </div>
 
-            <label>Carteira Móvel usada na transferência:</label>
-            <div class="payment-methods">
-                <div class="pay-option active-mpesa" id="btnAppMpesa" onclick="selectAppWallet('mpesa')">M-Pesa (84/85)</div>
-                <div class="pay-option" id="btnAppEmola" onclick="selectAppWallet('emola')">e-Mola (86/87)</div>
+            <div id="appPaymentFields">
+                <label>Carteira Móvel usada na transferência:</label>
+                <div class="payment-methods">
+                    <div class="pay-option active-mpesa" id="btnAppMpesa" onclick="selectAppWallet('mpesa')">M-Pesa (84/85)</div>
+                    <div class="pay-option" id="btnAppEmola" onclick="selectAppWallet('emola')">e-Mola (86/87)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="appPayPhone">Número M-Pesa / e-Mola para Pagamento</label>
+                    <input type="tel" id="appPayPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX">
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="appPayPhone">Número M-Pesa / e-Mola para Pagamento</label>
-                <input type="tel" id="appPayPhone" pattern="^(84|85|86|87)[0-9]{7}$" placeholder="84XXXXXXX ou 86XXXXXXX" required>
-            </div>
-
-            <button type="submit" class="primary-btn">Solicitar Código de Aprovação</button>
+            <button type="submit" class="primary-btn" id="submitAppBtn">Enviar Candidatura (Grátis)</button>
             <button type="button" style="margin-top:0.5rem;background:#e2e8f0;color:#0f172a;" class="primary-btn" onclick="closeModal('applyJobModal')">Cancelar</button>
         </form>
     </div>
@@ -859,7 +886,7 @@
 
 <script>
 const STORAGE_KEYS = {
-    ADMIN: 'msmz_admin_v2',
+    ADMIN: 'msmz_admin_v3',
     PRODUCTS: 'msmz_products_v5',
     JOBS: 'msmz_jobs_v5',
     APPS: 'msmz_apps_v5',
@@ -869,13 +896,19 @@ const STORAGE_KEYS = {
     FEES: 'msmz_fees_total_v5'
 };
 
+// Período gratuito de 6 meses a partir de 2027-01-01 -> 2027-07-01
+const PROMO_START_DEFAULT = '2027-01-01';
+const PROMO_END_DEFAULT = '2027-07-01';
+
 // Código de acesso do administrador pré-configurado: Euamojeova2027
 const ADMIN_CODE_PLAIN = 'Euamojeova2027';
 const DEFAULT_ADMIN = {
     mpesa: '842067206',
     emola: '862272703',
     rate: 5,
+    jobFee: 400,
     applicationFee: 500,
+    promoEndDate: PROMO_END_DEFAULT,
     passwordHash: ''
 };
 
@@ -914,8 +947,19 @@ function saveJSON(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
 
+function normalizeCode(code) {
+    return String(code || '').replace(/\s+/g, '').trim().toUpperCase();
+}
+
 function generateApprovalCode() {
     return `MZ-${Math.floor(100000 + Math.random() * 900000)}`;
+}
+
+function isFreePromoActive() {
+    const endStr = adminConfig?.promoEndDate || PROMO_END_DEFAULT;
+    const endDate = new Date(`${endStr}T00:00:00`);
+    if (Number.isNaN(endDate.getTime())) return false;
+    return new Date() < endDate;
 }
 
 async function ensureAdminSeeded() {
@@ -924,7 +968,9 @@ async function ensureAdminSeeded() {
     if (!existing || !existing.passwordHash) {
         saveJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, passwordHash: defaultHash });
     }
-    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, passwordHash: defaultHash });
+    adminConfig = { ...DEFAULT_ADMIN, ...loadJSON(STORAGE_KEYS.ADMIN, {}) };
+    if (!adminConfig.passwordHash) adminConfig.passwordHash = defaultHash;
+    if (typeof adminConfig.jobFee !== 'number') adminConfig.jobFee = 400;
 }
 
 function initSeedData() {
@@ -966,11 +1012,19 @@ function initSeedData() {
 }
 
 function getAppFee() {
+    if (isFreePromoActive()) return 0;
     const fee = Number(adminConfig?.applicationFee ?? 500);
     return Number.isFinite(fee) && fee >= 0 ? fee : 500;
 }
 
+function getJobFee() {
+    if (isFreePromoActive()) return 0;
+    const fee = Number(adminConfig?.jobFee ?? 400);
+    return Number.isFinite(fee) && fee >= 0 ? fee : 400;
+}
+
 function getCommissionRate() {
+    if (isFreePromoActive()) return 0;
     const rate = Number(adminConfig?.rate ?? 5);
     return Number.isFinite(rate) && rate >= 0 ? rate : 5;
 }
@@ -1023,8 +1077,10 @@ document.getElementById('restrictedGateForm').addEventListener('submit', async (
 });
 
 function syncAdminUI() {
-    adminConfig = loadJSON(STORAGE_KEYS.ADMIN, DEFAULT_ADMIN);
+    adminConfig = { ...DEFAULT_ADMIN, ...loadJSON(STORAGE_KEYS.ADMIN, {}) };
+    const promoActive = isFreePromoActive();
     const rate = getCommissionRate();
+    const jobFee = getJobFee();
     const appFee = getAppFee();
     const pendingCount = loadJSON(STORAGE_KEYS.PENDING, []).length;
 
@@ -1036,41 +1092,66 @@ function syncAdminUI() {
     document.getElementById('footerText').textContent =
         `MercadoSeguro MZ • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
 
-    document.getElementById('feeRateLabel').textContent = isAdminLoggedIn ? '0% (Admin)' : `${rate}%`;
-    document.getElementById('jobFeeRateLabel').textContent = isAdminLoggedIn ? '0% (Admin)' : `${rate}%`;
+    const banner = document.getElementById('promoBanner');
+    if (promoActive) {
+        banner.style.background = '#ecfdf5';
+        banner.style.borderColor = '#6ee7b7';
+        banner.style.color = '#065f46';
+        banner.textContent = `🎁 Campanha Gratuita de 6 Meses: publicação de anúncios, vagas e candidaturas sem taxa até ${adminConfig.promoEndDate}.`;
+    } else {
+        banner.style.background = '#fffbeb';
+        banner.style.borderColor = '#fcd34d';
+        banner.style.color = '#92400e';
+        banner.textContent = `💳 Período promocional encerrado (${adminConfig.promoEndDate}): comissões ativas (Vagas: ${Number(adminConfig.jobFee ?? 400).toFixed(0)} MZN).`;
+    }
+
+    const hidePaymentFields = isAdminLoggedIn || promoActive;
+
+    document.getElementById('feeRateLabel').textContent = isAdminLoggedIn ? '0% (Admin)' : (promoActive ? '0% (Grátis 6m)' : `${rate}%`);
+    document.getElementById('jobFeeRateLabel').textContent = isAdminLoggedIn ? '0 MZN (Admin)' : (promoActive ? '0 MZN (Grátis 6m)' : `${jobFee.toFixed(0)} MZN`);
     document.getElementById('applyFeeDisplay').textContent = `${appFee.toFixed(2)} MZN`;
+    document.getElementById('applyFeeHint').textContent = promoActive
+        ? `Gratuito até ${adminConfig.promoEndDate}.`
+        : 'Após enviar, o administrador confirma o recebimento e gera o código de aprovação.';
 
-    document.getElementById('feeBox').classList.toggle('admin-free', isAdminLoggedIn);
-    document.getElementById('jobFeeBox').classList.toggle('admin-free', isAdminLoggedIn);
+    document.getElementById('feeBox').classList.toggle('admin-free', hidePaymentFields);
+    document.getElementById('jobFeeBox').classList.toggle('admin-free', hidePaymentFields);
 
-    document.getElementById('sellerPaymentFields').style.display = isAdminLoggedIn ? 'none' : 'block';
-    document.getElementById('jobPaymentFields').style.display = isAdminLoggedIn ? 'none' : 'block';
-    document.getElementById('submitPostBtn').textContent = isAdminLoggedIn ? 'Publicar Anúncio (Admin)' : 'Solicitar Código de Aprovação';
-    document.getElementById('submitJobBtn').textContent = isAdminLoggedIn ? 'Publicar Vaga (Admin)' : 'Solicitar Código de Aprovação';
+    document.getElementById('sellerPaymentFields').style.display = hidePaymentFields ? 'none' : 'block';
+    document.getElementById('jobPaymentFields').style.display = hidePaymentFields ? 'none' : 'block';
+    document.getElementById('appPaymentFields').style.display = hidePaymentFields ? 'none' : 'block';
+
+    document.getElementById('submitPostBtn').textContent = hidePaymentFields ? 'Publicar Anúncio (Grátis)' : 'Solicitar Código de Aprovação';
+    document.getElementById('submitJobBtn').textContent = hidePaymentFields ? 'Publicar Vaga (Grátis)' : 'Solicitar Código de Aprovação';
+    document.getElementById('submitAppBtn').textContent = hidePaymentFields ? 'Enviar Candidatura (Grátis)' : 'Solicitar Código de Aprovação';
 
     document.getElementById('headerStatus').textContent = isAdminLoggedIn ? '🔓 Admin Ativo' : '🔒 Admin Restrito';
 
     updateCommissionPreview();
     updateJobCommissionPreview();
+    renderJobs();
     renderAdminSection();
 }
 
 function updateCommissionPreview() {
     const price = Number(document.getElementById('price').value || 0);
-    const fee = isAdminLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    const fee = (isAdminLoggedIn || isFreePromoActive()) ? 0 : (price * getCommissionRate()) / 100;
     document.getElementById('commissionDisplay').textContent = fee.toFixed(2);
     document.getElementById('feeHint').textContent = isAdminLoggedIn
         ? 'Sessão do administrador: publicação direta.'
-        : 'Após enviar, o administrador confirma o recebimento e gera o código de aprovação.';
+        : (isFreePromoActive()
+            ? `Gratuito durante os 6 meses (até ${adminConfig.promoEndDate}).`
+            : 'Após enviar, o administrador confirma o recebimento e gera o código de aprovação.');
 }
 
 function updateJobCommissionPreview() {
-    const salary = Number(document.getElementById('jobSalary').value || 0);
-    const fee = isAdminLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    const fee = (isAdminLoggedIn || isFreePromoActive()) ? 0 : getJobFee();
     document.getElementById('jobCommissionDisplay').textContent = fee.toFixed(2);
     document.getElementById('jobFeeHint').textContent = isAdminLoggedIn
         ? 'Sessão do administrador: vaga publicada diretamente.'
-        : 'A vaga entra na lista pública após confirmação e código de aprovação do administrador.';
+        : (isFreePromoActive()
+            ? `Gratuito durante os 6 meses (até ${adminConfig.promoEndDate}).`
+            : `Taxa fixa de ${fee.toFixed(0)} MZN para empregadores publicarem vagas.`);
 }
 
 function switchPage(page) {
@@ -1237,7 +1318,7 @@ function openReleaseCodeModal(orderId) {
         <div><strong>Conta Admin:</strong> <strong>${escapeHTML(dst)}</strong></div>
         <div class="muted" style="margin-top:0.35rem;">
             ${order.code
-                ? '✅ Código de aprovação gerado pelo administrador.'
+                ? `✅ Código gerado pelo administrador: <strong>${escapeHTML(order.code)}</strong>`
                 : '⏳ Aguardando confirmação e código do administrador.'}
         </div>
     `;
@@ -1246,7 +1327,7 @@ function openReleaseCodeModal(orderId) {
 
 document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const typedCode = document.getElementById('releaseCodeInput').value.trim().toUpperCase();
+    const typedCode = normalizeCode(document.getElementById('releaseCodeInput').value);
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
     const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
     const idx = pending.findIndex(o => o.id === activeReleaseOrderId);
@@ -1256,17 +1337,19 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
         errEl.textContent = 'Pedido não encontrado.';
         return;
     }
-    const order = pending[idx];
-    const validManual = manualCodes.find(c => !c.used && c.code.toUpperCase() === typedCode);
-    const validOrderCode = order.code && typedCode === order.code.toUpperCase();
 
-    if (!validOrderCode && !validManual) {
-        errEl.textContent = 'Código de aprovação inválido ou ainda não gerado.';
+    const order = pending[idx];
+    const orderCodeNorm = normalizeCode(order.code);
+    const validOrderCode = Boolean(orderCodeNorm) && typedCode === orderCodeNorm;
+    const manualIdx = manualCodes.findIndex(c => !c.used && normalizeCode(c.code) === typedCode);
+
+    if (!validOrderCode && manualIdx === -1) {
+        errEl.textContent = 'Código de aprovação inválido ou ainda não gerado no Painel Admin.';
         return;
     }
 
-    if (validManual) {
-        validManual.used = true;
+    if (manualIdx !== -1) {
+        manualCodes[manualIdx].used = true;
         saveJSON(STORAGE_KEYS.MANUAL_CODES, manualCodes);
     }
 
@@ -1276,7 +1359,7 @@ document.getElementById('releaseCodeForm').addEventListener('submit', (e) => {
     activeReleaseOrderId = null;
     closeModal('releaseCodeModal');
     syncAdminUI();
-    alert('Postagem aprovada e publicada!');
+    alert('Código confirmado! Postagem aprovada e publicada.');
 });
 
 function publishOrderData(order) {
@@ -1294,7 +1377,7 @@ function publishOrderData(order) {
         switchJobSubTab('browse');
     } else if (order.kind === 'application') {
         const apps = loadJSON(STORAGE_KEYS.APPS, []);
-        apps.unshift({ ...order.data, paidFee: Number(order.fee), approvalCode: order.code || 'ADMIN', date: new Date().toISOString().slice(0, 10) });
+        apps.unshift({ ...order.data, paidFee: Number(order.fee), approvalCode: order.code || 'PROMO-FREE', date: new Date().toISOString().slice(0, 10) });
         saveJSON(STORAGE_KEYS.APPS, apps);
         renderApplications();
         switchJobSubTab('apps');
@@ -1309,7 +1392,7 @@ document.getElementById('createCodeForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!isAdminLoggedIn) return;
     const targetOrderId = document.getElementById('codeTargetOrder').value;
-    const code = (document.getElementById('customCodeInput').value || '').trim().toUpperCase() || generateApprovalCode();
+    const code = normalizeCode(document.getElementById('customCodeInput').value) || generateApprovalCode();
     const amount = Number(document.getElementById('codeAmountInput').value || 0);
 
     if (targetOrderId) {
@@ -1393,10 +1476,10 @@ document.getElementById('jobSalary').addEventListener('input', updateJobCommissi
 document.getElementById('postForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const price = Number(document.getElementById('price').value);
-    const fee = isAdminLoggedIn ? 0 : (price * getCommissionRate()) / 100;
+    const fee = (isAdminLoggedIn || isFreePromoActive()) ? 0 : (price * getCommissionRate()) / 100;
     const payPhone = document.getElementById('payPhone').value.trim();
 
-    if (!isAdminLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+    if (fee > 0 && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
         alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
         return;
     }
@@ -1419,8 +1502,8 @@ document.getElementById('postForm').addEventListener('submit', (e) => {
     renderPhotoPreviews();
     updateCommissionPreview();
 
-    if (isAdminLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'product', fee: 0, code: 'ADMIN', data });
+    if (fee <= 0) {
+        publishOrderData({ kind: 'product', fee: 0, code: isAdminLoggedIn ? 'ADMIN' : 'PROMO-6M', data });
         syncAdminUI();
         return;
     }
@@ -1441,6 +1524,7 @@ function renderJobs() {
     const q = (document.getElementById('jobSearchInput').value || '').toLowerCase().trim();
     const type = document.getElementById('jobTypeFilter').value;
     const jobs = loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.status === 'active');
+    const appFee = getAppFee();
 
     const filtered = jobs.filter(j => {
         const matchType = type === 'all' || j.contract === type;
@@ -1465,7 +1549,7 @@ function renderJobs() {
                 <div class="job-salary">${Number(j.salary).toLocaleString('pt-MZ')} MT</div>
             </div>
             <p style="font-size:0.92rem;">${escapeHTML(j.requirements)}</p>
-            <button type="button" class="primary-btn" onclick="openApplyJobModal('${j.id}')">Candidatar-se (Taxa ${getAppFee().toFixed(0)} MT)</button>
+            <button type="button" class="primary-btn" onclick="openApplyJobModal('${j.id}')">${appFee > 0 ? `Candidatar-se (Taxa ${appFee.toFixed(0)} MT)` : 'Candidatar-se (Grátis)'}</button>
         </article>
     `).join('');
 }
@@ -1473,10 +1557,10 @@ function renderJobs() {
 document.getElementById('jobPostForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const salary = Number(document.getElementById('jobSalary').value);
-    const fee = isAdminLoggedIn ? 0 : (salary * getCommissionRate()) / 100;
+    const fee = (isAdminLoggedIn || isFreePromoActive()) ? 0 : getJobFee();
     const payPhone = document.getElementById('jobPayPhone').value.trim();
 
-    if (!isAdminLoggedIn && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+    if (fee > 0 && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
         alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
         return;
     }
@@ -1497,8 +1581,8 @@ document.getElementById('jobPostForm').addEventListener('submit', (e) => {
     e.target.reset();
     updateJobCommissionPreview();
 
-    if (isAdminLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'job', fee: 0, code: 'ADMIN', data });
+    if (fee <= 0) {
+        publishOrderData({ kind: 'job', fee: 0, code: isAdminLoggedIn ? 'ADMIN' : 'PROMO-6M', data });
         syncAdminUI();
         return;
     }
@@ -1517,7 +1601,7 @@ function openApplyJobModal(jobId) {
         document.getElementById('appDesiredRole').value = activeApplyJob.title;
     } else {
         document.getElementById('applyModalTitle').textContent = 'Escrever o Emprego que Procura';
-        document.getElementById('applyModalCompany').textContent = 'Pedido livre de emprego — requer código do administrador.';
+        document.getElementById('applyModalCompany').textContent = 'Pedido livre de emprego.';
         document.getElementById('appDesiredRole').value = '';
     }
     openModal('applyJobModal');
@@ -1525,8 +1609,13 @@ function openApplyJobModal(jobId) {
 
 document.getElementById('applyJobForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const fee = isAdminLoggedIn ? 0 : getAppFee();
+    const fee = (isAdminLoggedIn || isFreePromoActive()) ? 0 : getAppFee();
     const payPhone = document.getElementById('appPayPhone').value.trim();
+
+    if (fee > 0 && !/^(84|85|86|87)[0-9]{7}$/.test(payPhone)) {
+        alert('Informe o número M-Pesa ou e-Mola usado na transferência.');
+        return;
+    }
 
     const data = {
         id: 'a_' + Date.now(),
@@ -1542,8 +1631,8 @@ document.getElementById('applyJobForm').addEventListener('submit', (e) => {
     e.target.reset();
     closeModal('applyJobModal');
 
-    if (isAdminLoggedIn || fee <= 0) {
-        publishOrderData({ kind: 'application', fee: 0, code: 'ADMIN', data });
+    if (fee <= 0) {
+        publishOrderData({ kind: 'application', fee: 0, code: isAdminLoggedIn ? 'ADMIN' : 'PROMO-6M', data });
         syncAdminUI();
         return;
     }
@@ -1637,7 +1726,9 @@ function renderAdminSection() {
 
     const cfg = adminConfig || DEFAULT_ADMIN;
     document.getElementById('updRate').value = cfg.rate;
+    document.getElementById('updJobFee').value = cfg.jobFee ?? 400;
     document.getElementById('updAppFee').value = cfg.applicationFee ?? 500;
+    document.getElementById('updPromoEnd').value = cfg.promoEndDate || PROMO_END_DEFAULT;
     document.getElementById('updMpesa').value = cfg.mpesa;
     document.getElementById('updEmola').value = cfg.emola;
 
@@ -1648,8 +1739,8 @@ function renderAdminSection() {
     const fees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
 
     document.getElementById('statPending').textContent = pending.length;
-    document.getElementById('statRate').textContent = `${cfg.rate}%`;
-    document.getElementById('statAppFee').textContent = `${Number(cfg.applicationFee ?? 500).toFixed(0)} MZN`;
+    document.getElementById('statPromo').textContent = isFreePromoActive() ? 'Grátis (6m)' : 'Cobrança Ativa';
+    document.getElementById('statJobFee').textContent = `${Number(cfg.jobFee ?? 400).toFixed(0)} MZN`;
     document.getElementById('statFees').textContent = `${fees.toFixed(2)} MZN`;
     document.getElementById('statMpesa').textContent = cfg.mpesa;
     document.getElementById('statEmola').textContent = cfg.emola;
@@ -1718,12 +1809,14 @@ document.getElementById('adminRatesForm').addEventListener('submit', (e) => {
     const updated = {
         ...cfg,
         rate: Number(document.getElementById('updRate').value),
+        jobFee: Number(document.getElementById('updJobFee').value),
         applicationFee: Number(document.getElementById('updAppFee').value),
+        promoEndDate: document.getElementById('updPromoEnd').value || PROMO_END_DEFAULT,
         mpesa: document.getElementById('updMpesa').value.trim(),
         emola: document.getElementById('updEmola').value.trim()
     };
     saveJSON(STORAGE_KEYS.ADMIN, updated);
-    document.getElementById('ratesMsg').textContent = 'Comissões e contas atualizadas.';
+    document.getElementById('ratesMsg').textContent = 'Comissões, taxa de vaga e contas atualizadas.';
     syncAdminUI();
 });
 
