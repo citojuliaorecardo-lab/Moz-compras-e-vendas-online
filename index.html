@@ -14,7 +14,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>MercadoSeguro MZ | Produtos, Aluguer & Emprego</title>
+    <title>MercadoSeguro MZ | Produtos, Aluguer, Emprego & App Store</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -309,6 +309,29 @@
         .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
         .job-salary { font-weight: 800; color: #059669; font-size: 1rem; }
 
+        /* App Store Cards */
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+        .app-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.1rem; display: flex; flex-direction: column; gap: 0.65rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+        .app-top { display: flex; align-items: center; gap: 0.75rem; }
+        .app-icon {
+            width: 54px; height: 54px; border-radius: 14px;
+            background: var(--primary); color: #34d399;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.25rem; flex-shrink: 0; overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .app-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: auto; }
+        .app-download-btn {
+            flex: 1; text-align: center; text-decoration: none;
+            background: var(--accent); color: #052e16; font-weight: 800;
+            padding: 0.62rem 0.85rem; border-radius: 8px; font-size: 0.92rem;
+        }
+
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
         .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
         .list-row {
@@ -357,6 +380,7 @@
         <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Vitrine & Aluguer</button>
         <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Anúncio</button>
         <button type="button" class="tab-btn" id="tabJobs" onclick="switchPage('jobs')">💼 Emprego & Vagas</button>
+        <button type="button" class="tab-btn" id="tabAppsStore" onclick="switchPage('appsStore')">📲 App Store (<span id="hdrAppsCount">0</span>)</button>
         <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
         <button type="button" class="tab-btn" id="tabAdmin" onclick="requestAdminAccess('admin')">🛡️ Admin (<span id="hdrPendingBadge">0</span>)</button>
     </nav>
@@ -601,6 +625,31 @@
         </div>
     </section>
 
+    <!-- PÁGINA 3B: APP STORE (VITRINE DE APLICATIVOS) -->
+    <section id="page-appsStore" class="page">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <div>
+                <h1 style="margin-bottom:0.2rem;">📲 Loja de Aplicativos MercadoSeguro MZ</h1>
+                <p class="muted">Baixe ou abra aplicativos publicados pelo administrador.</p>
+            </div>
+            <button type="button" class="secondary-btn" onclick="requestAdminAccess('admin', focusAdminAppForm)">+ Adicionar App (Admin)</button>
+        </div>
+
+        <div class="toolbar">
+            <input type="search" id="appSearchInput" placeholder="Pesquisar aplicativo, plataforma ou função...">
+            <select id="appCategoryFilter">
+                <option value="all">Todas as categorias</option>
+                <option value="Loja / WebApp">Loja / WebApp</option>
+                <option value="Finanças">Finanças</option>
+                <option value="Produtividade">Produtividade</option>
+                <option value="Jogos">Jogos</option>
+                <option value="Utilitários">Utilitários</option>
+            </select>
+        </div>
+
+        <div class="apps-grid" id="appStoreGrid"></div>
+    </section>
+
     <!-- PÁGINA 4: AVALIAÇÕES E RECLAMAÇÕES -->
     <section id="page-feedback" class="page">
         <h1>Avaliações e Reclamações</h1>
@@ -670,7 +719,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
                     <h2>Painel do Administrador</h2>
-                    <p class="muted">Aprovação de postagens, códigos de confirmação e ajuste de comissões.</p>
+                    <p class="muted">Aprovação de postagens, códigos de confirmação, App Store e ajuste de comissões.</p>
                 </div>
                 <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                     <button type="button" class="secondary-btn" onclick="copyRestrictedAdminLink()">🔗 Link Restrito Admin</button>
@@ -685,8 +734,8 @@
                     <strong style="font-size:1.35rem;color:var(--warning);" id="statPending">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Estado Promoção</div>
-                    <strong style="font-size:1.05rem;color:var(--info);" id="statPromo">Grátis (6m)</strong>
+                    <div class="muted">Apps na Loja</div>
+                    <strong style="font-size:1.35rem;color:var(--info);" id="statAppsCount">0</strong>
                 </div>
                 <div class="stat-box">
                     <div class="muted">Taxa Vaga (Pós-6m)</div>
@@ -695,6 +744,72 @@
                 <div class="stat-box">
                     <div class="muted">Receitas confirmadas</div>
                     <strong style="font-size:1.35rem;color:var(--accent);" id="statFees">0.00 MZN</strong>
+                </div>
+            </div>
+
+            <!-- 0. GERIR APLICATIVOS (APP STORE) -->
+            <div class="panel-section" id="adminAppsSection">
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">📲 Adicionar & Gerir Aplicativos (App Store)</h3>
+                <p class="muted" style="margin-bottom:0.7rem;">
+                    Adicione links de WebApps, PWAs, APK ou repositórios para os utilizadores baixarem na aba <strong>App Store</strong>.
+                </p>
+                <div class="code-builder">
+                    <form id="addAppForm" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appName">Nome do Aplicativo</label>
+                                <input type="text" id="appName" maxlength="70" placeholder="Ex: App Store MZ" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appCategory">Categoria</label>
+                                <select id="appCategory" required>
+                                    <option value="Loja / WebApp">Loja / WebApp</option>
+                                    <option value="Finanças">Finanças</option>
+                                    <option value="Produtividade">Produtividade</option>
+                                    <option value="Jogos">Jogos</option>
+                                    <option value="Utilitários">Utilitários</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label for="appUrl">Link de Download / Abrir App (HTTPS)</label>
+                                <input type="url" id="appUrl" placeholder="https://..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appVersion">Versão</label>
+                                <input type="text" id="appVersion" maxlength="20" value="1.0.0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appPlatform">Plataforma</label>
+                                <select id="appPlatform" required>
+                                    <option value="Web / Android / iOS">Web / Android / iOS</option>
+                                    <option value="Android (APK)">Android (APK)</option>
+                                    <option value="WebApp (PWA)">WebApp (PWA)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appIconUrl">URL do Ícone (opcional)</label>
+                                <input type="url" id="appIconUrl" placeholder="https://... (opcional)">
+                            </div>
+                            <div class="form-group">
+                                <label for="appSize">Tamanho (opcional)</label>
+                                <input type="text" id="appSize" maxlength="20" placeholder="Ex: 4.2 MB ou Web">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="appDesc">Descrição curta</label>
+                            <textarea id="appDesc" rows="2" maxlength="260" placeholder="O que o aplicativo faz..." required></textarea>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <button type="submit" class="success-btn">Publicar na App Store</button>
+                            <button type="button" class="secondary-btn" onclick="exportAppsJSON()">Exportar Apps (JSON)</button>
+                            <button type="button" class="secondary-btn" onclick="importAppsJSONPrompt()">Importar Apps (JSON)</button>
+                        </div>
+                    </form>
+                    <div id="adminAppsList" style="margin-top:0.85rem;"></div>
                 </div>
             </div>
 
@@ -893,11 +1008,11 @@ const STORAGE_KEYS = {
     PENDING: 'msmz_pending_orders_v5',
     MANUAL_CODES: 'msmz_manual_codes_v5',
     FEEDBACK: 'msmz_feedback_v5',
-    FEES: 'msmz_fees_total_v5'
+    FEES: 'msmz_fees_total_v5',
+    APP_STORE: 'msmz_apps_store_v1'
 };
 
 // Período gratuito de 6 meses a partir de 2027-01-01 -> 2027-07-01
-const PROMO_START_DEFAULT = '2027-01-01';
 const PROMO_END_DEFAULT = '2027-07-01';
 
 // Código de acesso do administrador pré-configurado: Euamojeova2027
@@ -926,6 +1041,16 @@ function escapeHTML(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
+}
+
+function sanitizeURL(url) {
+    try {
+        const parsed = new URL(String(url || '').trim());
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+        return '#';
+    } catch {
+        return '#';
+    }
 }
 
 async function hashPassword(password) {
@@ -1000,6 +1125,23 @@ function initSeedData() {
             }
         ]);
     }
+    if (!localStorage.getItem(STORAGE_KEYS.APP_STORE)) {
+        saveJSON(STORAGE_KEYS.APP_STORE, [
+            {
+                id: 'app_main',
+                name: 'App Store MZ (Oficial)',
+                category: 'Loja / WebApp',
+                version: '1.0.0',
+                platform: 'Web / Android / iOS',
+                size: 'WebApp',
+                url: 'https://citojuliaorecardo-lab.github.io/App-store-/',
+                iconUrl: '',
+                description: 'Catálogo oficial de aplicativos para abrir, instalar como atalho ou baixar.',
+                featured: true,
+                date: '2027-01-02'
+            }
+        ]);
+    }
     if (!localStorage.getItem(STORAGE_KEYS.FEEDBACK)) {
         saveJSON(STORAGE_KEYS.FEEDBACK, [
             { id: 'f1', type: 'avaliacao', author: 'Carla Tembe', target: 'Cimento 42.5N', rating: 5, message: 'Entrega rápida e sem falhas.', date: '2026-12-20' }
@@ -1038,6 +1180,11 @@ function copyRestrictedAdminLink() {
     const url = getRestrictedAdminLink();
     navigator.clipboard?.writeText(url);
     document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede código do admin ao abrir).`;
+}
+
+function focusAdminAppForm() {
+    const el = document.getElementById('adminAppsSection');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 
 function requestAdminAccess(targetPage, callback) {
@@ -1083,8 +1230,10 @@ function syncAdminUI() {
     const jobFee = getJobFee();
     const appFee = getAppFee();
     const pendingCount = loadJSON(STORAGE_KEYS.PENDING, []).length;
+    const storeAppsCount = loadJSON(STORAGE_KEYS.APP_STORE, []).length;
 
     document.getElementById('hdrPendingBadge').textContent = pendingCount;
+    document.getElementById('hdrAppsCount').textContent = storeAppsCount;
 
     const mpesaDst = adminConfig?.mpesa || DEFAULT_ADMIN.mpesa;
     const emolaDst = adminConfig?.emola || DEFAULT_ADMIN.emola;
@@ -1130,6 +1279,7 @@ function syncAdminUI() {
     updateCommissionPreview();
     updateJobCommissionPreview();
     renderJobs();
+    renderAppStore();
     renderAdminSection();
 }
 
@@ -1162,9 +1312,17 @@ function switchPage(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`page-${page}`).classList.add('active');
-    const map = { shop: 'tabShop', post: 'tabPost', jobs: 'tabJobs', feedback: 'tabFeedback', admin: 'tabAdmin' };
+    const map = {
+        shop: 'tabShop',
+        post: 'tabPost',
+        jobs: 'tabJobs',
+        appsStore: 'tabAppsStore',
+        feedback: 'tabFeedback',
+        admin: 'tabAdmin'
+    };
     document.getElementById(map[page]).classList.add('active');
     if (page === 'admin') renderAdminSection();
+    if (page === 'appsStore') renderAppStore();
 }
 
 function quickFilterCategory(cat) {
@@ -1233,6 +1391,129 @@ function openProductDetail(id) {
         </div>
     `;
     openModal('detailModal');
+}
+
+/* APP STORE FUNCTIONS */
+function renderAppStore() {
+    const q = (document.getElementById('appSearchInput')?.value || '').toLowerCase().trim();
+    const cat = document.getElementById('appCategoryFilter')?.value || 'all';
+    const apps = loadJSON(STORAGE_KEYS.APP_STORE, []);
+
+    const filtered = apps.filter(a => {
+        const matchCat = cat === 'all' || a.category === cat;
+        const text = `${a.name} ${a.category} ${a.platform} ${a.description}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+    });
+
+    const grid = document.getElementById('appStoreGrid');
+    if (!filtered.length) {
+        grid.innerHTML = '<p class="muted">Nenhum aplicativo encontrado.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(a => {
+        const safeUrl = sanitizeURL(a.url);
+        const safeIcon = a.iconUrl ? sanitizeURL(a.iconUrl) : '#';
+        const initials = escapeHTML((a.name || 'APP').slice(0, 2).toUpperCase());
+        const iconHtml = safeIcon !== '#'
+            ? `<div class="app-icon"><img src="${safeIcon}" alt="${escapeHTML(a.name)}"></div>`
+            : `<div class="app-icon">${initials}</div>`;
+        return `
+            <article class="app-card">
+                <div class="app-top">
+                    ${iconHtml}
+                    <div>
+                        <div class="tags-row" style="margin-bottom:0.2rem;">
+                            <span class="verified-tag cat-tag">${escapeHTML(a.category)}</span>
+                            ${a.featured ? '<span class="verified-tag admin-tag">Oficial</span>' : ''}
+                        </div>
+                        <strong style="font-size:1rem;">${escapeHTML(a.name)}</strong>
+                        <div class="muted">v${escapeHTML(a.version || '1.0')} • ${escapeHTML(a.platform || 'Web')} ${a.size ? `• ${escapeHTML(a.size)}` : ''}</div>
+                    </div>
+                </div>
+                <p style="font-size:0.9rem;">${escapeHTML(a.description)}</p>
+                <div class="app-actions">
+                    <a class="app-download-btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">⬇️ Abrir / Baixar</a>
+                    <button type="button" class="secondary-btn" onclick="copyAppLink('${safeUrl}')">Copiar Link</button>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function copyAppLink(url) {
+    navigator.clipboard?.writeText(url);
+    alert('Link do aplicativo copiado!');
+}
+
+document.getElementById('addAppForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!isAdminLoggedIn) return;
+    const rawUrl = document.getElementById('appUrl').value.trim();
+    const safeUrl = sanitizeURL(rawUrl);
+    if (safeUrl === '#') {
+        alert('Insira um link válido começando por https:// ou http://');
+        return;
+    }
+    const rawIcon = document.getElementById('appIconUrl').value.trim();
+    const safeIcon = rawIcon ? sanitizeURL(rawIcon) : '';
+
+    const apps = loadJSON(STORAGE_KEYS.APP_STORE, []);
+    apps.unshift({
+        id: 'app_' + Date.now(),
+        name: document.getElementById('appName').value.trim(),
+        category: document.getElementById('appCategory').value,
+        url: safeUrl,
+        version: document.getElementById('appVersion').value.trim() || '1.0.0',
+        platform: document.getElementById('appPlatform').value,
+        iconUrl: safeIcon === '#' ? '' : safeIcon,
+        size: document.getElementById('appSize').value.trim(),
+        description: document.getElementById('appDesc').value.trim(),
+        featured: false,
+        date: new Date().toISOString().slice(0, 10)
+    });
+    saveJSON(STORAGE_KEYS.APP_STORE, apps);
+    e.target.reset();
+    document.getElementById('appVersion').value = '1.0.0';
+    syncAdminUI();
+    alert('Aplicativo adicionado à App Store!');
+});
+
+function deleteStoreApp(id) {
+    if (!isAdminLoggedIn) return;
+    saveJSON(STORAGE_KEYS.APP_STORE, loadJSON(STORAGE_KEYS.APP_STORE, []).filter(a => a.id !== id));
+    syncAdminUI();
+}
+
+function exportAppsJSON() {
+    if (!isAdminLoggedIn) return;
+    const json = JSON.stringify(loadJSON(STORAGE_KEYS.APP_STORE, []), null, 2);
+    navigator.clipboard?.writeText(json);
+    alert('JSON da App Store copiado para a área de transferência.');
+}
+
+function importAppsJSONPrompt() {
+    if (!isAdminLoggedIn) return;
+    const raw = prompt('Cole aqui o JSON de aplicativos para importar (será mesclado sem apagar existentes):');
+    if (!raw) return;
+    try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Formato inválido');
+        const current = loadJSON(STORAGE_KEYS.APP_STORE, []);
+        const ids = new Set(current.map(a => a.id));
+        const merged = [...current];
+        for (const item of parsed) {
+            if (item && item.name && item.url) {
+                const newId = ids.has(item.id) ? `app_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : (item.id || `app_${Date.now()}`);
+                merged.push({ ...item, id: newId, url: sanitizeURL(item.url) });
+            }
+        }
+        saveJSON(STORAGE_KEYS.APP_STORE, merged);
+        syncAdminUI();
+        alert('Aplicativos importados com sucesso!');
+    } catch {
+        alert('JSON inválido.');
+    }
 }
 
 function selectWallet(wallet) {
@@ -1733,17 +2014,31 @@ function renderAdminSection() {
     document.getElementById('updEmola').value = cfg.emola;
 
     const pending = loadJSON(STORAGE_KEYS.PENDING, []);
+    const storeApps = loadJSON(STORAGE_KEYS.APP_STORE, []);
     const manualCodes = loadJSON(STORAGE_KEYS.MANUAL_CODES, []);
     const products = loadJSON(STORAGE_KEYS.PRODUCTS, []).filter(p => p.status === 'active');
     const jobs = loadJSON(STORAGE_KEYS.JOBS, []).filter(j => j.status === 'active');
     const fees = Number(loadJSON(STORAGE_KEYS.FEES, 0));
 
     document.getElementById('statPending').textContent = pending.length;
-    document.getElementById('statPromo').textContent = isFreePromoActive() ? 'Grátis (6m)' : 'Cobrança Ativa';
+    document.getElementById('statAppsCount').textContent = storeApps.length;
     document.getElementById('statJobFee').textContent = `${Number(cfg.jobFee ?? 400).toFixed(0)} MZN`;
     document.getElementById('statFees').textContent = `${fees.toFixed(2)} MZN`;
     document.getElementById('statMpesa').textContent = cfg.mpesa;
     document.getElementById('statEmola').textContent = cfg.emola;
+
+    document.getElementById('adminAppsList').innerHTML = storeApps.length ? storeApps.map(a => `
+        <div class="list-row">
+            <div>
+                <strong>${escapeHTML(a.name)}</strong> <span class="muted">(${escapeHTML(a.category)} • v${escapeHTML(a.version || '1.0')})</span><br>
+                <span class="muted">${escapeHTML(a.url)}</span>
+            </div>
+            <div style="display:flex;gap:0.35rem;">
+                <a class="secondary-btn" style="text-decoration:none;" href="${sanitizeURL(a.url)}" target="_blank" rel="noopener noreferrer">Abrir</a>
+                <button type="button" class="danger-btn" onclick="deleteStoreApp('${a.id}')">Remover</button>
+            </div>
+        </div>
+    `).join('') : '<p class="muted">Nenhum aplicativo cadastrado.</p>';
 
     document.getElementById('codeTargetOrder').innerHTML = '<option value="">— Código avulso —</option>' +
         pending.map(o => `<option value="${escapeHTML(o.id)}">${escapeHTML(o.id)} — ${escapeHTML(o.label)} (${Number(o.fee).toFixed(0)} MT)</option>`).join('');
@@ -1845,6 +2140,8 @@ document.getElementById('searchInput').addEventListener('input', renderProducts)
 document.getElementById('categoryFilter').addEventListener('change', (e) => quickFilterCategory(e.target.value));
 document.getElementById('jobSearchInput').addEventListener('input', renderJobs);
 document.getElementById('jobTypeFilter').addEventListener('change', renderJobs);
+document.getElementById('appSearchInput').addEventListener('input', renderAppStore);
+document.getElementById('appCategoryFilter').addEventListener('change', renderAppStore);
 
 (async () => {
     initSeedData();
@@ -1852,6 +2149,7 @@ document.getElementById('jobTypeFilter').addEventListener('change', renderJobs);
     syncAdminUI();
     renderProducts();
     renderJobs();
+    renderAppStore();
     renderApplications();
     renderFeedback();
 
