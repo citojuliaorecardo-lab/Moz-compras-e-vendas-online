@@ -87,6 +87,20 @@
             font-weight: 600;
         }
 
+        .safety-notice {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-left: 4px solid var(--info);
+            color: #1e3a8a;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.93rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
         .category-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
         .pill-btn {
             background: #fff;
@@ -636,6 +650,14 @@
             <button type="button" class="secondary-btn" onclick="requestAdminAccess('admin', focusAdminAppForm)">+ Carregar APK / App (Admin)</button>
         </div>
 
+        <!-- Nota de Segurança ao abrir a App Store -->
+        <div class="safety-notice" role="note">
+            <span style="font-size:1.2rem;line-height:1;">🛡️</span>
+            <div>
+                <strong>Nota de Segurança:</strong> São apps seguras. Quando instalar, aceite o Google fazer uma verificação para aprovar.
+            </div>
+        </div>
+
         <div class="toolbar">
             <input type="search" id="appSearchInput" placeholder="Pesquisar aplicativo, APK, Kodular, plataforma ou função...">
             <select id="appCategoryFilter">
@@ -935,6 +957,20 @@
     Moz Compras e Vendas • M-Pesa: 842067206 • e-Mola: 862272703
 </footer>
 
+<!-- MODAL DE NOTA DE SEGURANÇA AO ABRIR A APP STORE -->
+<div class="modal" id="appStoreNoticeModal">
+    <div class="modal-content">
+        <h2>🛡️ Aviso de Segurança — Loja de Apps</h2>
+        <div class="safety-notice" style="margin:0.85rem 0 1rem;">
+            <span style="font-size:1.3rem;line-height:1;">✅</span>
+            <p style="margin:0;font-weight:600;">
+                São apps seguras, quando instalar aceita o Google fazer uma verificação para aprovar.
+            </p>
+        </div>
+        <button type="button" class="primary-btn" onclick="closeModal('appStoreNoticeModal')">Entendi, continuar</button>
+    </div>
+</div>
+
 <!-- MODAL DE SENHA PARA LINKS RESTRITOS DO ADMIN -->
 <div class="modal" id="restrictedGateModal">
     <div class="modal-content">
@@ -1231,7 +1267,6 @@ async function verifyAdminPassword(typed) {
         const sha = await legacySHA256(typed);
         valid = sha === adminConfig.passwordHash;
         if (valid) {
-            // Migra automaticamente para PBKDF2-SHA256 com salt aleatório
             const salt = randomHex(16);
             const passwordHash = await derivePBKDF2(typed, salt);
             adminConfig = { ...adminConfig, salt, passwordHash, kdf: 'pbkdf2-v1' };
@@ -1502,7 +1537,10 @@ function switchPage(page) {
     };
     document.getElementById(map[page]).classList.add('active');
     if (page === 'admin') renderAdminSection();
-    if (page === 'appsStore') renderAppStore();
+    if (page === 'appsStore') {
+        renderAppStore();
+        openModal('appStoreNoticeModal');
+    }
 }
 
 function quickFilterCategory(cat) {
