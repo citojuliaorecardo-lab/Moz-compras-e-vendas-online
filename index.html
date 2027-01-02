@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO & Indexação no Google -->
-    <meta name="description" content="Compre, venda, alugue materiais, encontre carros, produtos alimentares, materiais de construção e vagas de emprego em Moçambique com verificação M-Pesa e e-Mola.">
+    <meta name="description" content="Moz Compras e Vendas: compre, venda, alugue materiais, encontre carros, vagas de emprego e baixe aplicativos em Moçambique com verificação M-Pesa e e-Mola.">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="MercadoSeguro MZ | Compra, Venda, Aluguer e Emprego">
-    <meta property="og:description" content="Vitrine de produtos, aluguer de equipamentos, viaturas e portal de vagas de emprego com pagamento via M-Pesa e e-Mola.">
+    <meta property="og:title" content="Moz Compras e Vendas | Produtos, Aluguer, Emprego & Apps">
+    <meta property="og:description" content="Plataforma moçambicana de compra, venda, aluguer, emprego e loja de aplicativos APK.">
     <meta property="og:type" content="website">
 
-    <!-- Segurança básica no navegador -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:;">
+    <!-- Segurança reforçada no navegador -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>MercadoSeguro MZ | Produtos, Aluguer, Emprego & App Store</title>
+    <title>Moz Compras e Vendas | Produtos, Aluguer, Emprego & Apps</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -286,6 +286,7 @@
         .verified-tag { font-size: 0.74rem; color: #059669; background: #d1fae5; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
         .cat-tag { background: #f1f5f9; color: #334155; }
         .admin-tag { background: #dbeafe; color: #1d4ed8; }
+        .apk-tag { background: #fef3c7; color: #92400e; }
         .complaint-tag { background: #fee2e2; color: #b91c1c; }
         .resolved-tag { background: #dcfce7; color: #15803d; }
         .job-tag { background: #e0e7ff; color: #3730a3; }
@@ -310,7 +311,7 @@
         .job-salary { font-weight: 800; color: #059669; font-size: 1rem; }
 
         /* App Store Cards */
-        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 1rem; }
         .app-card {
             background: #fff; border: 1px solid var(--border); border-radius: 12px;
             padding: 1.1rem; display: flex; flex-direction: column; gap: 0.65rem;
@@ -327,7 +328,7 @@
         .app-icon img { width: 100%; height: 100%; object-fit: cover; }
         .app-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: auto; }
         .app-download-btn {
-            flex: 1; text-align: center; text-decoration: none;
+            flex: 1; text-align: center; text-decoration: none; border: none; cursor: pointer;
             background: var(--accent); color: #052e16; font-weight: 800;
             padding: 0.62rem 0.85rem; border-radius: 8px; font-size: 0.92rem;
         }
@@ -374,17 +375,17 @@
             <circle cx="14" cy="14" r="13" fill="#10b981"/>
             <path d="M8 14.5l4 4 8-9" fill="none" stroke="#052e16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <strong>MercadoSeguro MZ</strong>
+        <strong>Moz Compras e Vendas</strong>
     </div>
     <nav class="nav-tabs" aria-label="Navegação principal">
         <button type="button" class="tab-btn active" id="tabShop" onclick="switchPage('shop')">Vitrine & Aluguer</button>
         <button type="button" class="tab-btn" id="tabPost" onclick="switchPage('post')">Publicar Anúncio</button>
         <button type="button" class="tab-btn" id="tabJobs" onclick="switchPage('jobs')">💼 Emprego & Vagas</button>
-        <button type="button" class="tab-btn" id="tabAppsStore" onclick="switchPage('appsStore')">📲 App Store (<span id="hdrAppsCount">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabAppsStore" onclick="switchPage('appsStore')">📲 Baixar Apps (<span id="hdrAppsCount">0</span>)</button>
         <button type="button" class="tab-btn" id="tabFeedback" onclick="switchPage('feedback')">Avaliar / Reclamar</button>
         <button type="button" class="tab-btn" id="tabAdmin" onclick="requestAdminAccess('admin')">🛡️ Admin (<span id="hdrPendingBadge">0</span>)</button>
     </nav>
-    <div class="security-badge" id="headerStatus">🔒 Admin Restrito</div>
+    <div class="security-badge" id="headerStatus">🔒 Protegido</div>
 </header>
 
 <main>
@@ -394,7 +395,7 @@
 
     <!-- PÁGINA 1: VITRINE -->
     <section id="page-shop" class="page active">
-        <h1>Produtos à Venda & Aluguer</h1>
+        <h1>Moz Compras e Vendas — Produtos & Aluguer</h1>
 
         <div class="category-pills" id="categoryPills">
             <button type="button" class="pill-btn active" data-cat="all" onclick="quickFilterCategory('all')">Todos</button>
@@ -625,20 +626,21 @@
         </div>
     </section>
 
-    <!-- PÁGINA 3B: APP STORE (VITRINE DE APLICATIVOS) -->
+    <!-- PÁGINA 3B: BAIXAR APPS / APK STORE -->
     <section id="page-appsStore" class="page">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
             <div>
-                <h1 style="margin-bottom:0.2rem;">📲 Loja de Aplicativos MercadoSeguro MZ</h1>
-                <p class="muted">Baixe ou abra aplicativos publicados pelo administrador.</p>
+                <h1 style="margin-bottom:0.2rem;">📲 Baixar Aplicativos — Moz Compras e Vendas</h1>
+                <p class="muted">Baixe ficheiros APK (Android / Kodular) ou abra aplicativos publicados pelo administrador.</p>
             </div>
-            <button type="button" class="secondary-btn" onclick="requestAdminAccess('admin', focusAdminAppForm)">+ Adicionar App (Admin)</button>
+            <button type="button" class="secondary-btn" onclick="requestAdminAccess('admin', focusAdminAppForm)">+ Carregar APK / App (Admin)</button>
         </div>
 
         <div class="toolbar">
-            <input type="search" id="appSearchInput" placeholder="Pesquisar aplicativo, plataforma ou função...">
+            <input type="search" id="appSearchInput" placeholder="Pesquisar aplicativo, APK, Kodular, plataforma ou função...">
             <select id="appCategoryFilter">
                 <option value="all">Todas as categorias</option>
+                <option value="Android APK (Kodular)">Android APK (Kodular)</option>
                 <option value="Loja / WebApp">Loja / WebApp</option>
                 <option value="Finanças">Finanças</option>
                 <option value="Produtividade">Produtividade</option>
@@ -703,7 +705,7 @@
         <div class="card" id="adminLoginCard">
             <h2>🛡️ Acesso Restrito do Administrador</h2>
             <p class="muted" style="margin-bottom:1rem;">
-                Digite o código de acesso do administrador para confirmar pagamentos, gerar códigos de aprovação, aprovar postagens e ajustar comissões.
+                Digite o código de acesso do administrador para confirmar pagamentos, carregar APKs, aprovar postagens e ajustar comissões.
             </p>
             <form id="adminLoginForm" autocomplete="off">
                 <div class="form-group">
@@ -718,8 +720,8 @@
         <div class="card" id="adminPanel" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <div>
-                    <h2>Painel do Administrador</h2>
-                    <p class="muted">Aprovação de postagens, códigos de confirmação, App Store e ajuste de comissões.</p>
+                    <h2>Painel do Administrador — Moz Compras e Vendas</h2>
+                    <p class="muted">Segurança ativa (PBKDF2 + bloqueio anti-invasão + sessão temporizada).</p>
                 </div>
                 <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                     <button type="button" class="secondary-btn" onclick="copyRestrictedAdminLink()">🔗 Link Restrito Admin</button>
@@ -734,7 +736,7 @@
                     <strong style="font-size:1.35rem;color:var(--warning);" id="statPending">0</strong>
                 </div>
                 <div class="stat-box">
-                    <div class="muted">Apps na Loja</div>
+                    <div class="muted">Apps / APKs</div>
                     <strong style="font-size:1.35rem;color:var(--info);" id="statAppsCount">0</strong>
                 </div>
                 <div class="stat-box">
@@ -747,22 +749,23 @@
                 </div>
             </div>
 
-            <!-- 0. GERIR APLICATIVOS (APP STORE) -->
+            <!-- 0. CARREGAR APK (KODULAR) & GERIR APLICATIVOS -->
             <div class="panel-section" id="adminAppsSection">
-                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">📲 Adicionar & Gerir Aplicativos (App Store)</h3>
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">📲 Carregar APK (Kodular) & Adicionar Aplicativos</h3>
                 <p class="muted" style="margin-bottom:0.7rem;">
-                    Adicione links de WebApps, PWAs, APK ou repositórios para os utilizadores baixarem na aba <strong>App Store</strong>.
+                    Carregue diretamente o ficheiro <strong>.apk</strong> gerado no Kodular ou informe um link externo de download.
                 </p>
                 <div class="code-builder">
                     <form id="addAppForm" autocomplete="off">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="appName">Nome do Aplicativo</label>
-                                <input type="text" id="appName" maxlength="70" placeholder="Ex: App Store MZ" required>
+                                <input type="text" id="appName" maxlength="70" placeholder="Ex: Moz Compras App (APK)" required>
                             </div>
                             <div class="form-group">
                                 <label for="appCategory">Categoria</label>
                                 <select id="appCategory" required>
+                                    <option value="Android APK (Kodular)">Android APK (Kodular)</option>
                                     <option value="Loja / WebApp">Loja / WebApp</option>
                                     <option value="Finanças">Finanças</option>
                                     <option value="Produtividade">Produtividade</option>
@@ -771,11 +774,20 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-row-3">
+
+                        <div class="form-row">
                             <div class="form-group">
-                                <label for="appUrl">Link de Download / Abrir App (HTTPS)</label>
-                                <input type="url" id="appUrl" placeholder="https://..." required>
+                                <label for="appApkFile">Carregar Ficheiro .APK (Kodular / Android)</label>
+                                <input type="file" id="appApkFile" accept=".apk,application/vnd.android.package-archive">
+                                <small class="muted" id="apkFileHint">Opcional se preencher o link externo abaixo.</small>
                             </div>
+                            <div class="form-group">
+                                <label for="appUrl">Ou Link Externo de Download / WebApp (HTTPS)</label>
+                                <input type="url" id="appUrl" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <div class="form-row-3">
                             <div class="form-group">
                                 <label for="appVersion">Versão</label>
                                 <input type="text" id="appVersion" maxlength="20" value="1.0.0" required>
@@ -783,30 +795,29 @@
                             <div class="form-group">
                                 <label for="appPlatform">Plataforma</label>
                                 <select id="appPlatform" required>
+                                    <option value="Android (.APK)">Android (.APK)</option>
                                     <option value="Web / Android / iOS">Web / Android / iOS</option>
-                                    <option value="Android (APK)">Android (APK)</option>
                                     <option value="WebApp (PWA)">WebApp (PWA)</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="form-row">
                             <div class="form-group">
-                                <label for="appIconUrl">URL do Ícone (opcional)</label>
-                                <input type="url" id="appIconUrl" placeholder="https://... (opcional)">
-                            </div>
-                            <div class="form-group">
-                                <label for="appSize">Tamanho (opcional)</label>
-                                <input type="text" id="appSize" maxlength="20" placeholder="Ex: 4.2 MB ou Web">
+                                <label for="appSize">Tamanho (auto para APK)</label>
+                                <input type="text" id="appSize" maxlength="25" placeholder="Ex: 8.5 MB">
                             </div>
                         </div>
+
+                        <div class="form-group">
+                            <label for="appIconUrl">URL do Ícone (opcional)</label>
+                            <input type="url" id="appIconUrl" placeholder="https://... (opcional)">
+                        </div>
+
                         <div class="form-group">
                             <label for="appDesc">Descrição curta</label>
-                            <textarea id="appDesc" rows="2" maxlength="260" placeholder="O que o aplicativo faz..." required></textarea>
+                            <textarea id="appDesc" rows="2" maxlength="260" placeholder="O que o aplicativo faz e instruções de instalação..." required></textarea>
                         </div>
                         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                            <button type="submit" class="success-btn">Publicar na App Store</button>
-                            <button type="button" class="secondary-btn" onclick="exportAppsJSON()">Exportar Apps (JSON)</button>
-                            <button type="button" class="secondary-btn" onclick="importAppsJSONPrompt()">Importar Apps (JSON)</button>
+                            <button type="submit" class="success-btn">Publicar Aplicativo</button>
+                            <button type="button" class="secondary-btn" onclick="exportAppsJSON()">Exportar Lista (JSON)</button>
                         </div>
                     </form>
                     <div id="adminAppsList" style="margin-top:0.85rem;"></div>
@@ -892,7 +903,26 @@
                 <p class="muted" id="ratesMsg" style="margin-top:0.5rem;"></p>
             </div>
 
-            <!-- 4. ITENS PUBLICADOS (REMOVER SE NECESSÁRIO) -->
+            <!-- 4. ALTERAR CÓDIGO DE ADMINISTRADOR -->
+            <div class="panel-section">
+                <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">🔐 Alterar Senha do Administrador</h3>
+                <form id="adminChangePassForm" autocomplete="off">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newAdminPass">Nova Senha (mín. 10 caracteres)</label>
+                            <input type="password" id="newAdminPass" minlength="10" maxlength="64" placeholder="Nova senha forte" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmAdminPass">Confirmar Nova Senha</label>
+                            <input type="password" id="confirmAdminPass" minlength="10" maxlength="64" placeholder="Repita a nova senha" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="secondary-btn">Atualizar Senha Segura</button>
+                </form>
+                <p class="muted" id="passChangeMsg" style="margin-top:0.45rem;"></p>
+            </div>
+
+            <!-- 5. ITENS PUBLICADOS (REMOVER SE NECESSÁRIO) -->
             <div class="panel-section">
                 <h3 style="font-size:1rem;margin-bottom:0.5rem;">Postagens Ativas</h3>
                 <div id="adminActiveList"></div>
@@ -902,7 +932,7 @@
 </main>
 
 <footer id="footerText">
-    MercadoSeguro MZ • M-Pesa: 842067206 • e-Mola: 862272703
+    Moz Compras e Vendas • M-Pesa: 842067206 • e-Mola: 862272703
 </footer>
 
 <!-- MODAL DE SENHA PARA LINKS RESTRITOS DO ADMIN -->
@@ -910,7 +940,7 @@
     <div class="modal-content">
         <h2>🔒 Acesso Restrito do Administrador</h2>
         <p class="muted" style="margin-bottom:0.85rem;">
-            Este link pertence ao painel do administrador. Digite o código de acesso para abrir.
+            Digite o código de acesso do administrador para continuar.
         </p>
         <form id="restrictedGateForm" autocomplete="off">
             <div class="form-group">
@@ -1000,6 +1030,7 @@
 </div>
 
 <script>
+// Chaves preservadas para NÃO apagar nenhuma publicação já feita
 const STORAGE_KEYS = {
     ADMIN: 'msmz_admin_v3',
     PRODUCTS: 'msmz_products_v5',
@@ -1009,14 +1040,16 @@ const STORAGE_KEYS = {
     MANUAL_CODES: 'msmz_manual_codes_v5',
     FEEDBACK: 'msmz_feedback_v5',
     FEES: 'msmz_fees_total_v5',
-    APP_STORE: 'msmz_apps_store_v1'
+    APP_STORE: 'msmz_apps_store_v1',
+    SEC_LOCK: 'msmz_sec_lock_v1'
 };
 
-// Período gratuito de 6 meses a partir de 2027-01-01 -> 2027-07-01
 const PROMO_END_DEFAULT = '2027-07-01';
+const INITIAL_ADMIN_KEY = 'Euamojeova2027';
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_MS = 5 * 60 * 1000;
+const SESSION_IDLE_MS = 10 * 60 * 1000;
 
-// Código de acesso do administrador pré-configurado: Euamojeova2027
-const ADMIN_CODE_PLAIN = 'Euamojeova2027';
 const DEFAULT_ADMIN = {
     mpesa: '842067206',
     emola: '862272703',
@@ -1024,11 +1057,14 @@ const DEFAULT_ADMIN = {
     jobFee: 400,
     applicationFee: 500,
     promoEndDate: PROMO_END_DEFAULT,
-    passwordHash: ''
+    passwordHash: '',
+    salt: '',
+    kdf: 'pbkdf2-v1'
 };
 
 let adminConfig = null;
 let isAdminLoggedIn = false;
+let idleTimer = null;
 let pendingRestrictedAction = null;
 let selectedWallet = 'mpesa';
 let selectedJobWallet = 'mpesa';
@@ -1053,7 +1089,28 @@ function sanitizeURL(url) {
     }
 }
 
-async function hashPassword(password) {
+function sanitizeFilename(name) {
+    return String(name || 'aplicativo.apk').replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
+function randomHex(bytes = 16) {
+    const arr = new Uint8Array(bytes);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function derivePBKDF2(password, saltHex) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(saltHex), iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        256
+    );
+    return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function legacySHA256(password) {
     const data = new TextEncoder().encode(password);
     const buf = await crypto.subtle.digest('SHA-256', data);
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1072,12 +1129,132 @@ function saveJSON(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
 
+/* INDEXEDDB PARA FICHEIROS .APK (KODULAR / ANDROID) */
+function openApkDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open('moz_compras_apk_db', 1);
+        req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('apks')) db.createObjectStore('apks', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function saveApkBlob(id, file) {
+    const db = await openApkDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction('apks', 'readwrite');
+        tx.objectStore('apks').put({ id, blob: file, filename: sanitizeFilename(file.name), type: file.type || 'application/vnd.android.package-archive' });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+async function getApkRecord(id) {
+    const db = await openApkDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction('apks', 'readonly');
+        const req = tx.objectStore('apks').get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function deleteApkBlob(id) {
+    try {
+        const db = await openApkDB();
+        const tx = db.transaction('apks', 'readwrite');
+        tx.objectStore('apks').delete(id);
+    } catch {}
+}
+
+/* PROTEÇÃO CONTRA FORÇA BRUTA E SESSÃO INATIVA */
+function getLockState() {
+    return loadJSON(STORAGE_KEYS.SEC_LOCK, { attempts: 0, lockUntil: 0 });
+}
+
+function checkLoginLocked() {
+    const st = getLockState();
+    const now = Date.now();
+    if (st.lockUntil && now < st.lockUntil) {
+        const secs = Math.ceil((st.lockUntil - now) / 1000);
+        return `Acesso bloqueado por segurança. Tente novamente em ${secs}s.`;
+    }
+    if (st.lockUntil && now >= st.lockUntil) {
+        saveJSON(STORAGE_KEYS.SEC_LOCK, { attempts: 0, lockUntil: 0 });
+    }
+    return null;
+}
+
+function recordFailedAttempt() {
+    const st = getLockState();
+    const attempts = (st.attempts || 0) + 1;
+    if (attempts >= MAX_LOGIN_ATTEMPTS) {
+        saveJSON(STORAGE_KEYS.SEC_LOCK, { attempts: 0, lockUntil: Date.now() + LOCKOUT_MS });
+        return 'Muitas tentativas incorretas. Painel bloqueado por 5 minutos.';
+    }
+    saveJSON(STORAGE_KEYS.SEC_LOCK, { attempts, lockUntil: 0 });
+    return `Código incorreto (${attempts}/${MAX_LOGIN_ATTEMPTS} tentativas).`;
+}
+
+function resetFailedAttempts() {
+    saveJSON(STORAGE_KEYS.SEC_LOCK, { attempts: 0, lockUntil: 0 });
+}
+
+function bumpAdminIdleTimer() {
+    if (!isAdminLoggedIn) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+        if (isAdminLoggedIn) {
+            logoutAdmin();
+            alert('Sessão do administrador bloqueada automaticamente por inatividade.');
+        }
+    }, SESSION_IDLE_MS);
+}
+
+['click', 'keydown', 'mousemove', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, () => { if (isAdminLoggedIn) bumpAdminIdleTimer(); }, { passive: true });
+});
+
+async function verifyAdminPassword(typed) {
+    const lockMsg = checkLoginLocked();
+    if (lockMsg) return { ok: false, error: lockMsg };
+    if (!adminConfig || !typed) return { ok: false, error: 'Digite o código.' };
+
+    let valid = false;
+    if (adminConfig.kdf === 'pbkdf2-v1' && adminConfig.salt) {
+        const derived = await derivePBKDF2(typed, adminConfig.salt);
+        valid = derived === adminConfig.passwordHash;
+    } else {
+        const sha = await legacySHA256(typed);
+        valid = sha === adminConfig.passwordHash;
+        if (valid) {
+            // Migra automaticamente para PBKDF2-SHA256 com salt aleatório
+            const salt = randomHex(16);
+            const passwordHash = await derivePBKDF2(typed, salt);
+            adminConfig = { ...adminConfig, salt, passwordHash, kdf: 'pbkdf2-v1' };
+            saveJSON(STORAGE_KEYS.ADMIN, adminConfig);
+        }
+    }
+
+    if (valid) {
+        resetFailedAttempts();
+        return { ok: true };
+    }
+    return { ok: false, error: recordFailedAttempt() };
+}
+
 function normalizeCode(code) {
     return String(code || '').replace(/\s+/g, '').trim().toUpperCase();
 }
 
 function generateApprovalCode() {
-    return `MZ-${Math.floor(100000 + Math.random() * 900000)}`;
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    const num = 100000 + (arr[0] % 900000);
+    return `MZ-${num}`;
 }
 
 function isFreePromoActive() {
@@ -1089,12 +1266,12 @@ function isFreePromoActive() {
 
 async function ensureAdminSeeded() {
     const existing = loadJSON(STORAGE_KEYS.ADMIN, null);
-    const defaultHash = await hashPassword(ADMIN_CODE_PLAIN);
     if (!existing || !existing.passwordHash) {
-        saveJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, passwordHash: defaultHash });
+        const salt = randomHex(16);
+        const passwordHash = await derivePBKDF2(INITIAL_ADMIN_KEY, salt);
+        saveJSON(STORAGE_KEYS.ADMIN, { ...DEFAULT_ADMIN, salt, passwordHash, kdf: 'pbkdf2-v1' });
     }
     adminConfig = { ...DEFAULT_ADMIN, ...loadJSON(STORAGE_KEYS.ADMIN, {}) };
-    if (!adminConfig.passwordHash) adminConfig.passwordHash = defaultHash;
     if (typeof adminConfig.jobFee !== 'number') adminConfig.jobFee = 400;
 }
 
@@ -1129,14 +1306,15 @@ function initSeedData() {
         saveJSON(STORAGE_KEYS.APP_STORE, [
             {
                 id: 'app_main',
-                name: 'App Store MZ (Oficial)',
+                name: 'Moz Compras e Vendas — Loja Oficial',
                 category: 'Loja / WebApp',
                 version: '1.0.0',
                 platform: 'Web / Android / iOS',
                 size: 'WebApp',
                 url: 'https://citojuliaorecardo-lab.github.io/App-store-/',
+                hasLocalApk: false,
                 iconUrl: '',
-                description: 'Catálogo oficial de aplicativos para abrir, instalar como atalho ou baixar.',
+                description: 'Acesse o portal de aplicativos ou baixe as versões Android APK publicadas pelo administrador.',
                 featured: true,
                 date: '2027-01-02'
             }
@@ -1179,7 +1357,7 @@ function copyRestrictedAdminLink() {
     if (!isAdminLoggedIn) return;
     const url = getRestrictedAdminLink();
     navigator.clipboard?.writeText(url);
-    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url} (pede código do admin ao abrir).`;
+    document.getElementById('restrictedLinkMsg').textContent = `Link restrito copiado: ${url}`;
 }
 
 function focusAdminAppForm() {
@@ -1189,6 +1367,7 @@ function focusAdminAppForm() {
 
 function requestAdminAccess(targetPage, callback) {
     if (isAdminLoggedIn) {
+        bumpAdminIdleTimer();
         switchPage(targetPage || 'admin');
         if (callback) callback();
         return;
@@ -1210,16 +1389,17 @@ function closeRestrictedGate() {
 document.getElementById('restrictedGateForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const typed = document.getElementById('gatePasswordInput').value;
-    const hash = await hashPassword(typed);
-    if (adminConfig && (hash === adminConfig.passwordHash || typed === ADMIN_CODE_PLAIN)) {
+    const res = await verifyAdminPassword(typed);
+    if (res.ok) {
         isAdminLoggedIn = true;
+        bumpAdminIdleTimer();
         closeModal('restrictedGateModal');
         const action = pendingRestrictedAction;
         pendingRestrictedAction = null;
         syncAdminUI();
         if (action) action();
     } else {
-        document.getElementById('gateErrorMsg').textContent = 'Código de administrador incorreto.';
+        document.getElementById('gateErrorMsg').textContent = res.error;
     }
 });
 
@@ -1239,7 +1419,7 @@ function syncAdminUI() {
     const emolaDst = adminConfig?.emola || DEFAULT_ADMIN.emola;
 
     document.getElementById('footerText').textContent =
-        `MercadoSeguro MZ • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
+        `Moz Compras e Vendas • M-Pesa: ${mpesaDst} • e-Mola: ${emolaDst}`;
 
     const banner = document.getElementById('promoBanner');
     if (promoActive) {
@@ -1274,7 +1454,7 @@ function syncAdminUI() {
     document.getElementById('submitJobBtn').textContent = hidePaymentFields ? 'Publicar Vaga (Grátis)' : 'Solicitar Código de Aprovação';
     document.getElementById('submitAppBtn').textContent = hidePaymentFields ? 'Enviar Candidatura (Grátis)' : 'Solicitar Código de Aprovação';
 
-    document.getElementById('headerStatus').textContent = isAdminLoggedIn ? '🔓 Admin Ativo' : '🔒 Admin Restrito';
+    document.getElementById('headerStatus').textContent = isAdminLoggedIn ? '🔓 Admin Ativo' : '🔒 Protegido';
 
     updateCommissionPreview();
     updateJobCommissionPreview();
@@ -1393,7 +1573,65 @@ function openProductDetail(id) {
     openModal('detailModal');
 }
 
-/* APP STORE FUNCTIONS */
+/* APP STORE & DOWNLOAD DE APK (KODULAR) */
+document.getElementById('appApkFile').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    const hint = document.getElementById('apkFileHint');
+    if (!file) {
+        hint.textContent = 'Opcional se preencher o link externo abaixo.';
+        return;
+    }
+    const mb = (file.size / (1024 * 1024)).toFixed(2);
+    hint.textContent = `APK selecionado: ${file.name} (${mb} MB)`;
+    if (!document.getElementById('appSize').value) {
+        document.getElementById('appSize').value = `${mb} MB`;
+    }
+    if (!document.getElementById('appName').value) {
+        document.getElementById('appName').value = file.name.replace(/\.apk$/i, '');
+    }
+});
+
+async function downloadStoreApp(appId) {
+    const apps = loadJSON(STORAGE_KEYS.APP_STORE, []);
+    const app = apps.find(a => a.id === appId);
+    if (!app) return;
+
+    if (app.hasLocalApk) {
+        const rec = await getApkRecord(app.id);
+        if (!rec || !rec.blob) {
+            alert('Ficheiro APK local não encontrado neste navegador. Peça ao administrador para carregar novamente.');
+            return;
+        }
+        const blobUrl = URL.createObjectURL(rec.blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = rec.filename || sanitizeFilename(`${app.name}.apk`);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        return;
+    }
+
+    const safeUrl = sanitizeURL(app.url);
+    if (safeUrl === '#') {
+        alert('Link de download indisponível.');
+        return;
+    }
+    if (/\.apk(\?|$)/i.test(safeUrl)) {
+        const a = document.createElement('a');
+        a.href = safeUrl;
+        a.download = sanitizeFilename(`${app.name}.apk`);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    } else {
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
+    }
+}
+
 function renderAppStore() {
     const q = (document.getElementById('appSearchInput')?.value || '').toLowerCase().trim();
     const cat = document.getElementById('appCategoryFilter')?.value || 'all';
@@ -1418,6 +1656,7 @@ function renderAppStore() {
         const iconHtml = safeIcon !== '#'
             ? `<div class="app-icon"><img src="${safeIcon}" alt="${escapeHTML(a.name)}"></div>`
             : `<div class="app-icon">${initials}</div>`;
+        const isApk = a.hasLocalApk || /\.apk(\?|$)/i.test(safeUrl) || (a.platform || '').includes('APK');
         return `
             <article class="app-card">
                 <div class="app-top">
@@ -1425,16 +1664,17 @@ function renderAppStore() {
                     <div>
                         <div class="tags-row" style="margin-bottom:0.2rem;">
                             <span class="verified-tag cat-tag">${escapeHTML(a.category)}</span>
+                            ${isApk ? '<span class="verified-tag apk-tag">APK</span>' : ''}
                             ${a.featured ? '<span class="verified-tag admin-tag">Oficial</span>' : ''}
                         </div>
                         <strong style="font-size:1rem;">${escapeHTML(a.name)}</strong>
-                        <div class="muted">v${escapeHTML(a.version || '1.0')} • ${escapeHTML(a.platform || 'Web')} ${a.size ? `• ${escapeHTML(a.size)}` : ''}</div>
+                        <div class="muted">v${escapeHTML(a.version || '1.0')} • ${escapeHTML(a.platform || 'Android')} ${a.size ? `• ${escapeHTML(a.size)}` : ''}</div>
                     </div>
                 </div>
                 <p style="font-size:0.9rem;">${escapeHTML(a.description)}</p>
                 <div class="app-actions">
-                    <a class="app-download-btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">⬇️ Abrir / Baixar</a>
-                    <button type="button" class="secondary-btn" onclick="copyAppLink('${safeUrl}')">Copiar Link</button>
+                    <button type="button" class="app-download-btn" onclick="downloadStoreApp('${a.id}')">⬇️ ${isApk ? 'Baixar APK' : 'Baixar / Abrir'}</button>
+                    ${!a.hasLocalApk && safeUrl !== '#' ? `<button type="button" class="secondary-btn" onclick="copyAppLink('${safeUrl}')">Copiar Link</button>` : ''}
                 </div>
             </article>
         `;
@@ -1446,28 +1686,44 @@ function copyAppLink(url) {
     alert('Link do aplicativo copiado!');
 }
 
-document.getElementById('addAppForm').addEventListener('submit', (e) => {
+document.getElementById('addAppForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!isAdminLoggedIn) return;
+
+    const apkFile = document.getElementById('appApkFile').files?.[0] || null;
     const rawUrl = document.getElementById('appUrl').value.trim();
-    const safeUrl = sanitizeURL(rawUrl);
-    if (safeUrl === '#') {
-        alert('Insira um link válido começando por https:// ou http://');
+    const safeUrl = rawUrl ? sanitizeURL(rawUrl) : '#';
+
+    if (!apkFile && safeUrl === '#') {
+        alert('Carregue um ficheiro .APK do Kodular OU insira um link válido (https://...).');
         return;
     }
+
+    if (apkFile && !apkFile.name.toLowerCase().endsWith('.apk')) {
+        alert('Por favor selecione um ficheiro válido com extensão .apk');
+        return;
+    }
+
     const rawIcon = document.getElementById('appIconUrl').value.trim();
     const safeIcon = rawIcon ? sanitizeURL(rawIcon) : '';
+    const newId = 'app_' + Date.now();
+
+    if (apkFile) {
+        await saveApkBlob(newId, apkFile);
+    }
 
     const apps = loadJSON(STORAGE_KEYS.APP_STORE, []);
     apps.unshift({
-        id: 'app_' + Date.now(),
+        id: newId,
         name: document.getElementById('appName').value.trim(),
         category: document.getElementById('appCategory').value,
-        url: safeUrl,
+        url: safeUrl === '#' ? '' : safeUrl,
+        hasLocalApk: Boolean(apkFile),
+        apkFilename: apkFile ? sanitizeFilename(apkFile.name) : '',
         version: document.getElementById('appVersion').value.trim() || '1.0.0',
         platform: document.getElementById('appPlatform').value,
         iconUrl: safeIcon === '#' ? '' : safeIcon,
-        size: document.getElementById('appSize').value.trim(),
+        size: document.getElementById('appSize').value.trim() || (apkFile ? `${(apkFile.size / (1024 * 1024)).toFixed(2)} MB` : ''),
         description: document.getElementById('appDesc').value.trim(),
         featured: false,
         date: new Date().toISOString().slice(0, 10)
@@ -1475,12 +1731,14 @@ document.getElementById('addAppForm').addEventListener('submit', (e) => {
     saveJSON(STORAGE_KEYS.APP_STORE, apps);
     e.target.reset();
     document.getElementById('appVersion').value = '1.0.0';
+    document.getElementById('apkFileHint').textContent = 'Opcional se preencher o link externo abaixo.';
     syncAdminUI();
-    alert('Aplicativo adicionado à App Store!');
+    alert('Aplicativo publicado em Moz Compras e Vendas!');
 });
 
-function deleteStoreApp(id) {
+async function deleteStoreApp(id) {
     if (!isAdminLoggedIn) return;
+    await deleteApkBlob(id);
     saveJSON(STORAGE_KEYS.APP_STORE, loadJSON(STORAGE_KEYS.APP_STORE, []).filter(a => a.id !== id));
     syncAdminUI();
 }
@@ -1489,31 +1747,7 @@ function exportAppsJSON() {
     if (!isAdminLoggedIn) return;
     const json = JSON.stringify(loadJSON(STORAGE_KEYS.APP_STORE, []), null, 2);
     navigator.clipboard?.writeText(json);
-    alert('JSON da App Store copiado para a área de transferência.');
-}
-
-function importAppsJSONPrompt() {
-    if (!isAdminLoggedIn) return;
-    const raw = prompt('Cole aqui o JSON de aplicativos para importar (será mesclado sem apagar existentes):');
-    if (!raw) return;
-    try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error('Formato inválido');
-        const current = loadJSON(STORAGE_KEYS.APP_STORE, []);
-        const ids = new Set(current.map(a => a.id));
-        const merged = [...current];
-        for (const item of parsed) {
-            if (item && item.name && item.url) {
-                const newId = ids.has(item.id) ? `app_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : (item.id || `app_${Date.now()}`);
-                merged.push({ ...item, id: newId, url: sanitizeURL(item.url) });
-            }
-        }
-        saveJSON(STORAGE_KEYS.APP_STORE, merged);
-        syncAdminUI();
-        alert('Aplicativos importados com sucesso!');
-    } catch {
-        alert('JSON inválido.');
-    }
+    alert('Lista de aplicativos (JSON) copiada.');
 }
 
 function selectWallet(wallet) {
@@ -2031,10 +2265,10 @@ function renderAdminSection() {
         <div class="list-row">
             <div>
                 <strong>${escapeHTML(a.name)}</strong> <span class="muted">(${escapeHTML(a.category)} • v${escapeHTML(a.version || '1.0')})</span><br>
-                <span class="muted">${escapeHTML(a.url)}</span>
+                <span class="muted">${a.hasLocalApk ? `📦 Ficheiro APK local: ${escapeHTML(a.apkFilename || a.name + '.apk')}` : escapeHTML(a.url)}</span>
             </div>
             <div style="display:flex;gap:0.35rem;">
-                <a class="secondary-btn" style="text-decoration:none;" href="${sanitizeURL(a.url)}" target="_blank" rel="noopener noreferrer">Abrir</a>
+                <button type="button" class="secondary-btn" onclick="downloadStoreApp('${a.id}')">Testar Download</button>
                 <button type="button" class="danger-btn" onclick="deleteStoreApp('${a.id}')">Remover</button>
             </div>
         </div>
@@ -2087,13 +2321,14 @@ function renderAdminSection() {
 document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const typed = document.getElementById('loginPassword').value;
-    const hash = await hashPassword(typed);
-    if (adminConfig && (hash === adminConfig.passwordHash || typed === ADMIN_CODE_PLAIN)) {
+    const res = await verifyAdminPassword(typed);
+    if (res.ok) {
         isAdminLoggedIn = true;
+        bumpAdminIdleTimer();
         document.getElementById('loginErrorMsg').textContent = '';
         syncAdminUI();
     } else {
-        document.getElementById('loginErrorMsg').textContent = 'Código de administrador incorreto.';
+        document.getElementById('loginErrorMsg').textContent = res.error;
     }
 });
 
@@ -2115,7 +2350,38 @@ document.getElementById('adminRatesForm').addEventListener('submit', (e) => {
     syncAdminUI();
 });
 
-function logoutAdmin() { isAdminLoggedIn = false; switchPage('shop'); syncAdminUI(); }
+document.getElementById('adminChangePassForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!isAdminLoggedIn) return;
+    const p1 = document.getElementById('newAdminPass').value;
+    const p2 = document.getElementById('confirmAdminPass').value;
+    const msg = document.getElementById('passChangeMsg');
+    if (p1.length < 10) {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'A senha deve ter pelo menos 10 caracteres.';
+        return;
+    }
+    if (p1 !== p2) {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'As senhas não coincidem.';
+        return;
+    }
+    const salt = randomHex(16);
+    const passwordHash = await derivePBKDF2(p1, salt);
+    const updated = { ...adminConfig, salt, passwordHash, kdf: 'pbkdf2-v1' };
+    saveJSON(STORAGE_KEYS.ADMIN, updated);
+    adminConfig = updated;
+    e.target.reset();
+    msg.style.color = '#059669';
+    msg.textContent = 'Senha do administrador atualizada com encriptação PBKDF2-SHA256!';
+});
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    clearTimeout(idleTimer);
+    switchPage('shop');
+    syncAdminUI();
+}
 
 function deleteActiveItem(type, id) {
     if (!isAdminLoggedIn) return;
